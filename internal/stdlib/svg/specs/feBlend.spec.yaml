@@ -1,0 +1,13 @@
+$name: feBlend
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  in: string
+  in2: string
+  mode: { enum: [normal, multiply, screen, overlay, darken, lighten, color-dodge, color-burn, hard-light, soft-light, difference, exclusion, hue, saturation, color, luminosity] }

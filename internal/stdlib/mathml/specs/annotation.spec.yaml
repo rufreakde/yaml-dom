@@ -1,0 +1,6 @@
+$name: annotation
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  encoding: string

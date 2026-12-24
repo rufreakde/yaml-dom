@@ -1,0 +1,13 @@
+$name: marker
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  refX: { type: string, name: refX }
+  refY: { type: string, name: refY }
+  markerWidth: { type: string, name: markerWidth }
+  markerHeight: { type: string, name: markerHeight }
+  markerUnits: { enum: [strokeWidth, userSpaceOnUse], name: markerUnits }
+  orient: string
+  viewBox: { type: string, name: viewBox }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }

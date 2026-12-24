@@ -62,3 +62,13 @@ Building this project exposed two compiler problems, both fixed afterwards. The 
 
 - **Ids in a loop inside a keyed loop.** An inner `$each` without `$key` used to give all its items the outer key, so their ids collided. Uses that share a loop item are now numbered from the second, and the `$key: t` added to the inner tag loops is no longer needed.
 - **A script shared by two Components** was listed twice in the build output and, in some cases, loaded twice by the page. It is now reported and loaded once.
+
+## Added to the format since
+
+Three of the struggles above led to changes in yamldom, and this project uses the reset:
+
+- **Counting a list**: `${list.length}` is available; the precomputed counts in the data could use it.
+- **A page-wide baseline**: `reset: true` in the Index's `$head` replaced the `margin: 0` on every `$body`.
+- **Equality in `$if`** (`==` and `!=`) now exists, so one data file could feed several views instead of the same facts being stored several times.
+
+A Feature may also own a script now, which suits the scripts here that span several Components.

@@ -8,6 +8,7 @@ $state:
   brand: Tidepane
 
 $head:
+  reset: true
   title: Tidepane
   lang: en
   charset: utf-8
@@ -28,14 +29,11 @@ $head:
     barHeight: 3.75rem
     fontBody: system-ui, -apple-system, "Segoe UI", sans-serif
 
-# There are no global styles, so the one page-wide reset sits on <body> itself.
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - pageTitle:
-                title: Home
-            - topicChips: {}
-            - videoFeed: {}
+  - shell:
+      $slots:
+        main:
+          - pageTitle:
+              title: Home
+          - topicChips: {}
+          - videoFeed: {}

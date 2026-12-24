@@ -1,0 +1,8 @@
+$name: mspace
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  width: string
+  height: string
+  depth: string

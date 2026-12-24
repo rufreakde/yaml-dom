@@ -1,6 +1,6 @@
 $name: object
 $void: false
-$categories: [flow, phrasing, embedded]
+$categories: [flow, phrasing, embedded, interactive]
 $content: transparent
 $attributes:
   data: string

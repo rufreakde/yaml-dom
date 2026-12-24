@@ -1,0 +1,15 @@
+$name: feTurbulence
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  baseFrequency: { type: string, name: baseFrequency }
+  numOctaves: { type: number, name: numOctaves }
+  seed: number
+  stitchTiles: { enum: [stitch, noStitch], name: stitchTiles }
+  type: { enum: [fractalNoise, turbulence] }

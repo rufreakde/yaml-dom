@@ -1,0 +1,6 @@
+$name: annotation-xml
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  encoding: string

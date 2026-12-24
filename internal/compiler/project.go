@@ -53,7 +53,7 @@ var allowedKeys = map[Kind]map[string]bool{
 	KindIndex:   {"$import": true, "$state": true, "$head": true, "$body": true},
 	KindPage:    {"$import": true, "$head": true, "$body": true, "$each": true, "$path": true},
 	KindComp:    {"$import": true, "$style": true, "$script": true, "$inputs": true, "$root": true},
-	KindFeature: {"$import": true, "$inputs": true, "$content": true},
+	KindFeature: {"$import": true, "$script": true, "$inputs": true, "$content": true},
 	KindQuery:   {"$db": true, "$query": true},
 	KindSpec:    {"$name": true, "$void": true, "$categories": true, "$attributes": true, "$content": true},
 }
@@ -103,7 +103,9 @@ type Project struct {
 	warnMu   sync.Mutex
 	files    map[string]*File
 	packages map[string]*Package
-	lib      *library
+	lib      *library            // html5
+	libs     map[string]*library // every Standard library package
+	enabled  map[string]bool     // the packages this Project lists under stdlib
 	// writePins lets a build add the hash to an unpinned remote import; a check
 	// never writes and fails instead.
 	writePins bool
@@ -124,19 +126,27 @@ func errAt(f *File, n *yaml.Node, format string, a ...any) error {
 }
 
 func loadProject(root string, writePins bool) (*Project, error) {
-	lib, err := standardLibrary()
+	libs, err := standardLibrary()
 	if err != nil {
 		return nil, fmt.Errorf("standard library: %w", err)
 	}
+	lib := libs["html5"]
 	root, err = filepath.Abs(root)
 	if err != nil {
 		return nil, err
 	}
-	p := &Project{Root: root, files: map[string]*File{}, packages: map[string]*Package{}, lib: lib, writePins: writePins}
+	p := &Project{Root: root, files: map[string]*File{}, packages: map[string]*Package{}, lib: lib, libs: libs,
+		enabled: map[string]bool{"html5": true}, writePins: writePins}
 	if raw, err := os.ReadFile(filepath.Join(root, "yamldom.config.yaml")); err == nil {
 		if err := yaml.Unmarshal(raw, &p.Config); err != nil {
 			return nil, fmt.Errorf("yamldom.config.yaml: %w", err)
 		}
+	}
+	for _, pkg := range p.Config.Stdlib {
+		if libs[pkg] == nil {
+			return nil, fmt.Errorf("yamldom.config.yaml: stdlib has no package %q; the packages are html5, svg and mathml", pkg)
+		}
+		p.enabled[pkg] = true
 	}
 	idx, err := p.load("index.yaml")
 	if err != nil {
@@ -244,6 +254,7 @@ func (p *Project) loadIn(base, rel string, external bool) (*File, error) {
 		if f.Spec, err = parseSpec(root); err != nil {
 			return nil, errAt(f, root, "%v", err)
 		}
+		f.Spec.lib = p.lib // a custom Element takes HTML's global attributes
 		f.loading = false
 		return f, nil
 	}

@@ -1,0 +1,6 @@
+$name: mfrac
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  linethickness: string

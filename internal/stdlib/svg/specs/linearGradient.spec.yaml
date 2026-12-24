@@ -1,0 +1,14 @@
+$name: linearGradient
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x1: string
+  y1: string
+  x2: string
+  y2: string
+  gradientUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: gradientUnits }
+  gradientTransform: { type: string, name: gradientTransform }
+  spreadMethod: { enum: [pad, reflect, repeat], name: spreadMethod }
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }

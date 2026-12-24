@@ -1,0 +1,16 @@
+$name: pattern
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  patternUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: patternUnits }
+  patternContentUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: patternContentUnits }
+  patternTransform: { type: string, name: patternTransform }
+  viewBox: { type: string, name: viewBox }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }

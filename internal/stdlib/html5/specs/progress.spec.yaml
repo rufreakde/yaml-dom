@@ -3,5 +3,5 @@ $void: false
 $categories: [flow, phrasing]
 $content: phrasing
 $attributes:
-  value: string
-  max: string
+  value: number
+  max: number

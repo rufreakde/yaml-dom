@@ -1,0 +1,15 @@
+$name: feSpecularLighting
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  in: string
+  surfaceScale: { type: number, name: surfaceScale }
+  specularConstant: { type: number, name: specularConstant }
+  specularExponent: { type: number, name: specularExponent }
+  kernelUnitLength: { type: string, name: kernelUnitLength }

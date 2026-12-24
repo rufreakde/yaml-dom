@@ -1,0 +1,7 @@
+$name: munderover
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  accent: { enum: ["true", "false"] }
+  accentunder: { enum: ["true", "false"] }

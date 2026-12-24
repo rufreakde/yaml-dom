@@ -10,11 +10,9 @@ $head:
     robots: noindex
 
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        cartCurrent: page
-        $slots:
-          main:
-            - cartSummary:
-                cart: ${cart}
+  - shell:
+      cartCurrent: page
+      $slots:
+        main:
+          - cartSummary:
+              cart: ${cart}

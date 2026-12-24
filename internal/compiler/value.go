@@ -20,10 +20,13 @@ type Scope struct {
 	vars   map[string]any
 	state  map[string]any
 	parent *Scope
+	// pkg is the Standard library package Element names resolve in: "" for
+	// HTML, "svg" inside <svg>, "mathml" inside <math>.
+	pkg string
 }
 
 func (s *Scope) child(name string, v any) *Scope {
-	return &Scope{vars: map[string]any{name: v}, state: s.state, parent: s}
+	return &Scope{vars: map[string]any{name: v}, state: s.state, parent: s, pkg: s.pkg}
 }
 
 func (s *Scope) lookup(expr string) (any, error) {
@@ -51,6 +54,18 @@ func (s *Scope) lookup(expr string) (any, error) {
 		}
 	}
 	for _, part := range parts[1:] {
+		// .length counts a list. It is the only thing that can be computed
+		// from a value.
+		if part == "length" {
+			if list, ok := cur.([]any); ok {
+				cur = len(list)
+				continue
+			}
+			if cur == Missing {
+				cur = 0
+				continue
+			}
+		}
 		m, ok := cur.(map[string]any)
 		if !ok {
 			return Missing, nil
@@ -136,6 +151,37 @@ func (s *Scope) eval(n *yaml.Node) (any, error) {
 		return out, nil
 	}
 	return Missing, nil
+}
+
+var compareRe = regexp.MustCompile(`^(.+?)\s+(==|!=)\s+(.+)$`)
+
+// test is the $if test. A value on its own is tested for presence. Two values
+// joined by == or != are compared as text; those are the only operators.
+func (s *Scope) test(n *yaml.Node) (bool, error) {
+	if n.Kind == yaml.ScalarNode && n.ShortTag() == "!!str" {
+		if m := compareRe.FindStringSubmatch(n.Value); m != nil {
+			left, err := s.operand(m[1])
+			if err != nil {
+				return false, err
+			}
+			right, err := s.operand(m[3])
+			if err != nil {
+				return false, err
+			}
+			return (text(left) == text(right)) == (m[2] == "=="), nil
+		}
+	}
+	v, err := s.eval(n)
+	return present(v), err
+}
+
+// operand is one side of a comparison: ${…}, or a literal with optional quotes.
+func (s *Scope) operand(raw string) (any, error) {
+	raw = strings.TrimSpace(raw)
+	if len(raw) >= 2 && (raw[0] == '"' || raw[0] == '\'') && raw[len(raw)-1] == raw[0] {
+		return raw[1 : len(raw)-1], nil
+	}
+	return s.interp(raw)
 }
 
 // text is the textual form of a value.

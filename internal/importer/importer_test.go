@@ -11,7 +11,7 @@ import (
 	"golang.org/x/net/html/atom"
 	"gopkg.in/yaml.v3"
 
-	"yamldom/internal/compiler"
+	"github.com/rufreakde/yaml-dom/internal/compiler"
 )
 
 func writeFiles(t *testing.T, dir string, files map[string]string) {
@@ -374,7 +374,7 @@ func TestStylesAndUnrepresentableHead(t *testing.T) {
 <body>loose<style>b{}</style><svg viewBox="0 0 1 1"></svg></body></html>`})
 	res := doImport(t, filepath.Join(src, "page.html"), dir)
 	all := strings.Join(res.Warnings, "\n")
-	for _, want := range []string{"a.css", "imported.css", `"viewBox"`, "loose"} {
+	for _, want := range []string{"a.css", "imported.css", "loose"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("no warning mentioning %s in:\n%s", want, all)
 		}
@@ -398,11 +398,11 @@ func TestNonConformingHTML(t *testing.T) {
 	writeFiles(t, src, map[string]string{"page.html": page})
 	res := doImport(t, filepath.Join(src, "page.html"), dir)
 	got := build(t, dir, false)
-	// SVG attribute names are the known exception.
-	if !strings.Contains(got, "view-box") {
-		t.Fatalf("expected the SVG limitation, warnings %q:\n%s", res.Warnings, got)
+	// Inline SVG comes back through the svg package, with its real spellings.
+	if !strings.Contains(got, `<svg viewBox="0 0 1 1">`) {
+		t.Fatalf("SVG attribute names should survive, warnings %q:\n%s", res.Warnings, got)
 	}
-	sameDOM(t, page, strings.Replace(got, "view-box", "viewBox", 1))
+	sameDOM(t, page, got)
 }
 
 func TestInvalidHeadAndBodyAttributes(t *testing.T) {

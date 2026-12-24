@@ -8,11 +8,9 @@ $path: ${section.path}
 $head:
   title: ${section.name} · ${state.brand}
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - notice:
-                heading: ${section.name}
-                text: ${section.text}
+  - shell:
+      $slots:
+        main:
+          - notice:
+              heading: ${section.name}
+              text: ${section.text}

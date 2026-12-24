@@ -13,10 +13,8 @@ $head:
     description: ${video.description}
 
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - watchView:
-                video: ${video}
+  - shell:
+      $slots:
+        main:
+          - watchView:
+              video: ${video}

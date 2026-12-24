@@ -1,0 +1,15 @@
+$name: image
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }
+  crossorigin: { enum: [anonymous, use-credentials] }
+  decoding: { enum: [sync, async, auto] }
+  fetchpriority: { enum: [high, low, auto] }

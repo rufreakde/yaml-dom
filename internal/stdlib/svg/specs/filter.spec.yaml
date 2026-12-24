@@ -1,0 +1,11 @@
+$name: filter
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  filterUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: filterUnits }
+  primitiveUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: primitiveUnits }

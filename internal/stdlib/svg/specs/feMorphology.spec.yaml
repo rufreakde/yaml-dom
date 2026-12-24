@@ -1,0 +1,13 @@
+$name: feMorphology
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  in: string
+  operator: { enum: [erode, dilate] }
+  radius: string

@@ -1,0 +1,7 @@
+$name: maction
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  actiontype: string
+  selection: number

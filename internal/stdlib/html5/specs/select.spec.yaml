@@ -1,7 +1,7 @@
 $name: select
 $void: false
 $categories: [flow, phrasing, interactive]
-$content: [option, optgroup, hr, script, template]
+$content: [option, optgroup, hr, script, template, noscript, div, button]
 $attributes:
   autocomplete: string
   disabled: boolean

@@ -88,6 +88,10 @@ _Avoid_: Directive, built-in, special key
 A Reserved keyword allowed only at the top level of an Index or a Page and given special behaviour by the language (`$head`, `$body`).
 _Avoid_: Section, block
 
+**Reset**:
+The small fixed baseline of styles the compiler can emit for a whole Document; a Project may switch it on but not change it.
+_Avoid_: Global styles, base stylesheet, normalize
+
 **Design token**:
 A document-wide style value (a CSS custom property or font declaration) declared in the head; the only styling that is not owned by a Component.
 _Avoid_: Global style, theme variable

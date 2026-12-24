@@ -1,0 +1,12 @@
+$name: text
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  dx: string
+  dy: string
+  rotate: string
+  textLength: { type: string, name: textLength }
+  lengthAdjust: { enum: [spacing, spacingAndGlyphs], name: lengthAdjust }

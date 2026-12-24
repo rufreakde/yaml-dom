@@ -49,3 +49,13 @@ Where the format struggled:
 9. **Deep nesting.** The footer's two nested loops put a use 15 levels in (`features/pageFooter.feature.yaml`).
 
 Not exercised: TypeScript (esbuild is not installed here, so the scripts are plain JavaScript), fonts, Packages.
+
+## Added to the format since
+
+Three of the struggles above led to changes in yamldom, and this project now uses them:
+
+- **Counting a list**: `${deals.length}` replaced the `SELECT COUNT(*)` query and the one-row loop.
+- **A page-wide baseline**: `reset: true` in the Index's `$head` replaced the `margin: 0` on every `$body`.
+- **Equality in `$if`** (`==` and `!=`) now exists, so a build-time page per department no longer needs a query file each.
+
+A Feature may also own a script now, which gives `dealFilter.js` a more natural home than `dealGrid`.

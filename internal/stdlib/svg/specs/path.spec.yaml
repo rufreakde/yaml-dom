@@ -1,0 +1,7 @@
+$name: path
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  d: string
+  pathLength: { type: number, name: pathLength }

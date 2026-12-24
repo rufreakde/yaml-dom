@@ -1,0 +1,20 @@
+$name: feConvolveMatrix
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  in: string
+  order: string
+  kernelMatrix: { type: string, name: kernelMatrix }
+  divisor: number
+  bias: number
+  targetX: { type: number, name: targetX }
+  targetY: { type: number, name: targetY }
+  edgeMode: { enum: [duplicate, wrap, none], name: edgeMode }
+  kernelUnitLength: { type: string, name: kernelUnitLength }
+  preserveAlpha: { enum: ["true", "false"], name: preserveAlpha }

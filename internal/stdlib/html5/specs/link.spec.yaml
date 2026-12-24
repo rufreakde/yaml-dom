@@ -6,16 +6,17 @@ $attributes:
   href: string
   crossorigin: { enum: [anonymous, use-credentials] }
   rel: string
+  as: string
   media: string
-  integrity: string
   hreflang: string
   type: string
-  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }
   sizes: string
   imagesrcset: string
   imagesizes: string
-  as: string
+  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }
+  integrity: string
   blocking: string
   color: string
   disabled: boolean
-  fetchpriority: { enum: [high, low, auto] }
+  fetchpriority: { enum: [auto, high, low] }
+  title: string

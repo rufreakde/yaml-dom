@@ -1,0 +1,14 @@
+$name: textPath
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  path: string
+  startOffset: { type: string, name: startOffset }
+  textLength: { type: string, name: textLength }
+  lengthAdjust: { enum: [spacing, spacingAndGlyphs], name: lengthAdjust }
+  method: { enum: [align, stretch] }
+  spacing: { enum: [auto, exact] }
+  side: { enum: [left, right] }

@@ -1,0 +1,6 @@
+$name: munder
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  accentunder: { enum: ["true", "false"] }

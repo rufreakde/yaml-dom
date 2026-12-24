@@ -2,3 +2,22 @@ $name: body
 $void: false
 $categories: []
 $content: flow
+$attributes:
+  onafterprint: string
+  onbeforeprint: string
+  onbeforeunload: string
+  onhashchange: string
+  onlanguagechange: string
+  onmessage: string
+  onmessageerror: string
+  onoffline: string
+  ononline: string
+  onpageswap: string
+  onpagehide: string
+  onpagereveal: string
+  onpageshow: string
+  onpopstate: string
+  onrejectionhandled: string
+  onstorage: string
+  onunhandledrejection: string
+  onunload: string

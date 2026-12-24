@@ -1,8 +1,8 @@
 package main
 
 import (
-	"yamldom/internal/compiler"
-	"yamldom/internal/importer"
+	"github.com/rufreakde/yaml-dom/internal/compiler"
+	"github.com/rufreakde/yaml-dom/internal/importer"
 )
 
 func runImport(htmlPath, outDir string) (*compiler.Result, error) {

@@ -1,0 +1,14 @@
+$attributes:
+  id: string
+  class: string
+  style: string
+  dir: { enum: [ltr, rtl] }
+  displaystyle: { enum: ["true", "false"] }
+  scriptlevel: string
+  mathvariant: string
+  mathcolor: string
+  mathbackground: string
+  mathsize: string
+  nonce: string
+  tabindex: number
+  autofocus: boolean

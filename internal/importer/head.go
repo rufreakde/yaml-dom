@@ -16,6 +16,7 @@ func (im *importer) head(root, head *html.Node) (*yaml.Node, []string) {
 	var metas []*html.Node
 	links, scripts, tokens, fonts := sequence(), sequence(), mapping(), sequence()
 	var css []string
+	reset := false
 
 	var nodes []*html.Node
 	if head != nil {
@@ -36,7 +37,9 @@ func (im *importer) head(root, head *html.Node) (*yaml.Node, []string) {
 		}
 		_, gen := attr(n, "data-yd-gen")
 		if n.DataAtom == atom.Style {
-			if gen && strings.HasPrefix(textOf(n), "@font-face{") {
+			if gen && strings.HasPrefix(textOf(n), "*,*::before") {
+				reset = true
+			} else if gen && strings.HasPrefix(textOf(n), "@font-face{") {
 				parseFonts(fonts, textOf(n))
 			} else if gen {
 				parseTokens(tokens, textOf(n))
@@ -116,6 +119,9 @@ func (im *importer) head(root, head *html.Node) (*yaml.Node, []string) {
 	}
 	if len(scripts.Content) > 0 {
 		add(out, "script", scripts)
+	}
+	if reset {
+		add(out, "reset", &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!bool", Value: "true"})
 	}
 	if len(fonts.Content) > 0 {
 		add(out, "fonts", fonts)

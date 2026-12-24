@@ -1,0 +1,8 @@
+$name: style
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  type: string
+  media: string
+  title: string

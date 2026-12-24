@@ -1,0 +1,10 @@
+$name: ellipse
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  cx: string
+  cy: string
+  rx: string
+  ry: string
+  pathLength: { type: number, name: pathLength }

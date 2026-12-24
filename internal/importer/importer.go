@@ -37,6 +37,7 @@ type importer struct {
 	specs    map[string]*elementSpec // by yamldom Element name
 	needs    map[string]bool         // Specs the Component being written must import
 	imported []string                // Specs any Component imports, in order
+	packages map[string]bool         // svg, mathml: Standard library packages in use
 }
 
 func (im *importer) warn(format string, a ...any) {
@@ -160,6 +161,11 @@ func (im *importer) run(raw []byte) error {
 	add(index, "$body", list)
 	if err := im.addYAML("index.yaml", index); err != nil {
 		return err
+	}
+	if len(im.packages) > 0 {
+		if err := im.addYAML("yamldom.config.yaml", im.config()); err != nil {
+			return err
+		}
 	}
 	if len(css) > 0 {
 		im.files = append(im.files, output{"styles/imported.css", []byte(strings.Join(css, "\n"))})

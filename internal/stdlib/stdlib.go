@@ -1,10 +1,11 @@
-// Package stdlib embeds the Standard library: one Spec per HTML5 element.
+// Package stdlib embeds the Standard library: one Spec per HTML5 element, and
+// the optional svg and mathml packages.
 //
-// It is built into the compiler until the Standard library has a home of its own
-// and can be pinned from yamldom.config.yaml.
+// It ships inside the compiler and is versioned with it. html5 also holds
+// whatwg-index.json, the snapshot of the HTML standard the Specs are tested against.
 package stdlib
 
 import "embed"
 
-//go:embed html5
+//go:embed html5 svg mathml
 var FS embed.FS

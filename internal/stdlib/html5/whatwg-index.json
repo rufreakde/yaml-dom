@@ -1,0 +1,3494 @@
+{
+  "source": "https://html.spec.whatwg.org/multipage/indices.html",
+  "updated": "21 December 2026",
+  "licence": "Facts extracted from the HTML Living Standard, © WHATWG, CC BY 4.0",
+  "elements": [
+    {
+      "name": "a",
+      "categories": [
+        "flow",
+        "phrasing",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "transparent"
+      ],
+      "attributes": [
+        "href",
+        "target",
+        "download",
+        "ping",
+        "rel",
+        "hreflang",
+        "type",
+        "referrerpolicy"
+      ]
+    },
+    {
+      "name": "abbr",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "address",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "area",
+      "categories": [
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "alt",
+        "coords",
+        "shape",
+        "href",
+        "target",
+        "download",
+        "ping",
+        "rel",
+        "referrerpolicy"
+      ]
+    },
+    {
+      "name": "article",
+      "categories": [
+        "flow",
+        "sectioning",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "aside",
+      "categories": [
+        "flow",
+        "sectioning",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "audio",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "source",
+        "track",
+        "transparent"
+      ],
+      "attributes": [
+        "src",
+        "crossorigin",
+        "preload",
+        "autoplay",
+        "loading",
+        "loop",
+        "muted",
+        "controls"
+      ]
+    },
+    {
+      "name": "b",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "base",
+      "categories": [
+        "metadata"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "href",
+        "target"
+      ]
+    },
+    {
+      "name": "bdi",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "bdo",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "blockquote",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "cite"
+      ]
+    },
+    {
+      "name": "body",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "onafterprint",
+        "onbeforeprint",
+        "onbeforeunload",
+        "onhashchange",
+        "onlanguagechange",
+        "onmessage",
+        "onmessageerror",
+        "onoffline",
+        "ononline",
+        "onpageswap",
+        "onpagehide",
+        "onpagereveal",
+        "onpageshow",
+        "onpopstate",
+        "onrejectionhandled",
+        "onstorage",
+        "onunhandledrejection",
+        "onunload"
+      ]
+    },
+    {
+      "name": "br",
+      "categories": [
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "button",
+      "categories": [
+        "flow",
+        "phrasing",
+        "interactive",
+        "listed",
+        "labelable",
+        "submittable",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "command",
+        "commandfor",
+        "disabled",
+        "form",
+        "formaction",
+        "formenctype",
+        "formmethod",
+        "formnovalidate",
+        "formtarget",
+        "name",
+        "popovertarget",
+        "popovertargetaction",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "name": "canvas",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "palpable"
+      ],
+      "children": [
+        "transparent"
+      ],
+      "attributes": [
+        "width",
+        "height"
+      ]
+    },
+    {
+      "name": "caption",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "cite",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "code",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "col",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "span"
+      ]
+    },
+    {
+      "name": "colgroup",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "col",
+        "template"
+      ],
+      "attributes": [
+        "span"
+      ]
+    },
+    {
+      "name": "data",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "value"
+      ]
+    },
+    {
+      "name": "datalist",
+      "categories": [
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "phrasing",
+        "option",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "dd",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "del",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "transparent"
+      ],
+      "attributes": [
+        "cite",
+        "datetime"
+      ]
+    },
+    {
+      "name": "details",
+      "categories": [
+        "flow",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "summary",
+        "flow"
+      ],
+      "attributes": [
+        "name",
+        "open"
+      ]
+    },
+    {
+      "name": "dfn",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "dialog",
+      "categories": [
+        "flow"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "open"
+      ]
+    },
+    {
+      "name": "div",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "dl",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "dt",
+        "dd",
+        "div",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "dt",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "em",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "embed",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "src",
+        "type",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "name": "fieldset",
+      "categories": [
+        "flow",
+        "listed",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "legend",
+        "flow"
+      ],
+      "attributes": [
+        "disabled",
+        "form",
+        "name"
+      ]
+    },
+    {
+      "name": "figcaption",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "figure",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "figcaption",
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "footer",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "form",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "accept-charset",
+        "action",
+        "autocomplete",
+        "enctype",
+        "method",
+        "name",
+        "novalidate",
+        "rel",
+        "target"
+      ]
+    },
+    {
+      "name": "h1",
+      "categories": [
+        "flow",
+        "heading",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "h2",
+      "categories": [
+        "flow",
+        "heading",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "h3",
+      "categories": [
+        "flow",
+        "heading",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "h4",
+      "categories": [
+        "flow",
+        "heading",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "h5",
+      "categories": [
+        "flow",
+        "heading",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "h6",
+      "categories": [
+        "flow",
+        "heading",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "head",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "metadata content"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "header",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "hgroup",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "hr",
+      "categories": [
+        "flow"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "html",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "head",
+        "body"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "i",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "iframe",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "src",
+        "srcdoc",
+        "name",
+        "sandbox",
+        "allow",
+        "allowfullscreen",
+        "width",
+        "height",
+        "referrerpolicy",
+        "loading"
+      ]
+    },
+    {
+      "name": "img",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "interactive",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "alt",
+        "src",
+        "srcset",
+        "sizes",
+        "crossorigin",
+        "usemap",
+        "ismap",
+        "controls",
+        "width",
+        "height",
+        "referrerpolicy",
+        "decoding",
+        "loading",
+        "fetchpriority"
+      ]
+    },
+    {
+      "name": "input",
+      "categories": [
+        "flow",
+        "phrasing",
+        "interactive",
+        "listed",
+        "labelable",
+        "submittable",
+        "resettable",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "accept",
+        "alpha",
+        "alt",
+        "autocomplete",
+        "checked",
+        "colorspace",
+        "dirname",
+        "disabled",
+        "form",
+        "formaction",
+        "formenctype",
+        "formmethod",
+        "formnovalidate",
+        "formtarget",
+        "height",
+        "list",
+        "max",
+        "maxlength",
+        "min",
+        "minlength",
+        "multiple",
+        "name",
+        "pattern",
+        "placeholder",
+        "popovertarget",
+        "popovertargetaction",
+        "readonly",
+        "required",
+        "size",
+        "src",
+        "step",
+        "switch",
+        "type",
+        "value",
+        "width"
+      ]
+    },
+    {
+      "name": "ins",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "transparent"
+      ],
+      "attributes": [
+        "cite",
+        "datetime"
+      ]
+    },
+    {
+      "name": "kbd",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "label",
+      "categories": [
+        "flow",
+        "phrasing",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "for"
+      ]
+    },
+    {
+      "name": "legend",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "phrasing",
+        "heading content"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "li",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "value"
+      ]
+    },
+    {
+      "name": "link",
+      "categories": [
+        "metadata",
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "href",
+        "crossorigin",
+        "rel",
+        "as",
+        "media",
+        "hreflang",
+        "type",
+        "sizes",
+        "imagesrcset",
+        "imagesizes",
+        "referrerpolicy",
+        "integrity",
+        "blocking",
+        "color",
+        "disabled",
+        "fetchpriority"
+      ]
+    },
+    {
+      "name": "main",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "map",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "transparent",
+        "area"
+      ],
+      "attributes": [
+        "name"
+      ]
+    },
+    {
+      "name": "mark",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "math",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "palpable"
+      ],
+      "children": [
+        "per [MATHML]"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "menu",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "li",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "meta",
+      "categories": [
+        "metadata",
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "name",
+        "http-equiv",
+        "content",
+        "charset",
+        "media"
+      ]
+    },
+    {
+      "name": "meter",
+      "categories": [
+        "flow",
+        "phrasing",
+        "labelable",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "value",
+        "min",
+        "max",
+        "low",
+        "high",
+        "optimum"
+      ]
+    },
+    {
+      "name": "nav",
+      "categories": [
+        "flow",
+        "sectioning",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "noscript",
+      "categories": [
+        "metadata",
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "varies"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "object",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "interactive",
+        "listed",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "transparent"
+      ],
+      "attributes": [
+        "data",
+        "type",
+        "name",
+        "form",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "name": "ol",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "li",
+        "script-supporting elements"
+      ],
+      "attributes": [
+        "reversed",
+        "start",
+        "type"
+      ]
+    },
+    {
+      "name": "optgroup",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "option",
+        "script-supporting elements",
+        "noscript",
+        "div",
+        "legend"
+      ],
+      "attributes": [
+        "disabled",
+        "label"
+      ]
+    },
+    {
+      "name": "option",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "text",
+        "div",
+        "phrasing"
+      ],
+      "attributes": [
+        "disabled",
+        "label",
+        "selected",
+        "value"
+      ]
+    },
+    {
+      "name": "output",
+      "categories": [
+        "flow",
+        "phrasing",
+        "listed",
+        "labelable",
+        "resettable",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "for",
+        "form",
+        "name"
+      ]
+    },
+    {
+      "name": "p",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "picture",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "palpable"
+      ],
+      "children": [
+        "source",
+        "one img",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "pre",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "progress",
+      "categories": [
+        "flow",
+        "phrasing",
+        "labelable",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "value",
+        "max"
+      ]
+    },
+    {
+      "name": "q",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "cite"
+      ]
+    },
+    {
+      "name": "rp",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "text"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "rt",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "ruby",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing",
+        "rt",
+        "rp"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "s",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "samp",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "script",
+      "categories": [
+        "metadata",
+        "flow",
+        "phrasing",
+        "script-supporting"
+      ],
+      "children": [
+        "script, data, or script documentation"
+      ],
+      "attributes": [
+        "src",
+        "type",
+        "nomodule",
+        "async",
+        "defer",
+        "crossorigin",
+        "integrity",
+        "referrerpolicy",
+        "blocking",
+        "fetchpriority"
+      ]
+    },
+    {
+      "name": "search",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "section",
+      "categories": [
+        "flow",
+        "sectioning",
+        "palpable"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "select",
+      "categories": [
+        "flow",
+        "phrasing",
+        "interactive",
+        "listed",
+        "labelable",
+        "submittable",
+        "resettable",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "option",
+        "optgroup",
+        "hr",
+        "script-supporting elements",
+        "noscript",
+        "div",
+        "button"
+      ],
+      "attributes": [
+        "autocomplete",
+        "disabled",
+        "form",
+        "multiple",
+        "name",
+        "required",
+        "size"
+      ]
+    },
+    {
+      "name": "selectedcontent",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "slot",
+      "categories": [
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "transparent"
+      ],
+      "attributes": [
+        "name"
+      ]
+    },
+    {
+      "name": "small",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "source",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "type",
+        "media",
+        "src",
+        "srcset",
+        "sizes",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "name": "span",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "strong",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "style",
+      "categories": [
+        "metadata",
+        "flow"
+      ],
+      "children": [
+        "text"
+      ],
+      "attributes": [
+        "media",
+        "blocking"
+      ]
+    },
+    {
+      "name": "sub",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "summary",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "phrasing",
+        "heading content"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "sup",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "svg",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "palpable"
+      ],
+      "children": [
+        "per [SVG]"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "table",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "caption",
+        "colgroup",
+        "thead",
+        "tbody",
+        "tfoot",
+        "tr",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "tbody",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "tr",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "td",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "colspan",
+        "rowspan",
+        "headers"
+      ]
+    },
+    {
+      "name": "template",
+      "categories": [
+        "metadata",
+        "flow",
+        "phrasing",
+        "script-supporting"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "for",
+        "shadowrootmode",
+        "shadowrootdelegatesfocus",
+        "shadowrootserializable",
+        "shadowrootslotassignment",
+        "shadowrootclonable",
+        "shadowrootcustomelementregistry"
+      ]
+    },
+    {
+      "name": "textarea",
+      "categories": [
+        "flow",
+        "phrasing",
+        "interactive",
+        "listed",
+        "labelable",
+        "submittable",
+        "resettable",
+        "form-associated",
+        "palpable"
+      ],
+      "children": [
+        "text"
+      ],
+      "attributes": [
+        "autocomplete",
+        "cols",
+        "dirname",
+        "disabled",
+        "form",
+        "maxlength",
+        "minlength",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "wrap"
+      ]
+    },
+    {
+      "name": "tfoot",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "tr",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "th",
+      "categories": [
+        "interactive"
+      ],
+      "children": [
+        "flow"
+      ],
+      "attributes": [
+        "colspan",
+        "rowspan",
+        "headers",
+        "scope",
+        "abbr"
+      ]
+    },
+    {
+      "name": "thead",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "tr",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "time",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": [
+        "datetime"
+      ]
+    },
+    {
+      "name": "title",
+      "categories": [
+        "metadata"
+      ],
+      "children": [
+        "text"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "tr",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "th",
+        "td",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "track",
+      "categories": [
+        "none"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": [
+        "default",
+        "kind",
+        "label",
+        "src",
+        "srclang"
+      ]
+    },
+    {
+      "name": "u",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "ul",
+      "categories": [
+        "flow",
+        "palpable"
+      ],
+      "children": [
+        "li",
+        "script-supporting elements"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "var",
+      "categories": [
+        "flow",
+        "phrasing",
+        "palpable"
+      ],
+      "children": [
+        "phrasing"
+      ],
+      "attributes": null
+    },
+    {
+      "name": "video",
+      "categories": [
+        "flow",
+        "phrasing",
+        "embedded",
+        "interactive",
+        "palpable"
+      ],
+      "children": [
+        "source",
+        "track",
+        "transparent"
+      ],
+      "attributes": [
+        "src",
+        "crossorigin",
+        "poster",
+        "preload",
+        "autoplay",
+        "playsinline",
+        "loading",
+        "loop",
+        "muted",
+        "controls",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "name": "wbr",
+      "categories": [
+        "flow",
+        "phrasing"
+      ],
+      "children": [
+        "empty"
+      ],
+      "attributes": null
+    }
+  ],
+  "attributes": [
+    {
+      "name": "abbr",
+      "elements": [
+        "th"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "accept",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Set of comma-separated tokens* consisting of valid MIME type strings with no parameters or audio/*, video/*, or image/*"
+    },
+    {
+      "name": "accept-charset",
+      "elements": [
+        "form"
+      ],
+      "kind": "text",
+      "value": "ASCII case-insensitive match for \"UTF-8\""
+    },
+    {
+      "name": "accesskey",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Ordered set of unique space-separated tokens, none of which are identical to another, each consisting of one code point in length"
+    },
+    {
+      "name": "action",
+      "elements": [
+        "form"
+      ],
+      "kind": "text",
+      "value": "Valid non-empty URL potentially surrounded by spaces"
+    },
+    {
+      "name": "allow",
+      "elements": [
+        "iframe"
+      ],
+      "kind": "text",
+      "value": "Serialized permissions policy"
+    },
+    {
+      "name": "allowfullscreen",
+      "elements": [
+        "iframe"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "alpha",
+      "elements": [
+        "input"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "alt",
+      "elements": [
+        "area",
+        "img",
+        "input"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "as",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Preload destination, for rel=\"preload\"; module preload destination, for rel=\"modulepreload\""
+    },
+    {
+      "name": "async",
+      "elements": [
+        "script"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "autocapitalize",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "on",
+        "off",
+        "none",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "value": "\"on\"; \"off\"; \"none\"; \"sentences\"; \"words\"; \"characters\""
+    },
+    {
+      "name": "autocomplete",
+      "elements": [
+        "form"
+      ],
+      "kind": "enum",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "value": "\"on\"; \"off\""
+    },
+    {
+      "name": "autocomplete",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "kind": "text",
+      "value": "Autofill field name and related tokens*"
+    },
+    {
+      "name": "autocorrect",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "on",
+        "off",
+        ""
+      ],
+      "value": "\"on\"; \"off\"; the empty string"
+    },
+    {
+      "name": "autofocus",
+      "elements": [
+        "*"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "autoplay",
+      "elements": [
+        "audio",
+        "video"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "blocking",
+      "elements": [
+        "link",
+        "script",
+        "style"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens*"
+    },
+    {
+      "name": "charset",
+      "elements": [
+        "meta"
+      ],
+      "kind": "enum",
+      "enum": [
+        "utf-8"
+      ],
+      "value": "\"utf-8\""
+    },
+    {
+      "name": "checked",
+      "elements": [
+        "input"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "cite",
+      "elements": [
+        "blockquote",
+        "del",
+        "ins",
+        "q"
+      ],
+      "kind": "text",
+      "value": "Valid URL potentially surrounded by spaces"
+    },
+    {
+      "name": "class",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Set of space-separated tokens"
+    },
+    {
+      "name": "closedby",
+      "elements": [
+        "dialog"
+      ],
+      "kind": "enum",
+      "enum": [
+        "any",
+        "closerequest",
+        "none"
+      ],
+      "value": "\"any\"; \"closerequest\"; \"none\";"
+    },
+    {
+      "name": "color",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "CSS <color>"
+    },
+    {
+      "name": "colorspace",
+      "elements": [
+        "input"
+      ],
+      "kind": "enum",
+      "enum": [
+        "limited-srgb",
+        "display-p3"
+      ],
+      "value": "\"limited-srgb\"; \"display-p3\""
+    },
+    {
+      "name": "cols",
+      "elements": [
+        "textarea"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer greater than zero"
+    },
+    {
+      "name": "colspan",
+      "elements": [
+        "td",
+        "th"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer greater than zero"
+    },
+    {
+      "name": "command",
+      "elements": [
+        "button"
+      ],
+      "kind": "text",
+      "value": "\"toggle-popover\"; \"show-popover\"; \"hide-popover\"; \"close\"; \"request-close\"; \"show-modal\"; a custom command keyword"
+    },
+    {
+      "name": "commandfor",
+      "elements": [
+        "button"
+      ],
+      "kind": "text",
+      "value": "ID*"
+    },
+    {
+      "name": "content",
+      "elements": [
+        "meta"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "contenteditable",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "true",
+        "false",
+        "plaintext-only",
+        ""
+      ],
+      "value": "\"true\"; \"false\"; \"plaintext-only\"; the empty string"
+    },
+    {
+      "name": "controls",
+      "elements": [
+        "audio",
+        "video",
+        "img"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "coords",
+      "elements": [
+        "area"
+      ],
+      "kind": "text",
+      "value": "Valid list of floating-point numbers*"
+    },
+    {
+      "name": "crossorigin",
+      "elements": [
+        "audio",
+        "img",
+        "link",
+        "script",
+        "video"
+      ],
+      "kind": "enum",
+      "enum": [
+        "anonymous",
+        "use-credentials",
+        ""
+      ],
+      "value": "\"anonymous\"; \"use-credentials\"; the empty string"
+    },
+    {
+      "name": "customelementregistry",
+      "elements": [
+        "*"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "data",
+      "elements": [
+        "object"
+      ],
+      "kind": "text",
+      "value": "Valid non-empty URL potentially surrounded by spaces"
+    },
+    {
+      "name": "datetime",
+      "elements": [
+        "del",
+        "ins"
+      ],
+      "kind": "text",
+      "value": "Valid date string with optional time"
+    },
+    {
+      "name": "datetime",
+      "elements": [
+        "time"
+      ],
+      "kind": "text",
+      "value": "Valid month string, valid date string, valid yearless date string, valid time string, valid local date and time string, valid time-zone offset string, valid global date and time string, valid week string, valid non-negative integer, or valid duration string"
+    },
+    {
+      "name": "decoding",
+      "elements": [
+        "img"
+      ],
+      "kind": "enum",
+      "enum": [
+        "sync",
+        "async",
+        "auto"
+      ],
+      "value": "\"sync\"; \"async\"; \"auto\""
+    },
+    {
+      "name": "default",
+      "elements": [
+        "track"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "defer",
+      "elements": [
+        "script"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "dir",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "ltr",
+        "rtl",
+        "auto"
+      ],
+      "value": "\"ltr\"; \"rtl\"; \"auto\""
+    },
+    {
+      "name": "dir",
+      "elements": [
+        "bdo"
+      ],
+      "kind": "enum",
+      "enum": [
+        "ltr",
+        "rtl"
+      ],
+      "value": "\"ltr\"; \"rtl\""
+    },
+    {
+      "name": "dirname",
+      "elements": [
+        "input",
+        "textarea"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "disabled",
+      "elements": [
+        "button",
+        "input",
+        "optgroup",
+        "option",
+        "select",
+        "textarea"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "disabled",
+      "elements": [
+        "fieldset"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "disabled",
+      "elements": [
+        "link"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "download",
+      "elements": [
+        "a",
+        "area"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "draggable",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "value": "\"true\"; \"false\""
+    },
+    {
+      "name": "enctype",
+      "elements": [
+        "form"
+      ],
+      "kind": "enum",
+      "enum": [
+        "application/x-www-form-urlencoded",
+        "multipart/form-data",
+        "text/plain"
+      ],
+      "value": "\"application/x-www-form-urlencoded\"; \"multipart/form-data\"; \"text/plain\""
+    },
+    {
+      "name": "enterkeyhint",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "value": "\"enter\"; \"done\"; \"go\"; \"next\"; \"previous\"; \"search\"; \"send\""
+    },
+    {
+      "name": "fetchpriority",
+      "elements": [
+        "img",
+        "link",
+        "script"
+      ],
+      "kind": "enum",
+      "enum": [
+        "auto",
+        "high",
+        "low"
+      ],
+      "value": "\"auto\"; \"high\"; \"low\""
+    },
+    {
+      "name": "for",
+      "elements": [
+        "label"
+      ],
+      "kind": "text",
+      "value": "ID*"
+    },
+    {
+      "name": "for",
+      "elements": [
+        "output"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens consisting of IDs*"
+    },
+    {
+      "name": "for",
+      "elements": [
+        "template"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "form",
+      "elements": [
+        "button",
+        "fieldset",
+        "input",
+        "object",
+        "output",
+        "select",
+        "textarea"
+      ],
+      "kind": "text",
+      "value": "ID*"
+    },
+    {
+      "name": "formaction",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "text",
+      "value": "Valid non-empty URL potentially surrounded by spaces"
+    },
+    {
+      "name": "formenctype",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "enum",
+      "enum": [
+        "application/x-www-form-urlencoded",
+        "multipart/form-data",
+        "text/plain"
+      ],
+      "value": "\"application/x-www-form-urlencoded\"; \"multipart/form-data\"; \"text/plain\""
+    },
+    {
+      "name": "formmethod",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "enum",
+      "enum": [
+        "get",
+        "post",
+        "dialog"
+      ],
+      "value": "\"get\"; \"post\"; \"dialog\""
+    },
+    {
+      "name": "formnovalidate",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "formtarget",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "text",
+      "value": "Valid navigable target name or keyword"
+    },
+    {
+      "name": "headers",
+      "elements": [
+        "td",
+        "th"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens consisting of IDs*"
+    },
+    {
+      "name": "headingoffset",
+      "elements": [
+        "*"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer between 0 and 8"
+    },
+    {
+      "name": "headingreset",
+      "elements": [
+        "*"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "height",
+      "elements": [
+        "canvas",
+        "embed",
+        "iframe",
+        "img",
+        "input",
+        "object",
+        "source",
+        "picture",
+        "video"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer"
+    },
+    {
+      "name": "hidden",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "until-found",
+        "hidden",
+        ""
+      ],
+      "value": "\"until-found\"; \"hidden\"; the empty string"
+    },
+    {
+      "name": "high",
+      "elements": [
+        "meter"
+      ],
+      "kind": "number",
+      "value": "Valid floating-point number*"
+    },
+    {
+      "name": "href",
+      "elements": [
+        "a",
+        "area"
+      ],
+      "kind": "text",
+      "value": "Valid URL potentially surrounded by spaces"
+    },
+    {
+      "name": "href",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Valid non-empty URL potentially surrounded by spaces"
+    },
+    {
+      "name": "href",
+      "elements": [
+        "base"
+      ],
+      "kind": "text",
+      "value": "Valid URL potentially surrounded by spaces"
+    },
+    {
+      "name": "hreflang",
+      "elements": [
+        "a",
+        "link"
+      ],
+      "kind": "text",
+      "value": "Valid BCP 47 language tag"
+    },
+    {
+      "name": "http-equiv",
+      "elements": [
+        "meta"
+      ],
+      "kind": "enum",
+      "enum": [
+        "content-type",
+        "default-style",
+        "refresh",
+        "x-ua-compatible",
+        "content-security-policy"
+      ],
+      "value": "\"content-type\"; \"default-style\"; \"refresh\"; \"x-ua-compatible\"; \"content-security-policy\""
+    },
+    {
+      "name": "id",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "imagesizes",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Valid source size list"
+    },
+    {
+      "name": "imagesrcset",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Comma-separated list of image candidate strings"
+    },
+    {
+      "name": "inert",
+      "elements": [
+        "*"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "inputmode",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "none",
+        "text",
+        "tel",
+        "email",
+        "url",
+        "numeric",
+        "decimal",
+        "search"
+      ],
+      "value": "\"none\"; \"text\"; \"tel\"; \"email\"; \"url\"; \"numeric\"; \"decimal\"; \"search\""
+    },
+    {
+      "name": "integrity",
+      "elements": [
+        "link",
+        "script"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "is",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Valid custom element name of a defined customized built-in element"
+    },
+    {
+      "name": "ismap",
+      "elements": [
+        "img"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "itemid",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Valid URL potentially surrounded by spaces"
+    },
+    {
+      "name": "itemprop",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens consisting of valid absolute URLs, defined property names, or text*"
+    },
+    {
+      "name": "itemref",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens consisting of IDs*"
+    },
+    {
+      "name": "itemscope",
+      "elements": [
+        "*"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "itemtype",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens consisting of valid absolute URLs*"
+    },
+    {
+      "name": "kind",
+      "elements": [
+        "track"
+      ],
+      "kind": "enum",
+      "enum": [
+        "subtitles",
+        "captions",
+        "descriptions",
+        "chapters",
+        "metadata"
+      ],
+      "value": "\"subtitles\"; \"captions\"; \"descriptions\"; \"chapters\"; \"metadata\""
+    },
+    {
+      "name": "label",
+      "elements": [
+        "optgroup",
+        "option",
+        "track"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "lang",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Valid BCP 47 language tag or the empty string"
+    },
+    {
+      "name": "list",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "ID*"
+    },
+    {
+      "name": "loading",
+      "elements": [
+        "iframe",
+        "img",
+        "audio",
+        "video"
+      ],
+      "kind": "enum",
+      "enum": [
+        "lazy",
+        "eager"
+      ],
+      "value": "\"lazy\"; \"eager\""
+    },
+    {
+      "name": "loop",
+      "elements": [
+        "audio",
+        "video"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "low",
+      "elements": [
+        "meter"
+      ],
+      "kind": "number",
+      "value": "Valid floating-point number*"
+    },
+    {
+      "name": "max",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Varies*"
+    },
+    {
+      "name": "max",
+      "elements": [
+        "meter",
+        "progress"
+      ],
+      "kind": "number",
+      "value": "Valid floating-point number*"
+    },
+    {
+      "name": "maxlength",
+      "elements": [
+        "input",
+        "textarea"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer"
+    },
+    {
+      "name": "media",
+      "elements": [
+        "link",
+        "meta",
+        "source",
+        "style"
+      ],
+      "kind": "text",
+      "value": "Valid media query list"
+    },
+    {
+      "name": "method",
+      "elements": [
+        "form"
+      ],
+      "kind": "enum",
+      "enum": [
+        "get",
+        "post",
+        "dialog"
+      ],
+      "value": "\"get\"; \"post\"; \"dialog\""
+    },
+    {
+      "name": "min",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Varies*"
+    },
+    {
+      "name": "min",
+      "elements": [
+        "meter"
+      ],
+      "kind": "number",
+      "value": "Valid floating-point number*"
+    },
+    {
+      "name": "minlength",
+      "elements": [
+        "input",
+        "textarea"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer"
+    },
+    {
+      "name": "multiple",
+      "elements": [
+        "input",
+        "select"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "muted",
+      "elements": [
+        "audio",
+        "video"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "button",
+        "fieldset",
+        "input",
+        "output",
+        "select",
+        "textarea"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "details"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "form"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "iframe",
+        "object"
+      ],
+      "kind": "text",
+      "value": "Valid navigable target name or keyword"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "map"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "meta"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "name",
+      "elements": [
+        "slot"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "nomodule",
+      "elements": [
+        "script"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "nonce",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "novalidate",
+      "elements": [
+        "form"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "open",
+      "elements": [
+        "details"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "open",
+      "elements": [
+        "dialog"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "optimum",
+      "elements": [
+        "meter"
+      ],
+      "kind": "number",
+      "value": "Valid floating-point number*"
+    },
+    {
+      "name": "pattern",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Regular expression matching the JavaScript Pattern production"
+    },
+    {
+      "name": "ping",
+      "elements": [
+        "a",
+        "area"
+      ],
+      "kind": "text",
+      "value": "Set of space-separated tokens consisting of valid non-empty URLs"
+    },
+    {
+      "name": "placeholder",
+      "elements": [
+        "input",
+        "textarea"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "playsinline",
+      "elements": [
+        "video"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "popover",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "auto",
+        "manual",
+        "hint",
+        ""
+      ],
+      "value": "\"auto\"; \"manual\"; \"hint\"; the empty string"
+    },
+    {
+      "name": "popovertarget",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "text",
+      "value": "ID*"
+    },
+    {
+      "name": "popovertargetaction",
+      "elements": [
+        "button",
+        "input"
+      ],
+      "kind": "enum",
+      "enum": [
+        "toggle",
+        "show",
+        "hide"
+      ],
+      "value": "\"toggle\"; \"show\"; \"hide\""
+    },
+    {
+      "name": "poster",
+      "elements": [
+        "video"
+      ],
+      "kind": "text",
+      "value": "Valid non-empty URL potentially surrounded by spaces"
+    },
+    {
+      "name": "preload",
+      "elements": [
+        "audio",
+        "video"
+      ],
+      "kind": "enum",
+      "enum": [
+        "none",
+        "metadata",
+        "auto",
+        ""
+      ],
+      "value": "\"none\"; \"metadata\"; \"auto\"; the empty string"
+    },
+    {
+      "name": "readonly",
+      "elements": [
+        "input",
+        "textarea"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "readonly",
+      "elements": null,
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "referrerpolicy",
+      "elements": [
+        "a",
+        "area",
+        "iframe",
+        "img",
+        "link",
+        "script"
+      ],
+      "kind": "text",
+      "value": "Referrer policy"
+    },
+    {
+      "name": "rel",
+      "elements": [
+        "a",
+        "area"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens*"
+    },
+    {
+      "name": "rel",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens*"
+    },
+    {
+      "name": "required",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "reversed",
+      "elements": [
+        "ol"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "rows",
+      "elements": [
+        "textarea"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer greater than zero"
+    },
+    {
+      "name": "rowspan",
+      "elements": [
+        "td",
+        "th"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer"
+    },
+    {
+      "name": "sandbox",
+      "elements": [
+        "iframe"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens, ASCII case-insensitive, consisting of \"allow-downloads\"\"allow-forms\"\"allow-modals\"\"allow-orientation-lock\"\"allow-pointer-lock\"\"allow-popups\"\"allow-popups-to-escape-sandbox\"\"allow-presentation\"\"allow-same-origin\"\"allow-scripts\"\"allow-top-navigation\"\"allow-top-navigation-by-user-activation\"\"allow-top-navigation-to-custom-protocols\""
+    },
+    {
+      "name": "scope",
+      "elements": [
+        "th"
+      ],
+      "kind": "enum",
+      "enum": [
+        "row",
+        "col",
+        "rowgroup",
+        "colgroup"
+      ],
+      "value": "\"row\"; \"col\"; \"rowgroup\"; \"colgroup\""
+    },
+    {
+      "name": "selected",
+      "elements": [
+        "option"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "shadowrootclonable",
+      "elements": [
+        "template"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "shadowrootcustomelementregistry",
+      "elements": [
+        "template"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "shadowrootdelegatesfocus",
+      "elements": [
+        "template"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "shadowrootmode",
+      "elements": [
+        "template"
+      ],
+      "kind": "enum",
+      "enum": [
+        "open",
+        "closed"
+      ],
+      "value": "\"open\"; \"closed\""
+    },
+    {
+      "name": "shadowrootserializable",
+      "elements": [
+        "template"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "shadowrootslotassignment",
+      "elements": [
+        "template"
+      ],
+      "kind": "enum",
+      "enum": [
+        "named",
+        "manual"
+      ],
+      "value": "\"named\"; \"manual\""
+    },
+    {
+      "name": "shape",
+      "elements": [
+        "area"
+      ],
+      "kind": "enum",
+      "enum": [
+        "circle",
+        "default",
+        "poly",
+        "rect"
+      ],
+      "value": "\"circle\"; \"default\"; \"poly\"; \"rect\""
+    },
+    {
+      "name": "size",
+      "elements": [
+        "input",
+        "select"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer greater than zero"
+    },
+    {
+      "name": "sizes",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Unordered set of unique space-separated tokens, ASCII case-insensitive, consisting of sizes*"
+    },
+    {
+      "name": "sizes",
+      "elements": [
+        "img",
+        "source"
+      ],
+      "kind": "text",
+      "value": "Valid source size list"
+    },
+    {
+      "name": "slot",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "span",
+      "elements": [
+        "col",
+        "colgroup"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer greater than zero"
+    },
+    {
+      "name": "spellcheck",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "true",
+        "false",
+        ""
+      ],
+      "value": "\"true\"; \"false\"; the empty string"
+    },
+    {
+      "name": "src",
+      "elements": [
+        "audio",
+        "embed",
+        "iframe",
+        "img",
+        "input",
+        "script",
+        "source",
+        "video",
+        "audio",
+        "track",
+        "video"
+      ],
+      "kind": "text",
+      "value": "Valid non-empty URL potentially surrounded by spaces"
+    },
+    {
+      "name": "srcdoc",
+      "elements": [
+        "iframe"
+      ],
+      "kind": "text",
+      "value": "The source of an iframe srcdoc document*"
+    },
+    {
+      "name": "srclang",
+      "elements": [
+        "track"
+      ],
+      "kind": "text",
+      "value": "Valid BCP 47 language tag"
+    },
+    {
+      "name": "srcset",
+      "elements": [
+        "img",
+        "source"
+      ],
+      "kind": "text",
+      "value": "Comma-separated list of image candidate strings"
+    },
+    {
+      "name": "start",
+      "elements": [
+        "ol"
+      ],
+      "kind": "number",
+      "value": "Valid integer"
+    },
+    {
+      "name": "step",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Valid floating-point number greater than zero, or \"any\""
+    },
+    {
+      "name": "style",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "CSS declarations*"
+    },
+    {
+      "name": "switch",
+      "elements": [
+        "input"
+      ],
+      "kind": "boolean",
+      "value": "Boolean attribute"
+    },
+    {
+      "name": "tabindex",
+      "elements": [
+        "*"
+      ],
+      "kind": "number",
+      "value": "Valid integer"
+    },
+    {
+      "name": "target",
+      "elements": [
+        "a",
+        "area"
+      ],
+      "kind": "text",
+      "value": "Valid navigable target name or keyword"
+    },
+    {
+      "name": "target",
+      "elements": [
+        "base"
+      ],
+      "kind": "text",
+      "value": "Valid navigable target name or keyword"
+    },
+    {
+      "name": "target",
+      "elements": [
+        "form"
+      ],
+      "kind": "text",
+      "value": "Valid navigable target name or keyword"
+    },
+    {
+      "name": "title",
+      "elements": [
+        "*"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "title",
+      "elements": [
+        "abbr",
+        "dfn"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "title",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "title",
+      "elements": [
+        "link"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "title",
+      "elements": [
+        "link",
+        "style"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "translate",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "yes",
+        "no",
+        ""
+      ],
+      "value": "\"yes\"; \"no\"; the empty string"
+    },
+    {
+      "name": "type",
+      "elements": [
+        "a",
+        "link"
+      ],
+      "kind": "text",
+      "value": "Valid MIME type string"
+    },
+    {
+      "name": "type",
+      "elements": [
+        "button"
+      ],
+      "kind": "enum",
+      "enum": [
+        "submit",
+        "reset",
+        "button"
+      ],
+      "value": "\"submit\"; \"reset\"; \"button\""
+    },
+    {
+      "name": "type",
+      "elements": [
+        "embed",
+        "object",
+        "source"
+      ],
+      "kind": "text",
+      "value": "Valid MIME type string"
+    },
+    {
+      "name": "type",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "input type keyword"
+    },
+    {
+      "name": "type",
+      "elements": [
+        "ol"
+      ],
+      "kind": "enum",
+      "enum": [
+        "1",
+        "a",
+        "A",
+        "i",
+        "I"
+      ],
+      "value": "\"1\"; \"a\"; \"A\"; \"i\"; \"I\""
+    },
+    {
+      "name": "type",
+      "elements": [
+        "script"
+      ],
+      "kind": "text",
+      "value": "\"module\"; \"importmap\"; \"speculationrules\"; a valid MIME type string that is not a JavaScript MIME type essence match"
+    },
+    {
+      "name": "usemap",
+      "elements": [
+        "img"
+      ],
+      "kind": "text",
+      "value": "Valid hash-name reference*"
+    },
+    {
+      "name": "value",
+      "elements": [
+        "button",
+        "option"
+      ],
+      "kind": "text",
+      "value": "Text"
+    },
+    {
+      "name": "value",
+      "elements": [
+        "data"
+      ],
+      "kind": "text",
+      "value": "Text*"
+    },
+    {
+      "name": "value",
+      "elements": [
+        "input"
+      ],
+      "kind": "text",
+      "value": "Varies*"
+    },
+    {
+      "name": "value",
+      "elements": [
+        "li"
+      ],
+      "kind": "number",
+      "value": "Valid integer"
+    },
+    {
+      "name": "value",
+      "elements": [
+        "meter",
+        "progress"
+      ],
+      "kind": "number",
+      "value": "Valid floating-point number"
+    },
+    {
+      "name": "width",
+      "elements": [
+        "canvas",
+        "embed",
+        "iframe",
+        "img",
+        "input",
+        "object",
+        "source",
+        "picture",
+        "video"
+      ],
+      "kind": "number",
+      "value": "Valid non-negative integer"
+    },
+    {
+      "name": "wrap",
+      "elements": [
+        "textarea"
+      ],
+      "kind": "enum",
+      "enum": [
+        "soft",
+        "hard"
+      ],
+      "value": "\"soft\"; \"hard\""
+    },
+    {
+      "name": "writingsuggestions",
+      "elements": [
+        "*"
+      ],
+      "kind": "enum",
+      "enum": [
+        "true",
+        "false",
+        ""
+      ],
+      "value": "\"true\"; \"false\"; the empty string"
+    }
+  ]
+}

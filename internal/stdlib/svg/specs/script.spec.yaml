@@ -1,0 +1,9 @@
+$name: script
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  type: string
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  crossorigin: { enum: [anonymous, use-credentials] }

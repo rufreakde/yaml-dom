@@ -1,0 +1,6 @@
+$name: stop
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  offset: string

@@ -1,17 +1,20 @@
 $attributes:
   accesskey: string
-  autocapitalize: { enum: ["off", none, "on", sentences, words, characters] }
+  autocapitalize: { enum: ["on", "off", none, sentences, words, characters] }
   autocorrect: { enum: ["on", "off"] }
   autofocus: boolean
   class: string
   contenteditable: any
+  customelementregistry: boolean
   dir: { enum: [ltr, rtl, auto] }
   draggable: { enum: ["true", "false"] }
   enterkeyhint: { enum: [enter, done, go, next, previous, search, send] }
+  headingoffset: number
+  headingreset: boolean
   hidden: any
   id: string
   inert: boolean
-  inputmode: { enum: [none, text, tel, url, email, numeric, decimal, search] }
+  inputmode: { enum: [none, text, tel, email, url, numeric, decimal, search] }
   is: string
   itemid: string
   itemprop: string

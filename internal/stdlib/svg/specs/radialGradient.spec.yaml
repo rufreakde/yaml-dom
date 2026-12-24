@@ -1,0 +1,16 @@
+$name: radialGradient
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  cx: string
+  cy: string
+  r: string
+  fx: string
+  fy: string
+  fr: string
+  gradientUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: gradientUnits }
+  gradientTransform: { type: string, name: gradientTransform }
+  spreadMethod: { enum: [pad, reflect, repeat], name: spreadMethod }
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }

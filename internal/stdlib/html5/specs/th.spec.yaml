@@ -1,6 +1,6 @@
 $name: th
 $void: false
-$categories: []
+$categories: [interactive]
 $content: flow
 $attributes:
   colspan: number

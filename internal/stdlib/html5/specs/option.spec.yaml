@@ -1,7 +1,7 @@
 $name: option
 $void: false
 $categories: []
-$content: text
+$content: [text, div, phrasing]
 $attributes:
   disabled: boolean
   label: string

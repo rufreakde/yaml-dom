@@ -1,0 +1,15 @@
+$name: feDisplacementMap
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  in: string
+  in2: string
+  scale: number
+  xChannelSelector: { enum: [R, G, B, A], name: xChannelSelector }
+  yChannelSelector: { enum: [R, G, B, A], name: yChannelSelector }

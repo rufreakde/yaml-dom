@@ -1,0 +1,15 @@
+$name: a
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  target: string
+  download: any
+  ping: string
+  rel: string
+  hreflang: string
+  type: string
+  xlinkTitle: { type: string, name: "xlink:title" }
+  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }

@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"yamldom/internal/compiler"
+	"github.com/rufreakde/yaml-dom/internal/compiler"
 )
 
 // Options configures Run.
@@ -26,6 +26,9 @@ type Options struct {
 	Out      io.Writer     // where status lines and errors go
 	Interval time.Duration // how often the sources are checked; default 300ms
 	OnReady  func(url string)
+	// Direct serves the build from a temporary folder and writes no dist
+	// folder into the Project.
+	Direct bool
 }
 
 type session struct {
@@ -33,6 +36,7 @@ type session struct {
 	out        io.Writer
 	extra      []string // Package folders outside the Project
 	cache      string   // preprocessor output kept between builds
+	outDir     string   // where builds go in direct mode; "" means <project>/dist
 	lastWarn   string
 
 	mu      sync.Mutex
@@ -59,6 +63,10 @@ func Run(ctx context.Context, root string, opt Options) error {
 		return err
 	}
 	defer os.RemoveAll(s.cache)
+	if opt.Direct {
+		s.outDir = filepath.Join(s.cache, "site")
+		s.dist = s.outDir
+	}
 
 	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", opt.Port))
 	if err != nil {
@@ -69,6 +77,9 @@ func Run(ctx context.Context, root string, opt Options) error {
 	defer srv.Close()
 	url := "http://" + strings.Replace(ln.Addr().String(), "127.0.0.1", "localhost", 1)
 	fmt.Fprintf(s.out, "watching %s\nserving  %s\n", root, url)
+	if opt.Direct {
+		fmt.Fprintln(s.out, "direct mode: nothing is written to dist/")
+	}
 
 	s.rebuild()
 	snap := s.scan()
@@ -117,7 +128,7 @@ func (s *session) logf(format string, a ...any) {
 // a build, so they run here like in `yamldom build`.
 func (s *session) rebuild() {
 	start := time.Now()
-	res, err := compiler.BuildWith(s.root, compiler.Options{HookCache: s.cache})
+	res, err := compiler.BuildWith(s.root, compiler.Options{HookCache: filepath.Join(s.cache, "hooks"), OutDir: s.outDir})
 	if res != nil {
 		if warn := strings.Join(res.Warnings, "\n"); warn != s.lastWarn { // not repeated on every save
 			for _, w := range res.Warnings {

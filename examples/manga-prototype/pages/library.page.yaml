@@ -5,9 +5,7 @@ $path: follows/library
 $head:
   title: Your library · ${state.brand}
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - library: {}
+  - shell:
+      $slots:
+        main:
+          - library: {}

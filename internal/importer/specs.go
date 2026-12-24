@@ -10,7 +10,7 @@ import (
 	"golang.org/x/net/html"
 	"gopkg.in/yaml.v3"
 
-	"yamldom/internal/stdlib"
+	"github.com/rufreakde/yaml-dom/internal/stdlib"
 )
 
 // The compiler checks every Element against its Spec, and real HTML often

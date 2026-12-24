@@ -1,16 +1,12 @@
 $import:
-  counts: data/counts.query.yaml
   resultBar: components/resultBar.comp.yaml
   dealGrid: components/dealGrid.comp.yaml
   dealCard: components/dealCard.comp.yaml
 $inputs:
   deals: list
 $content:
-  # counts has exactly one row; looping over it is the only way to read it.
-  - $each: row in ${counts}
-    $content:
-      - resultBar:
-          count: ${row.total}
+  - resultBar:
+      count: ${deals.length}
   - dealGrid:
       $slots:
         cards:

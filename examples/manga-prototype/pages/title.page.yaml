@@ -10,10 +10,8 @@ $head:
   meta:
     description: ${series.synopsis}
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - titleDetail:
-                series: ${series}
+  - shell:
+      $slots:
+        main:
+          - titleDetail:
+              series: ${series}

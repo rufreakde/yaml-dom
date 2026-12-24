@@ -198,6 +198,9 @@ func componentName(tag string) string {
 // element converts an Element to one of the three forms of SPEC section 7.1,
 // and returns its Spec. Both are nil if it cannot be written at all.
 func (im *importer) element(n *html.Node) (*yaml.Node, *elementSpec) {
+	if n.Namespace != "" {
+		return im.foreignElement(n)
+	}
 	name, _ := camel(n.Data)
 	spec, custom := im.spec(name, n.Data)
 	if strings.Contains(name, ".") {
@@ -227,9 +230,6 @@ func (im *importer) element(n *html.Node) (*yaml.Node, *elementSpec) {
 			}
 			list.Content = append(list.Content, node)
 		case html.CommentNode:
-			if strings.Contains(c.Data, "--") {
-				im.warn(`comment %q: the compiler rewrites "--" as "- -"`, c.Data)
-			}
 			list.Content = append(list.Content, single("$comment", lit(c.Data)))
 		}
 	}
@@ -276,10 +276,6 @@ func (im *importer) checkLimits(n *html.Node) {
 		return
 	}
 	switch n.Data {
-	case "pre", "textarea", "listing":
-		if strings.HasPrefix(first.Data, "\n") {
-			im.warn("<%s> starts with an empty line, which the compiler loses", n.Data)
-		}
 	case "iframe", "noembed", "noframes", "xmp", "plaintext":
 		if strings.ContainsAny(first.Data, "<>&") {
 			im.warn("<%s> holds raw text, which the compiler escapes", n.Data)

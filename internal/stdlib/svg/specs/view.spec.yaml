@@ -1,0 +1,8 @@
+$name: view
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  viewBox: { type: string, name: viewBox }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }
+  zoomAndPan: { enum: [disable, magnify], name: zoomAndPan }

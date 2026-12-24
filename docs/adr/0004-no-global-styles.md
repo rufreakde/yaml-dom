@@ -6,4 +6,5 @@ Every stylesheet belongs to a Component and is scoped to that Component's root b
 
 - Design tokens (CSS custom properties and font declarations, no selectors) are the one exception, declared in the head. Without them, colours and fonts would be copied into every Component.
 - Only Components the Document actually uses contribute styles, so unused imports add nothing to the output.
+- Every example site ended up repeating `margin: 0` on each page's body and a border-box mixin in most stylesheets. That is answered by `reset: true`, a small baseline the compiler emits and a Project cannot change or extend. It removes the repetition without allowing a global stylesheet.
 - Scoped styles can be merged safely into a single output stylesheet.

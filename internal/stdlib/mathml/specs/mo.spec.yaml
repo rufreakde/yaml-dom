@@ -1,0 +1,16 @@
+$name: mo
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  form: { enum: [prefix, infix, postfix] }
+  fence: { enum: ["true", "false"] }
+  separator: { enum: ["true", "false"] }
+  stretchy: { enum: ["true", "false"] }
+  symmetric: { enum: ["true", "false"] }
+  largeop: { enum: ["true", "false"] }
+  movablelimits: { enum: ["true", "false"] }
+  lspace: string
+  rspace: string
+  minsize: string
+  maxsize: string

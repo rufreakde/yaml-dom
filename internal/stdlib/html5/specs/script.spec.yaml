@@ -5,11 +5,11 @@ $content: text
 $attributes:
   src: string
   type: string
+  nomodule: boolean
   async: boolean
   defer: boolean
-  nomodule: boolean
   crossorigin: { enum: [anonymous, use-credentials] }
   integrity: string
   referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }
   blocking: string
-  fetchpriority: { enum: [high, low, auto] }
+  fetchpriority: { enum: [auto, high, low] }

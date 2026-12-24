@@ -1,0 +1,17 @@
+$name: feComposite
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  in: string
+  in2: string
+  operator: { enum: [over, in, out, atop, xor, lighter, arithmetic] }
+  k1: number
+  k2: number
+  k3: number
+  k4: number

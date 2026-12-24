@@ -7,7 +7,7 @@ $attributes:
   crossorigin: { enum: [anonymous, use-credentials] }
   preload: { enum: [none, metadata, auto] }
   autoplay: boolean
+  loading: { enum: [lazy, eager] }
   loop: boolean
   muted: boolean
   controls: boolean
-  loading: { enum: [eager, lazy] }

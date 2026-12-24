@@ -7,7 +7,5 @@ $path: chapter/${chapter.id}
 $head:
   title: ${chapter.title}, Ch. ${chapter.number} · ${state.brand}
 $body:
-  style: "margin: 0"
-  $content:
-    - reader:
-        chapter: ${chapter}
+  - reader:
+      chapter: ${chapter}

@@ -1,0 +1,11 @@
+$name: mask
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  maskUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: maskUnits }
+  maskContentUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: maskContentUnits }

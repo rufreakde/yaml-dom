@@ -1,4 +1,4 @@
 $name: head
 $void: false
 $categories: []
-$content: [title, base, link, meta, style, script, noscript, template]
+$content: metadata

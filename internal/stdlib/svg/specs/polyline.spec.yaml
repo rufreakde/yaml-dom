@@ -1,0 +1,7 @@
+$name: polyline
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  points: string
+  pathLength: { type: number, name: pathLength }

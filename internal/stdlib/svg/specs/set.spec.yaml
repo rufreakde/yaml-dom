@@ -1,0 +1,18 @@
+$name: set
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  attributeName: { type: string, name: attributeName }
+  attributeType: { enum: [CSS, XML, auto], name: attributeType }
+  begin: string
+  dur: string
+  end: string
+  min: string
+  max: string
+  restart: { enum: [always, whenNotActive, never] }
+  repeatCount: { type: string, name: repeatCount }
+  repeatDur: { type: string, name: repeatDur }
+  to: string

@@ -1,0 +1,10 @@
+$name: mpadded
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  width: string
+  height: string
+  depth: string
+  lspace: string
+  voffset: string

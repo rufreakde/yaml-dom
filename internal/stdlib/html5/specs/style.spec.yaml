@@ -1,7 +1,8 @@
 $name: style
 $void: false
-$categories: [metadata]
+$categories: [metadata, flow]
 $content: text
 $attributes:
   media: string
   blocking: string
+  title: string

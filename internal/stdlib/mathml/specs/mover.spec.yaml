@@ -1,0 +1,6 @@
+$name: mover
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  accent: { enum: ["true", "false"] }

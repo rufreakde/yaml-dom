@@ -1,0 +1,13 @@
+$name: symbol
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  viewBox: { type: string, name: viewBox }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }
+  refX: { type: string, name: refX }
+  refY: { type: string, name: refY }

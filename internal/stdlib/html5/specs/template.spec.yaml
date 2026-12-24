@@ -3,9 +3,10 @@ $void: false
 $categories: [metadata, flow, phrasing]
 $content: transparent
 $attributes:
+  for: string
   shadowrootmode: { enum: [open, closed] }
   shadowrootdelegatesfocus: boolean
-  shadowrootclonable: boolean
   shadowrootserializable: boolean
   shadowrootslotassignment: { enum: [named, manual] }
+  shadowrootclonable: boolean
   shadowrootcustomelementregistry: boolean

@@ -1,0 +1,13 @@
+$name: feSpotLight
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: number
+  y: number
+  z: number
+  pointsAtX: { type: number, name: pointsAtX }
+  pointsAtY: { type: number, name: pointsAtY }
+  pointsAtZ: { type: number, name: pointsAtZ }
+  specularExponent: { type: number, name: specularExponent }
+  limitingConeAngle: { type: number, name: limitingConeAngle }

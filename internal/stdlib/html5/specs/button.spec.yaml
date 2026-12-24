@@ -3,17 +3,17 @@ $void: false
 $categories: [flow, phrasing, interactive]
 $content: phrasing
 $attributes:
-  formaction: string
-  formenctype: { enum: [application/x-www-form-urlencoded, multipart/form-data, text/plain] }
-  formmethod: { enum: [get, post, dialog] }
-  formnovalidate: boolean
-  formtarget: string
-  popovertarget: string
-  popovertargetaction: { enum: [toggle, show, hide] }
   command: string
   commandfor: string
   disabled: boolean
   form: string
+  formaction: string
+  formenctype: { enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"] }
+  formmethod: { enum: [get, post, dialog] }
+  formnovalidate: boolean
+  formtarget: string
   name: string
+  popovertarget: string
+  popovertargetaction: { enum: [toggle, show, hide] }
   type: { enum: [submit, reset, button] }
   value: string

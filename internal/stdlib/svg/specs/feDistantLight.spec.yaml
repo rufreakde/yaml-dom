@@ -1,0 +1,7 @@
+$name: feDistantLight
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  azimuth: number
+  elevation: number

@@ -10,7 +10,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"yamldom/internal/stdlib"
+	"github.com/rufreakde/yaml-dom/internal/stdlib"
 )
 
 // AttrSpec is the declared type of one attribute.
@@ -18,6 +18,9 @@ type AttrSpec struct {
 	Type     string // string, number, boolean, any, enum
 	Enum     []string
 	Required bool
+	// Name is the attribute's real spelling when it is not the kebab-case of
+	// the key: viewBox, xlink:href.
+	Name string
 }
 
 // Spec is the definition of one Element.
@@ -27,51 +30,108 @@ type Spec struct {
 	Categories map[string]bool
 	Content    []string // categories and element tags; see allows
 	Attrs      map[string]AttrSpec
+	lib        *library
 }
 
+// library is one Standard library package: html5, svg or mathml.
 type library struct {
+	name    string
 	specs   map[string]*Spec
 	globals map[string]AttrSpec
 }
 
+// The element that switches into each optional package.
+var packageRoots = map[string]string{"svg": "svg", "mathml": "math"}
+
 var (
 	stdOnce sync.Once
-	std     *library
+	std     map[string]*library
 	stdErr  error
 )
 
-// standardLibrary loads the embedded HTML5 Specs once.
-func standardLibrary() (*library, error) {
+// standardLibrary loads the embedded packages once.
+func standardLibrary() (map[string]*library, error) {
 	stdOnce.Do(func() {
-		lib := &library{specs: map[string]*Spec{}}
-		entries, err := fs.ReadDir(stdlib.FS, "html5/specs")
-		if err != nil {
-			stdErr = err
-			return
-		}
-		for _, e := range entries {
-			name := "html5/specs/" + e.Name()
-			var root yaml.Node
-			raw, _ := fs.ReadFile(stdlib.FS, name)
-			if stdErr = yaml.Unmarshal(raw, &root); stdErr != nil {
-				return
-			}
-			s, err := parseSpec(root.Content[0])
+		libs := map[string]*library{}
+		for _, pkg := range []string{"html5", "svg", "mathml"} {
+			lib := &library{name: pkg, specs: map[string]*Spec{}}
+			entries, err := fs.ReadDir(stdlib.FS, pkg+"/specs")
 			if err != nil {
-				stdErr = fmt.Errorf("%s: %w", name, err)
+				stdErr = err
 				return
 			}
-			lib.specs[strings.TrimSuffix(e.Name(), ".spec.yaml")] = s
+			for _, e := range entries {
+				name := pkg + "/specs/" + e.Name()
+				var root yaml.Node
+				raw, _ := fs.ReadFile(stdlib.FS, name)
+				if stdErr = yaml.Unmarshal(raw, &root); stdErr != nil {
+					return
+				}
+				s, err := parseSpec(root.Content[0])
+				if err != nil {
+					stdErr = fmt.Errorf("%s: %w", name, err)
+					return
+				}
+				s.lib = lib
+				lib.specs[strings.TrimSuffix(e.Name(), ".spec.yaml")] = s
+			}
+			var g yaml.Node
+			raw, _ := fs.ReadFile(stdlib.FS, pkg+"/globals.yaml")
+			if stdErr = yaml.Unmarshal(raw, &g); stdErr != nil {
+				return
+			}
+			if lib.globals, stdErr = parseAttrs(get(g.Content[0], "$attributes")); stdErr != nil {
+				stdErr = fmt.Errorf("%s/globals.yaml: %w", pkg, stdErr)
+				return
+			}
+			libs[pkg] = lib
 		}
-		var g yaml.Node
-		raw, _ := fs.ReadFile(stdlib.FS, "html5/globals.yaml")
-		if stdErr = yaml.Unmarshal(raw, &g); stdErr != nil {
-			return
-		}
-		lib.globals, stdErr = parseAttrs(get(g.Content[0], "$attributes"))
-		std = lib
+		std = libs
 	})
 	return std, stdErr
+}
+
+// findSpec resolves an Element name. A custom Spec the file imports comes
+// first. Otherwise the position decides: inside <svg> or <math> a name means
+// that package's Element (so `a` and `title` there are the SVG ones); elsewhere
+// it is HTML. svg and math themselves switch packages, if the Project has
+// enabled them in its config.
+func (p *Project) findSpec(f *File, ns, key string) (*Spec, error) {
+	if s := f.Specs[key]; s != nil {
+		return s, nil
+	}
+	if ns != "" {
+		if s := p.libs[ns].specs[key]; s != nil {
+			return s, nil
+		}
+		return nil, fmt.Errorf("unknown Element %q inside <%s>: it is not in the %s package", key, packageRoots[ns], ns)
+	}
+	for pkg, rootName := range packageRoots {
+		if key == rootName {
+			if !p.enabled[pkg] {
+				return nil, fmt.Errorf("<%s> needs the %s package: add it to stdlib in yamldom.config.yaml", key, pkg)
+			}
+			return p.libs[pkg].specs[key], nil
+		}
+	}
+	if s := p.lib.specs[key]; s != nil {
+		return s, nil
+	}
+	return nil, fmt.Errorf("unknown Element %q: it is not in the Standard library and no Spec is imported for it", key)
+}
+
+// childPackage is the package the content of an Element belongs to.
+func (s *Spec) childPackage(current string) string {
+	if s.lib == nil {
+		return current
+	}
+	switch {
+	case s.Tag == "foreignObject" && s.lib.name == "svg":
+		return "" // HTML again
+	case s.Tag == packageRoots[s.lib.name]:
+		return s.lib.name
+	}
+	return current
 }
 
 func parseSpec(n *yaml.Node) (*Spec, error) {
@@ -138,11 +198,12 @@ func parseAttrs(n *yaml.Node) (map[string]AttrSpec, error) {
 				Type     string   `yaml:"type"`
 				Enum     []string `yaml:"enum"`
 				Required bool     `yaml:"required"`
+				Name     string   `yaml:"name"`
 			}
 			if err := v.Decode(&m); err != nil {
 				return nil, fmt.Errorf("attribute %q: %w", name, err)
 			}
-			a = AttrSpec{Type: m.Type, Enum: m.Enum, Required: m.Required}
+			a = AttrSpec{Type: m.Type, Enum: m.Enum, Required: m.Required, Name: m.Name}
 			if m.Enum != nil {
 				a.Type = "enum"
 			}

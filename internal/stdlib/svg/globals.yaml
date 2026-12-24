@@ -1,0 +1,76 @@
+$attributes:
+  id: string
+  class: string
+  style: string
+  lang: string
+  tabindex: number
+  autofocus: boolean
+  xmlLang: { type: string, name: "xml:lang" }
+  xmlSpace: { enum: [default, preserve], name: "xml:space" }
+  xmlns: string
+  xmlnsXlink: { type: string, name: "xmlns:xlink" }
+  role: string
+  requiredExtensions: { type: string, name: requiredExtensions }
+  systemLanguage: { type: string, name: systemLanguage }
+  transform: string
+  fill: string
+  fillOpacity: string
+  fillRule: { enum: [nonzero, evenodd] }
+  stroke: string
+  strokeWidth: string
+  strokeOpacity: string
+  strokeLinecap: { enum: [butt, round, square] }
+  strokeLinejoin: { enum: [miter, miter-clip, round, bevel, arcs] }
+  strokeMiterlimit: string
+  strokeDasharray: string
+  strokeDashoffset: string
+  opacity: string
+  color: string
+  display: string
+  visibility: string
+  overflow: string
+  clip: string
+  clipPath: string
+  clipRule: { enum: [nonzero, evenodd] }
+  mask: string
+  maskType: { enum: [luminance, alpha] }
+  filter: string
+  cursor: string
+  pointerEvents: string
+  fontFamily: string
+  fontSize: string
+  fontSizeAdjust: string
+  fontStyle: string
+  fontWeight: string
+  fontVariant: string
+  fontStretch: string
+  letterSpacing: string
+  wordSpacing: string
+  textAnchor: { enum: [start, middle, end] }
+  textDecoration: string
+  textOverflow: string
+  textRendering: string
+  whiteSpace: string
+  dominantBaseline: string
+  alignmentBaseline: string
+  baselineShift: string
+  direction: { enum: [ltr, rtl] }
+  unicodeBidi: string
+  writingMode: string
+  imageRendering: string
+  shapeRendering: string
+  colorInterpolation: { enum: [auto, sRGB, linearRGB] }
+  colorInterpolationFilters: { enum: [auto, sRGB, linearRGB] }
+  floodColor: string
+  floodOpacity: string
+  lightingColor: string
+  stopColor: string
+  stopOpacity: string
+  markerStart: string
+  markerMid: string
+  markerEnd: string
+  paintOrder: string
+  vectorEffect: string
+  mixBlendMode: string
+  isolation: string
+  transformOrigin: string

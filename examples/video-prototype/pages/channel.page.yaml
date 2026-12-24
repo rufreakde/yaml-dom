@@ -15,23 +15,21 @@ $head:
     description: ${channel.about}
 
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - channelHeader:
-                slug: ${channel.slug}
-                name: ${channel.name}
-                handle: ${channel.handle}
-                subscribers: ${channel.subscribers}
-                about: ${channel.about}
-                $slots:
-                  action:
-                    - subscribeButton:
-                        channel: ${channel.slug}
-                        name: ${channel.name}
-                        pressed: ${channel.subscribed}
-                        label: ${channel.subscribeLabel}
-            - videoFeed:
-                onlyChannel: ${channel.slug}
+  - shell:
+      $slots:
+        main:
+          - channelHeader:
+              slug: ${channel.slug}
+              name: ${channel.name}
+              handle: ${channel.handle}
+              subscribers: ${channel.subscribers}
+              about: ${channel.about}
+              $slots:
+                action:
+                  - subscribeButton:
+                      channel: ${channel.slug}
+                      name: ${channel.name}
+                      pressed: ${channel.subscribed}
+                      label: ${channel.subscribeLabel}
+          - videoFeed:
+              onlyChannel: ${channel.slug}

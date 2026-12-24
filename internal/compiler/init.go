@@ -14,7 +14,7 @@ var starter = map[string]string{
 	"yamldom.config.yaml": `# Everything that affects a build is written in this Project.
 depth: 10                 # deepest folder nesting; YAML_DOM_PROJ_DEPTH overrides it
 stdlib:
-  - html5                 # the Standard library ships with the compiler
+  - html5                 # the Standard library ships with the compiler; add svg and mathml for inline SVG and MathML
 names: {}                 # overrides for the camelCase to HTML name mapping
 preprocess:               # file extension to command; ${in} and ${out} are filled in
   .scss: sass --no-source-map ${in} ${out}

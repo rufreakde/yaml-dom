@@ -73,12 +73,12 @@ func (b *builder) control(item *yaml.Node, f *File, sc *Scope, ex *ectx, slots f
 		return slots[n.Value], true, nil
 	}
 	if n := get(item, "$if"); n != nil {
-		v, err := sc.eval(n)
+		holds, err := sc.test(n)
 		if err != nil {
 			return nil, true, errAt(f, n, "%v", err)
 		}
 		branch := get(item, "$content")
-		if !present(v) {
+		if !holds {
 			branch = get(item, "$else")
 		}
 		if branch == nil {
@@ -279,6 +279,9 @@ func (b *builder) use(nameN, val *yaml.Node, f *File, sc *Scope, ex *ectx, slots
 		} else if ex.counters["feature "+short]++; ex.counters["feature "+short] > 1 {
 			seg += "-" + strconv.Itoa(ex.counters["feature "+short])
 		}
+		if target.Top["$script"] != nil {
+			ex.doc.markUsed(target) // a Feature may own a script, like a Component
+		}
 		ex2 := &ectx{doc: ex.doc, path: append(append([]string{}, ex.path...), seg), counters: map[string]int{}}
 		nodes, err := b.uses(target.Top["$content"], target, tsc, ex2, fill)
 		if err != nil || b.release {
@@ -360,12 +363,14 @@ func inputsJSON(passed []passedInput) string {
 // its Spec: the Element must exist, its attributes must be declared and of the
 // right type, and its content must fit the content model.
 func (b *builder) element(keyN, val *yaml.Node, f *File, sc *Scope, fill fills) (*Element, error) {
-	spec := f.Specs[keyN.Value]
-	if spec == nil {
-		spec = b.p.lib.specs[keyN.Value]
+	spec, err := b.p.findSpec(f, sc.pkg, keyN.Value)
+	if err != nil {
+		return nil, errAt(f, keyN, "%v", err)
 	}
-	if spec == nil {
-		return nil, errAt(f, keyN, "unknown Element %q: it is not in the Standard library and no Spec is imported for it", keyN.Value)
+	if pkg := spec.childPackage(sc.pkg); pkg != sc.pkg {
+		inner := *sc
+		inner.pkg = pkg
+		sc = &inner
 	}
 	el := &Element{Tag: spec.Tag, spec: spec}
 	setText := func(n *yaml.Node) error {
@@ -379,7 +384,6 @@ func (b *builder) element(keyN, val *yaml.Node, f *File, sc *Scope, fill fills) 
 		return nil
 	}
 	seen := map[string]bool{}
-	var err error
 	switch val.Kind {
 	case yaml.ScalarNode:
 		err = setText(val)
@@ -396,7 +400,7 @@ func (b *builder) element(keyN, val *yaml.Node, f *File, sc *Scope, fill fills) 
 			case strings.HasPrefix(k.Value, "$"):
 				err = errAt(f, k, "%q is not allowed on an Element", k.Value)
 			default:
-				decl, ok := b.p.lib.attrSpec(spec, k.Value)
+				decl, ok := spec.lib.attrSpec(spec, k.Value)
 				if !ok {
 					err = errAt(f, k, "<%s> has no attribute %q", spec.Tag, k.Value)
 					break
@@ -418,7 +422,11 @@ func (b *builder) element(keyN, val *yaml.Node, f *File, sc *Scope, fill fills) 
 					break // left out
 				}
 				seen[k.Value] = true
-				el.Attrs = append(el.Attrs, Attr{Name: b.p.htmlName(k.Value), Value: txt, Bare: bare})
+				name := decl.Name
+				if name == "" {
+					name = b.p.htmlName(k.Value)
+				}
+				el.Attrs = append(el.Attrs, Attr{Name: name, Value: txt, Bare: bare})
 			}
 		}
 	}

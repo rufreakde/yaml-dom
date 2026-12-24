@@ -1,0 +1,12 @@
+$name: feFuncA
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  type: { enum: [identity, table, discrete, linear, gamma] }
+  tableValues: { type: string, name: tableValues }
+  slope: number
+  intercept: number
+  amplitude: number
+  exponent: number
+  offset: number

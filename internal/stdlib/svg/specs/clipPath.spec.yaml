@@ -1,0 +1,6 @@
+$name: clipPath
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  clipPathUnits: { enum: [userSpaceOnUse, objectBoundingBox], name: clipPathUnits }

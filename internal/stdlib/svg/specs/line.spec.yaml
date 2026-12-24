@@ -1,0 +1,10 @@
+$name: line
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x1: string
+  y1: string
+  x2: string
+  y2: string
+  pathLength: { type: number, name: pathLength }

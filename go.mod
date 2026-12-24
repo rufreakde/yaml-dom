@@ -1,4 +1,4 @@
-module yamldom
+module github.com/rufreakde/yaml-dom
 
 go 1.26.1
 

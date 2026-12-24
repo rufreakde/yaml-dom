@@ -2,3 +2,5 @@ $name: abbr
 $void: false
 $categories: [flow, phrasing]
 $content: phrasing
+$attributes:
+  title: string

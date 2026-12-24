@@ -5,13 +5,13 @@ $content: [source, track, transparent]
 $attributes:
   src: string
   crossorigin: { enum: [anonymous, use-credentials] }
+  poster: string
   preload: { enum: [none, metadata, auto] }
   autoplay: boolean
+  playsinline: boolean
+  loading: { enum: [lazy, eager] }
   loop: boolean
   muted: boolean
   controls: boolean
-  loading: { enum: [eager, lazy] }
-  poster: string
-  playsinline: boolean
   width: number
   height: number

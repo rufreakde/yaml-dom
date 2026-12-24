@@ -1,0 +1,8 @@
+$name: fePointLight
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: number
+  y: number
+  z: number

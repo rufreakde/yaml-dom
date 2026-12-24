@@ -13,18 +13,16 @@ $head:
     description: ${deal.description}
 
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - dealDetail:
-                slug: ${deal.slug}
-                title: ${deal.title}
-                image: /assets/products/${deal.slug}.svg
-                departmentLabel: ${deal.departmentLabel}
-                price: ${deal.price}
-                was: ${deal.was}
-                discount: ${deal.discount}
-                label: ${deal.label}
-                description: ${deal.description}
+  - shell:
+      $slots:
+        main:
+          - dealDetail:
+              slug: ${deal.slug}
+              title: ${deal.title}
+              image: /assets/products/${deal.slug}.svg
+              departmentLabel: ${deal.departmentLabel}
+              price: ${deal.price}
+              was: ${deal.was}
+              discount: ${deal.discount}
+              label: ${deal.label}
+              description: ${deal.description}

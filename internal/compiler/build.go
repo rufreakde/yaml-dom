@@ -50,6 +50,9 @@ type Options struct {
 	// HookCache is a folder where preprocessor output is kept between builds.
 	// A hook is run again only when a file in its source folder has changed.
 	HookCache string
+	// OutDir, if set, receives the output in place of <project>/dist, and
+	// nothing is written into the Project (apart from a missing Pin).
+	OutDir string
 }
 
 // BuildWith is Build with Options.
@@ -68,6 +71,9 @@ func BuildWith(root string, opt Options) (*Result, error) {
 	}
 	sort.Strings(res.Sources)
 	dist, staging := filepath.Join(p.Root, "dist"), filepath.Join(p.Root, ".dist-build")
+	if opt.OutDir != "" {
+		dist, staging = opt.OutDir, opt.OutDir+"-build"
+	}
 	b := newBuilder(p, release, staging)
 	b.hookCache = opt.HookCache
 	err = b.build(res)
@@ -331,6 +337,7 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 		return attrs
 	}
 	var tokens, fontFaces []string
+	reset := false
 
 	apply := func(n *yaml.Node, f *File, sc *Scope) error {
 		if n == nil {
@@ -371,6 +378,13 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 				}
 				for j := 0; j+1 < len(v.Content); j += 2 {
 					tokens = append(tokens, "--"+b.p.htmlName(v.Content[j].Value)+":"+v.Content[j+1].Value)
+				}
+			case "reset":
+				if f.Kind != KindIndex {
+					return errAt(f, k, "reset is set only in the Index")
+				}
+				if err := v.Decode(&reset); err != nil {
+					return errAt(f, v, "reset is true or false")
 				}
 			case "fonts":
 				if f.Kind != KindIndex {
@@ -437,6 +451,9 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 	if err := items(links, "link"); err != nil {
 		return nil, nil, err
 	}
+	if reset {
+		add(&Element{Tag: "style", Attrs: gen(), Children: []Node{Text(ResetCSS)}})
+	}
 	if len(fontFaces) > 0 {
 		add(&Element{Tag: "style", Attrs: gen(), Children: []Node{Text(strings.Join(fontFaces, ""))}})
 	}
@@ -472,6 +489,11 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 	}
 	return lines, htmlAttrs, nil
 }
+
+// ResetCSS is the fixed page-wide baseline that `reset: true` in $head emits.
+// It is the only document-wide styling besides Design tokens and fonts, and a
+// Project cannot change it: there are no global stylesheets.
+const ResetCSS = "*,*::before,*::after{box-sizing:border-box}body{margin:0}"
 
 var fontFormats = map[string]string{".woff2": "woff2", ".woff": "woff", ".ttf": "truetype", ".otf": "opentype"}
 

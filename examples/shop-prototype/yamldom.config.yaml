@@ -1,6 +1,7 @@
 depth: 10
 stdlib:
   - html5
+  - svg
 names: {}
 preprocess:
   .scss: sass --no-source-map ${in} ${out}

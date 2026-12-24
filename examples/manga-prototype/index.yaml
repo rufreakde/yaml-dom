@@ -8,6 +8,7 @@ $state:
   brand: Quirefold
 
 $head:
+  reset: true
   title: Quirefold · comics shelf
   lang: en
   charset: utf-8
@@ -32,11 +33,9 @@ $head:
 
 # No global styles exist, so the one page-wide reset sits on <body> itself.
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - featured: {}
-            - latestUpdates: {}
-            - recentlyAdded: {}
+  - shell:
+      $slots:
+        main:
+          - featured: {}
+          - latestUpdates: {}
+          - recentlyAdded: {}

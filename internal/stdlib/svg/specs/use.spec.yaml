@@ -1,0 +1,11 @@
+$name: use
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  x: string
+  y: string
+  width: string
+  height: string

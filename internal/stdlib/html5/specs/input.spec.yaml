@@ -3,13 +3,6 @@ $void: true
 $categories: [flow, phrasing, interactive]
 $content: none
 $attributes:
-  formaction: string
-  formenctype: { enum: [application/x-www-form-urlencoded, multipart/form-data, text/plain] }
-  formmethod: { enum: [get, post, dialog] }
-  formnovalidate: boolean
-  formtarget: string
-  popovertarget: string
-  popovertargetaction: { enum: [toggle, show, hide] }
   accept: string
   alpha: boolean
   alt: string
@@ -19,6 +12,11 @@ $attributes:
   dirname: string
   disabled: boolean
   form: string
+  formaction: string
+  formenctype: { enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"] }
+  formmethod: { enum: [get, post, dialog] }
+  formnovalidate: boolean
+  formtarget: string
   height: number
   list: string
   max: string
@@ -29,11 +27,15 @@ $attributes:
   name: string
   pattern: string
   placeholder: string
+  popovertarget: string
+  popovertargetaction: { enum: [toggle, show, hide] }
   readonly: boolean
   required: boolean
   size: number
   src: string
-  step: string
+  step: number
+  switch: boolean
   type: { enum: [hidden, text, search, tel, url, email, password, date, month, week, time, datetime-local, number, range, color, checkbox, radio, file, submit, image, reset, button] }
   value: string
   width: number
+  title: string

@@ -344,3 +344,53 @@ func TestProjectsGoStylePattern(t *testing.T) {
 		t.Error("a pattern that matches no Project should be an error")
 	}
 }
+
+func TestWatchDirectWritesNoDist(t *testing.T) {
+	dir := t.TempDir()
+	for rel, content := range map[string]string{"index.yaml": page("Direct"), "components/c.comp.yaml": comp} {
+		full := filepath.Join(dir, filepath.FromSlash(rel))
+		os.MkdirAll(filepath.Dir(full), 0o755)
+		os.WriteFile(full, []byte(content), 0o644)
+	}
+	out := &syncBuffer{}
+	ctx, cancel := context.WithCancel(context.Background())
+	ready := make(chan string, 1)
+	done := make(chan error, 1)
+	go func() {
+		done <- Run(ctx, dir, Options{Out: out, Direct: true, Interval: 40 * time.Millisecond, OnReady: func(u string) { ready <- u }})
+	}()
+	var url string
+	select {
+	case url = <-ready:
+	case <-time.After(20 * time.Second):
+		t.Fatal("watch did not start")
+	}
+	get := func() string {
+		resp, err := http.Get(url + "/")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		body, _ := io.ReadAll(resp.Body)
+		return string(body)
+	}
+	if body := get(); !strings.Contains(body, "<h1>Direct</h1>") {
+		t.Fatalf("direct mode should serve the build:\n%s", body)
+	}
+	os.WriteFile(filepath.Join(dir, "index.yaml"), []byte(page("Changed")), 0o644)
+	deadline := time.Now().Add(20 * time.Second)
+	for !strings.Contains(get(), "<h1>Changed</h1>") {
+		if time.Now().After(deadline) {
+			t.Fatalf("the change was not served\n%s", out.String())
+		}
+		time.Sleep(40 * time.Millisecond)
+	}
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if e.Name() != "index.yaml" && e.Name() != "components" {
+			t.Errorf("direct mode wrote %q into the Project", e.Name())
+		}
+	}
+	cancel()
+	<-done
+}

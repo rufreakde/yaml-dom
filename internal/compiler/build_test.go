@@ -351,10 +351,11 @@ func TestCustomSpec(t *testing.T) {
 }
 
 func TestStandardLibraryLoads(t *testing.T) {
-	lib, err := standardLibrary()
+	libs, err := standardLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
+	lib := libs["html5"]
 	if len(lib.specs) < 110 {
 		t.Errorf("only %d Specs", len(lib.specs))
 	}
@@ -494,4 +495,137 @@ func TestScriptNeighboursAreCopied(t *testing.T) {
 	if n := strings.Count(string(html), `src="scripts/a.js"`); n != 1 {
 		t.Errorf("the page should load the shared script once, got %d", n)
 	}
+}
+
+func TestEqualityLengthResetAndFeatureScript(t *testing.T) {
+	files := map[string]string{
+		"components/row.comp.yaml": "$inputs:\n  name: string\n$root:\n  li: ${name}\n",
+		"components/list.comp.yaml": `$inputs:
+  total: number
+  kind: { enum: [plain, bold], default: plain }
+$root:
+  ul:
+    dataTotal: ${total}
+    $content:
+      - $if: ${kind} == bold
+        $content:
+          - li: BOLD
+      - $if: ${kind} != "bold"
+        $content:
+          - li: PLAIN
+      - $slot: rows
+`,
+		"features/team.feature.yaml": `$script: scripts/team.js
+$import:
+  people: data/people.data.yaml
+  list: components/list.comp.yaml
+  row: components/row.comp.yaml
+$inputs:
+  team: string
+$content:
+  - list:
+      total: ${people.length}
+      $slots:
+        rows:
+          - $each: person in ${people}
+            $key: person.name
+            $content:
+              - $if: ${person.team} == ${team}
+                $content:
+                  - row: { name: "${person.name}" }
+`,
+		"scripts/team.js":       "export {};\n",
+		"data/people.data.yaml": "- { name: Ada, team: red }\n- { name: Bo, team: blue }\n- { name: Cy, team: red }\n- { name: Di }\n",
+		"index.yaml": `$import:
+  team: features/team.feature.yaml
+$head:
+  reset: true
+$body:
+  - team: { team: red }
+`}
+	html, dir := build(t, files, true)
+	wantContains(t, html,
+		`<style>`+ResetCSS+`</style>`,
+		`<script type="module" src="scripts/team.js"></script>`,
+		`<ul id="index-team-list-1" data-total="4" data-yd="list"><li>PLAIN</li><li id="index-team-row-Ada" data-yd="row">Ada</li><li id="index-team-row-Cy" data-yd="row">Cy</li></ul>`)
+	wantAbsent(t, html, "BOLD", ">Bo<", ">Di<")
+	if _, err := os.Stat(filepath.Join(dir, "dist", "scripts", "team.js")); err != nil {
+		t.Errorf("a Feature's script should be built: %v", err)
+	}
+
+	// Building elsewhere leaves the Project untouched.
+	other := project(t, files)
+	out := filepath.Join(t.TempDir(), "site")
+	if _, err := BuildWith(other, Options{OutDir: out}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(out, "index.html")); err != nil {
+		t.Errorf("OutDir should receive the build: %v", err)
+	}
+	for _, name := range []string{"dist", ".dist-build"} {
+		if _, err := os.Stat(filepath.Join(other, name)); err == nil {
+			t.Errorf("with OutDir, %s should not appear in the Project", name)
+		}
+	}
+}
+
+func TestSVGAndMathML(t *testing.T) {
+	comp := `$root:
+  figure:
+    - svg:
+        viewBox: 0 0 24 24
+        width: 24
+        ariaHidden: "true"
+        $content:
+          - title: An icon
+          - defs:
+              - linearGradient:
+                  id: g
+                  gradientUnits: userSpaceOnUse
+                  $content:
+                    - stop: { offset: "0", stopColor: red }
+          - a:
+              href: /x
+              $content:
+                - path: { d: M0 0h24, strokeWidth: 2, strokeLinecap: round, fill: url(#g) }
+          - foreignObject:
+              width: 10
+              height: 10
+              $content:
+                - p: html again
+    - math:
+        display: block
+        $content:
+          - mfrac:
+              - mi: x
+              - mn: 2
+`
+	files := map[string]string{
+		"yamldom.config.yaml":    "stdlib:\n  - html5\n  - svg\n  - mathml\n",
+		"components/c.comp.yaml": comp,
+		"index.yaml":             "$import:\n  c: components/c.comp.yaml\n$body:\n  - c: {}\n",
+	}
+	html, _ := build(t, files, true)
+	wantContains(t, html,
+		`<svg viewBox="0 0 24 24" width="24" aria-hidden="true"><title>An icon</title>`,
+		`<linearGradient id="g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="red"></stop></linearGradient>`,
+		`<a href="/x"><path d="M0 0h24" stroke-width="2" stroke-linecap="round" fill="url(#g)"></path></a>`,
+		`<foreignObject width="10" height="10"><p>html again</p></foreignObject>`,
+		`<math display="block"><mfrac><mi>x</mi><mn>2</mn></mfrac></math>`)
+
+	bad := func(config, root, want string) {
+		t.Helper()
+		f := map[string]string{"yamldom.config.yaml": config, "components/c.comp.yaml": "$root:\n" + root,
+			"index.yaml": "$import:\n  c: components/c.comp.yaml\n$body:\n  - c: {}\n"}
+		_, err := Build(project(t, f), false)
+		wantErr(t, err, want)
+	}
+	on := "stdlib: [html5, svg]\n"
+	bad("stdlib: [html5]\n", "  div:\n    - svg: {}\n", "<svg> needs the svg package")
+	bad(on, "  div:\n    - math: {}\n", "<math> needs the mathml package")
+	bad(on, "  div:\n    - path: { d: M0 }\n", `unknown Element "path"`)                    // only inside <svg>
+	bad(on, "  div:\n    - svg:\n        - div: x\n", `unknown Element "div" inside <svg>`) // HTML needs foreignObject
+	bad(on, "  div:\n    - svg:\n        viewbox: 0 0 1 1\n", `<svg> has no attribute "viewbox"`)
+	bad(on, "  div:\n    - svg:\n        - path: { strokeLinecap: wavy }\n", "must be one of")
+	bad("stdlib: [html5, charts]\n", "  div: x\n", `stdlib has no package "charts"`)
 }

@@ -1,0 +1,7 @@
+$name: mpath
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }

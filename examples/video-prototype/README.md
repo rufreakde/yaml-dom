@@ -66,3 +66,13 @@ Not exercised: TypeScript, fonts, Packages.
 ## Fixed in the compiler since
 
 Building this project exposed a compiler problem that is fixed now: a script that imports a neighbour (`import "./helper.js"`) built without error, but the neighbour was not copied to `dist/`, so the import failed in the browser. Plain script files in the same top folder are now copied alongside. The duplicated `localStorage` readers in `scripts/` could therefore be moved into one shared file.
+
+## Added to the format since
+
+Three of the struggles above led to changes in yamldom, and this project uses the reset:
+
+- **Counting a list**: `${list.length}` is available; the hand-typed notification count could use it.
+- **A page-wide baseline**: `reset: true` in the Index's `$head` replaced the `margin: 0` on every `$body`.
+- **Equality in `$if`** (`==` and `!=`) now exists, so the channel pages and "Up next" could be filtered at build time instead of in the browser.
+
+A Feature may also own a script now, which suits the scripts here that span several Components.

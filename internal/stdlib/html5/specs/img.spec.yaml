@@ -10,9 +10,10 @@ $attributes:
   crossorigin: { enum: [anonymous, use-credentials] }
   usemap: string
   ismap: boolean
+  controls: boolean
   width: number
   height: number
   referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }
   decoding: { enum: [sync, async, auto] }
-  loading: { enum: [eager, lazy] }
-  fetchpriority: { enum: [high, low, auto] }
+  loading: { enum: [lazy, eager] }
+  fetchpriority: { enum: [auto, high, low] }

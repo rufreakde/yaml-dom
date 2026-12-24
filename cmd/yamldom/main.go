@@ -7,23 +7,41 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"strconv"
 	"strings"
 
-	"yamldom/internal/compiler"
-	"yamldom/internal/watch"
+	"github.com/rufreakde/yaml-dom/internal/compiler"
+	"github.com/rufreakde/yaml-dom/internal/watch"
 )
 
 const usage = `usage:
   yamldom init [dir]                        write a new Project
   yamldom init <git-url[@version]> [dir]    copy a Boilerplate
   yamldom build [--release] [dir]           yamldom to html5, into dist/
-  yamldom watch [--port N] [dir ...]        serve dist/ and rebuild on every change;
+  yamldom watch [--port N] [--direct] [dir ...]
+                                            serve the site and rebuild on every change;
+                                            --direct serves without writing dist/;
                                             several Projects get one port each, counting
                                             up from N. A folder stands for the Projects
                                             directly inside it; dir/... for all below it
   yamldom check [dir]                       validate without writing anything
-  yamldom import <file.html> [dir]          html5 to yamldom`
+  yamldom import <file.html> [dir]          html5 to yamldom
+  yamldom version                           print the version`
+
+// version is set by the release build. Otherwise it comes from the module
+// version that `go install …@version` records, or is "dev".
+var version = ""
+
+func versionString() string {
+	if version != "" {
+		return version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
+}
 
 func main() {
 	args := os.Args[1:]
@@ -31,7 +49,7 @@ func main() {
 		fail(2, usage)
 	}
 	cmd, rest := args[0], args[1:]
-	release := false
+	release, direct := false, false
 	port := 8000
 	var pos []string
 	for i := 0; i < len(rest); i++ {
@@ -39,6 +57,8 @@ func main() {
 		switch {
 		case a == "--release":
 			release = true
+		case a == "--direct":
+			direct = true
 		case a == "--port" && i+1 < len(rest):
 			i++
 			port = parsePort(rest[i])
@@ -60,6 +80,9 @@ func main() {
 	var res *compiler.Result
 	var err error
 	switch cmd {
+	case "version":
+		fmt.Println("yamldom", versionString())
+		return
 	case "build":
 		res, err = compiler.Build(arg(0, "."), release)
 	case "check":
@@ -84,7 +107,7 @@ func main() {
 				}
 			}
 		}
-		opt := watch.Options{Port: port, Out: os.Stdout}
+		opt := watch.Options{Port: port, Out: os.Stdout, Direct: direct}
 		if len(roots) == 1 {
 			err = watch.Run(ctx, roots[0], opt)
 		} else {

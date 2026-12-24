@@ -3,8 +3,8 @@ $void: true
 $categories: []
 $content: none
 $attributes:
+  default: boolean
   kind: { enum: [subtitles, captions, descriptions, chapters, metadata] }
+  label: string
   src: string
   srclang: string
-  label: string
-  default: boolean

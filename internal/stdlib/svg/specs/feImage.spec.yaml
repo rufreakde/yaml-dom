@@ -1,0 +1,14 @@
+$name: feImage
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  result: string
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }
+  crossorigin: { enum: [anonymous, use-credentials] }

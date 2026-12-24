@@ -70,7 +70,7 @@ Rules:
 | `$inputs` | comp, feature | Declared Inputs |
 | `$root` | comp | The single root Element |
 | `$style` | comp | The Component's stylesheet |
-| `$script` | comp | The Component's script |
+| `$script` | comp, feature | The Component's or Feature's script |
 | `$content` | comp, feature, index, spec | What is inside an Element, Feature or `$body`; in a Spec, the content model |
 | `$slot` | comp, feature | Marks a named opening |
 | `$slots` | feature, index | Fills the Slots of a Component or Feature |
@@ -90,6 +90,7 @@ A Page file accepts every keyword the Index does except `$state`. A key starting
 - A value that consists of exactly one `${…}` keeps its type: `links: ${state.nav}` passes the list, `count: ${state.cartCount}` the number.
 - `${…}` inside longer text always becomes text: `class: card card--${variant}`.
 - A field absent from a data item or map passes on as a missing value: `badge: ${product.badge}` passes nothing when the product has no badge. A name that does not exist at all (an undeclared Input, an unknown State entry or import) is a build error.
+- `${list.length}` is the number of items in a list. It is the only thing that can be computed from a value.
 - `$${` writes a literal `${`.
 - Every value inserted into the output is HTML-escaped. There is no way to inject raw HTML.
 - Text is emitted exactly as written. The compiler never adds whitespace between sibling items; a space between two inline Elements must be written.
@@ -173,9 +174,22 @@ Types: `string`, `number`, `boolean`, `list`, `map`, `enum`. An Input is require
     - li: ${plan.name}
 ```
 
-`$if` tests only whether a value is present: `false`, empty text, an empty list and a missing value count as absent. There are no comparisons or operators; anything that needs one is supplied as a ready-made value.
+`$if` has two forms:
 
-These are the only control constructs. There are no expressions or functions, and no value formatting.
+- **A value on its own** is tested for presence: `false`, empty text, an empty list and a missing value count as absent.
+- **Two values joined by `==` or `!=`** are compared as text. Either side is a `${…}` or a literal, with optional quotes:
+
+  ```yaml
+  - $each: video in ${videos}
+    $key: video.slug
+    $content:
+      - $if: ${video.channel} == ${channel.slug}
+        $content:
+          - videoCard:
+              title: ${video.title}
+  ```
+
+Equality is the only comparison. There is no `<` or `>`, no `and` or `or`, no arithmetic and no value formatting; anything that needs one is supplied as a ready-made value. `$if`, `$else` and `$each` are the only control constructs.
 
 ## 8. Feature files
 
@@ -201,6 +215,7 @@ $content:
 - A Feature's `$content` lists Components and Features only.
 - Inputs are passed as plain keys; Slots are filled under `$slots`.
 - A Feature may use other Features. A cycle is a build error.
+- A Feature may name a script with `$script`, as a Component can. It is the natural owner of behaviour that spans several Components.
 - A Feature may declare Slots with `$slot: name` in its `$content`, filled by its user under `$slots` exactly as with a Component. This is how a page frame is written once:
 
   ```yaml
@@ -242,7 +257,8 @@ $body:
 ```
 
 - `$head` and `$body` are allowed only here and in Pages.
-- `$head` accepts a closed set of keys: `title`, `lang` and other `<html>` attributes, `charset`, `meta`, `link`, `script`, `base`, `tokens` and `fonts`.
+- `$head` accepts a closed set of keys: `title`, `lang` and other `<html>` attributes, `charset`, `meta`, `link`, `script`, `base`, `reset`, `tokens` and `fonts`.
+- `reset: true` emits a small fixed baseline for the whole Document: no margin on `<body>`, and border-box sizing everywhere. It cannot be changed or extended; a Project still has no global stylesheet. Index only.
 - `tokens` is a map of Design tokens. Names are camelCase and become CSS custom properties: `colorBrand` → `--color-brand`.
 - `fonts` is a list of font faces. Each entry's keys are the CSS `@font-face` descriptors in camelCase, and it becomes one `@font-face` rule:
 
@@ -257,7 +273,7 @@ $body:
   ```
 
   `fontFamily` and `src` are required. `src` is a font file or a list of them, never a stylesheet; a local file must be under `assets/`, and its `format()` is taken from the extension. Components use a font through a token. Nothing is preloaded automatically; a `link` entry with `rel: preload` does that.
-- `tokens` and `fonts` are allowed only in the Index.
+- `reset`, `tokens` and `fonts` are allowed only in the Index and apply to every Page.
 - `meta` is a map of `name: content`. To write any other `<meta>` (`property`, `httpEquiv`), use the list form, where each item is a map of attributes.
 - A `link` with `rel: stylesheet` is a build error, with no exception for hosted fonts or frameworks (see section 12).
 - `$body` follows the Element forms: a list, or a map of `<body>` attributes plus `$content`.
@@ -313,7 +329,30 @@ $content: phrasing
 - Attribute names are camelCase only where HTML has a hyphen (`httpEquiv`, `acceptCharset`, `ariaLabel`, `dataUserId`). One-word HTML attributes stay as HTML spells them (`readonly`, `maxlength`, `colspan`).
 - Global attributes are allowed on every Element without being listed, as are the open families `data…`, `aria…` and `on…` event handlers.
 - The compiler checks every Element against its Spec: the Element must exist, each attribute must be declared and of the right type, required attributes must be present, and the content must fit. `true` and `false` on an enum attribute are written out (`draggable="true"`).
-- The Standard library provides a Spec for every HTML5 element and is available without `$import`. A custom Spec is imported by a Component. SVG and MathML are separate Standard library packages.
+- The Standard library provides a Spec for every HTML5 element and is available without `$import`. A custom Spec is imported by a Component.
+- The html5 Specs are checked against the index of the WHATWG HTML Living Standard. `tools/whatwgindex` extracts that index into `internal/stdlib/html5/whatwg-index.json`, which records the edition it was taken from, and a test fails when a Spec and the standard disagree on an element, a category, a content model, an attribute or its kind.
+
+### 10.1 SVG and MathML
+
+Inline SVG and MathML come from two further Standard library packages, switched on in the config: `stdlib: [html5, svg, mathml]`.
+
+```yaml
+- svg:
+    viewBox: 0 0 24 24
+    width: 18
+    fill: none
+    stroke: currentColor
+    strokeWidth: 2
+    $content:
+      - path:
+          d: M6 8h12l-1 12H7L6 8z
+```
+
+- Element names are written exactly as SVG and MathML spell them: `linearGradient`, `clipPath`, `feGaussianBlur`, `mfrac`.
+- Attributes are camelCase keys, and each Spec states the real spelling where it is not the kebab-case of the key: `viewBox` stays `viewBox`, `strokeWidth` becomes `stroke-width`, `xlinkHref` becomes `xlink:href`.
+- Position decides what a name means. Inside `svg`, names are SVG Elements, so `a`, `title`, `script` and `style` there are the SVG ones; inside `math` they are MathML. Inside `foreignObject`, names are HTML again. An HTML Element directly inside `svg` is an error.
+- For now the compiler checks that each Element and attribute exists and has the right kind of value, but not which SVG Element may contain which.
+- The SVG and MathML Specs were written from knowledge of those standards and are not machine-checked the way the html5 Specs are.
 
 ## 11. Imports and Packages
 
@@ -362,7 +401,7 @@ $import:
 - There are no global styles. A Component names its stylesheet in `$style`, and the compiler scopes it to that Component's root so it cannot affect anything else.
 - Scoping is done by wrapping the file in a CSS `@scope` rule keyed on the root's `data-yd` attribute and ending at any nested Component root: `@scope ([data-yd="card"]) to (:scope [data-yd])`. A Component's rules therefore never reach what is placed in its Slots. The file is not parsed. Inside it, `:scope` is the Component root.
 - A stylesheet belongs to exactly one Component. A second Component naming the same file is a build error; shared rules go through the preprocessor's own import.
-- Design tokens (CSS custom properties and font declarations) are declared in `$head` and are the only document-wide styling. They may not contain selectors.
+- Design tokens (CSS custom properties and font declarations) are declared in `$head`. Together with the fixed `reset` they are the only document-wide styling. They may not contain selectors.
 - Only Components the Document uses contribute styles and scripts.
 - Scoped styles are merged into one `dist/styles.css`. Each used Component's script is emitted as its own deferred module.
 - Files in `scripts/` and `styles/` are opaque: yamldom never parses them. Inline script text is written as a YAML block string.
@@ -376,7 +415,7 @@ $import:
 ```yaml
 depth: 10
 stdlib:
-  - html5                       # ships with the compiler
+  - html5                       # ships with the compiler; add svg and mathml to use them
 names: {}                       # overrides and additions to the shipped mapping
 preprocess:
   .scss: sass ${in} ${out}
@@ -444,7 +483,8 @@ The compiler is written in Go and ships as a single binary.
 | `yamldom init <url>` | Copies a Boilerplate as the starting point |
 | `yamldom build` | yamldom → html5 into `dist/`; adds missing Pins |
 | `yamldom build --release` | The same, without Round-trip metadata |
-| `yamldom watch [--port N] [dir ...]` | Builds, serves `dist/` at `http://localhost:8000`, and rebuilds on every change |
+| `yamldom watch [--port N] [--direct] [dir ...]` | Builds, serves the site at `http://localhost:8000`, and rebuilds on every change |
+| `yamldom version` | Prints the version |
 | `yamldom import <file>` | html5 → yamldom |
 | `yamldom check` | Validates without building and never writes; fails on a missing Pin |
 
@@ -457,13 +497,16 @@ The compiler is written in Go and ships as a single binary.
 - A build under watch is a normal build, so preprocessor hooks (SCSS, TypeScript, …) run exactly as in `yamldom build`. Their output is kept between builds and a hook runs again only when a file in its source folder changed.
 - After a successful build, every page open in a browser reloads. The script that does this is added by the server and never written to `dist/`.
 - Several Projects can be watched with one command. Name each folder; or name a folder that is not a Project, which stands for the Projects directly inside it (`yamldom watch examples`); or use the Go form `examples/...`, which stands for every Project at any depth below it. A Project matched twice is watched once. Each Project gets its own server, on ports counting up from `--port` in the order listed, because a Project's links assume it is served from the root of a site. Every output line starts with the Project's folder name.
+- `--direct` serves the build from a temporary folder and writes no `dist/` into the Project. Everything else behaves the same, including preprocessor hooks.
 - A failed build is printed with its file and line, and the last good build keeps being served. `dist/` is replaced only when a whole build succeeds; this holds for `yamldom build` too.
 
 ## 16. Implementation status
 
 The compiler lives in `cmd/yamldom`, `internal/compiler`, `internal/importer`, `internal/watch` and `internal/stdlib`. All five commands exist: `init`, `build`, `watch`, `check`, `import`.
 
-Not yet implemented: SVG and MathML.
+All five commands exist, plus `version`. Releases are built by `.github/workflows/release.yml` when a version tag is pushed.
+
+Known limits: SVG and MathML nesting is not checked, and their Specs are not machine-verified.
 
 ## 17. Open points
 
@@ -485,4 +528,4 @@ Decided during implementation, as the simplest reading of the rules above; each 
 - `meta` has a list form, so that `property` and `httpEquiv` metas can be written.
 - The importer writes one Component per element in `<body>`, not one for the whole body: a Component has exactly one root, and wrapping the body in an extra element would change the DOM.
 
-Deliberately left out: `$switch`, comparisons and operators in `$if`, value formatting, raw HTML injection, third-party stylesheets, and browser-side reactive state.
+Deliberately left out: `$switch`, comparisons other than equality, `and`/`or` and arithmetic in `$if`, value formatting, raw HTML injection, global and third-party stylesheets, and browser-side reactive state.

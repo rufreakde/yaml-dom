@@ -1,3 +1,0 @@
-# One row. There is no way to count a list, so the database does it.
-$db: data/shop.sqlite
-$query: SELECT COUNT(*) AS total FROM deals

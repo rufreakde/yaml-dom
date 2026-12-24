@@ -1,0 +1,14 @@
+$name: svg
+$void: false
+$categories: [flow, phrasing, embedded]
+$content: transparent
+$attributes:
+  x: string
+  y: string
+  width: string
+  height: string
+  viewBox: { type: string, name: viewBox }
+  preserveAspectRatio: { type: string, name: preserveAspectRatio }
+  zoomAndPan: { enum: [disable, magnify], name: zoomAndPan }
+  version: string
+  baseProfile: { type: string, name: baseProfile }

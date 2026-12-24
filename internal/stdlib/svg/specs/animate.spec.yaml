@@ -1,0 +1,26 @@
+$name: animate
+$void: false
+$categories: []
+$content: transparent
+$attributes:
+  href: string
+  xlinkHref: { type: string, name: "xlink:href" }
+  attributeName: { type: string, name: attributeName }
+  attributeType: { enum: [CSS, XML, auto], name: attributeType }
+  begin: string
+  dur: string
+  end: string
+  min: string
+  max: string
+  restart: { enum: [always, whenNotActive, never] }
+  repeatCount: { type: string, name: repeatCount }
+  repeatDur: { type: string, name: repeatDur }
+  calcMode: { enum: [discrete, linear, paced, spline], name: calcMode }
+  values: string
+  keyTimes: { type: string, name: keyTimes }
+  keySplines: { type: string, name: keySplines }
+  from: string
+  to: string
+  by: string
+  additive: { enum: [replace, sum] }
+  accumulate: { enum: [none, sum] }

@@ -13,6 +13,7 @@ $state:
   year: "2026"
 
 $head:
+  reset: true
   title: Today's deals · Kontor
   lang: en
   charset: utf-8
@@ -33,21 +34,18 @@ $head:
     space: 1rem
     fontBody: system-ui, -apple-system, "Segoe UI", sans-serif
 
-# There are no global styles, so the one page-wide reset sits on <body> itself.
 $body:
-  style: "margin: 0"
-  $content:
-    - shell:
-        $slots:
-          main:
-            - pageHeading:
-                title: Today's deals
-                text: Limited-time prices, updated through the day. When a deal is fully claimed, it ends early.
-            - categoryChips: {}
-            - dealsLayout:
-                $slots:
-                  filters:
-                    - dealFilters: {}
-                  results:
-                    - dealList:
-                        deals: ${deals}
+  - shell:
+      $slots:
+        main:
+          - pageHeading:
+              title: Today's deals
+              text: Limited-time prices, updated through the day. When a deal is fully claimed, it ends early.
+          - categoryChips: {}
+          - dealsLayout:
+              $slots:
+                filters:
+                  - dealFilters: {}
+                results:
+                  - dealList:
+                      deals: ${deals}

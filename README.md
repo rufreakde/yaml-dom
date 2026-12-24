@@ -35,26 +35,26 @@ $root:
       - $slot: actions
 ```
 
-> **Status: early.** The format and the compiler work and are tested, and four example sites build with them, but nothing has been released, the format can still change, and SVG and MathML are not supported yet. See [What is not there yet](#what-is-not-there-yet).
+> **Status: early.** The format and the compiler work and are tested, and four example sites build with them. Versions are `0.x`: the format can still change. See [What is not there yet](#what-is-not-there-yet).
 
 ## Why
 
 - **Readable.** A page file is an outline of the page: which parts, in which order, with which data. The markup lives one layer down.
 - **Strict layers.** Elements only in Components. Components never use other Components; they leave named Slots. Features compose Components. The Index and Pages compose both. A shortcut across layers is a build error, so a project stays navigable as it grows.
-- **Checked HTML.** Every element, attribute, value and nesting is checked against a Spec. A misspelled attribute or a `div` inside a `p` fails the build with a file and a line, where a browser would stay silent.
+- **Checked HTML.** Every element, attribute, value and nesting is checked against a Spec, and the HTML Specs are themselves tested against the index of the WHATWG HTML standard. A misspelled attribute or a `div` inside a `p` fails the build with a file and a line, where a browser would stay silent.
 - **No global styles.** Each Component owns one stylesheet, scoped to it by the compiler, so `img { … }` in one Component can never reach another. Design tokens are the only document-wide styling.
 - **Build-time only.** Inputs, loops, conditions and shared state are resolved when you build. The output is static HTML you can host anywhere.
 - **Round trip.** HTML built by yamldom can be turned back into its source outline, and plain HTML can be imported as a starting point.
 
 ## Install
 
-You need [Go](https://go.dev/dl/) 1.26 or newer. From a clone of this repository:
+Download a binary for your system from the [releases page](https://github.com/rufreakde/yaml-dom/releases), or, with [Go](https://go.dev/dl/) 1.26 or newer:
 
 ```
-go install ./cmd/yamldom
+go install github.com/rufreakde/yaml-dom/cmd/yamldom@latest
 ```
 
-That puts `yamldom` in your Go bin folder (`go env GOPATH`/bin), which must be on your `PATH`.
+That puts `yamldom` in your Go bin folder (`go env GOPATH`/bin), which must be on your `PATH`. From a clone of this repository, `go install ./cmd/yamldom` does the same for your working copy.
 
 Optional tools, used only if a project asks for them: `sass` for `.scss` stylesheets, `esbuild` for `.ts` scripts, `git` for remote Packages.
 
@@ -76,7 +76,9 @@ Open `http://localhost:8000`. Edit `index.yaml` or `components/hello.comp.yaml` 
 | `yamldom init <git-url[@version]> [dir]` | Copies an existing Project as a starting point |
 | `yamldom build [--release] [dir]` | Compiles into `dist/`. `--release` leaves out the metadata used for the round trip |
 | `yamldom watch [--port N] [dir ...]` | Serves `dist/`, rebuilds on every change and reloads the browser. Give several Projects to watch them all, one port each: a folder stands for the Projects directly inside it, and `dir/...` for every Project below it |
+| `yamldom watch --direct …` | The same, without writing a `dist/` folder into the Project |
 | `yamldom check [dir]` | Validates everything and writes nothing |
+| `yamldom version` | Prints the version |
 | `yamldom import <file.html> [dir]` | Turns HTML into yamldom |
 
 ## How a project is laid out
@@ -100,7 +102,9 @@ A few things you will meet in the first hour:
 
 - **Reserved keywords start with `$`** (`$import`, `$inputs`, `$root`, `$content`, `$slot`, `$slots`, `$if`, `$each`, `$state`, `$head`, `$body`). Everything else is yours.
 - **`${name}`** inserts an Input, a loop item, imported data, or `${state.name}`. A value that is exactly one `${…}` keeps its type, so lists and numbers pass through.
-- **`$if` tests only whether a value is present.** There are no comparisons, operators or formatting. Anything that needs one comes from the data, ready made.
+- **`$if` tests whether a value is present, or whether two values are equal** (`==`, `!=`). `${list.length}` counts a list. That is all: no other comparisons, no `and`/`or`, no arithmetic, no formatting. Anything that needs more comes from the data, ready made.
+- **Inline SVG and MathML** are two packages you switch on in the config (`stdlib: [html5, svg, mathml]`), written with their own element names and camelCase attributes (`viewBox`, `strokeWidth`).
+- **`reset: true`** in the Index's `$head` gives every page a small fixed baseline (no body margin, border-box sizing). It is the only global styling besides Design tokens and fonts.
 - **Missing is a value.** An optional Input that is not passed, a field a data row does not have, or a SQL `NULL` simply skips the attribute or the `$if` branch that uses it.
 - **Packages** are folders with an `exports.yaml`, imported as `ui: ../uikit` or `ui: https://…/uikit@v1.2.0` and used as `ui.button`. A remote import is pinned by a hash that `build` writes onto the import line. There is no lock file.
 
@@ -158,16 +162,15 @@ The home page of each example, exactly as `yamldom build` produces it. Click a n
 
 ## What is not there yet
 
-- **SVG and MathML.** Inline SVG breaks on attributes such as `viewBox`. Use `.svg` files through `img` for now.
-- **A release.** There are no binaries and no version tags; install from source.
-- **Verified element Specs.** The 112 HTML5 Specs in [internal/stdlib/html5/specs/](internal/stdlib/html5/specs/) were written from knowledge of the standard and have not been checked against it line by line. Expect a missing or wrong attribute here and there; each is a one-line fix in a YAML file.
-- **Things left out on purpose:** comparisons and operators in `$if`, value formatting, raw HTML injection, global stylesheets, and state that changes in the browser.
+- **Nesting rules for SVG and MathML.** The compiler checks that each SVG and MathML element and attribute exists and has the right kind of value, but not which element may contain which.
+- **Verified SVG and MathML Specs.** The HTML Specs are tested against the standard's index. The SVG and MathML Specs were written from knowledge of those standards; expect a missing or wrong attribute here and there, each a one-line fix in a YAML file.
+- **Things left out on purpose:** comparisons other than equality, `and`/`or` and arithmetic in `$if`, value formatting, raw HTML injection, global stylesheets, and state that changes in the browser.
 
 ## Contributing
 
 Issues and pull requests are welcome. Good first contributions:
 
-- Correct a Spec in `internal/stdlib/html5/specs/`. These are plain YAML and need no Go.
+- Correct a Spec in `internal/stdlib/`. These are plain YAML and need no Go. For HTML, `go run ./tools/whatwgindex > internal/stdlib/html5/whatwg-index.json` refreshes the snapshot of the standard, and `go test ./...` then lists what changed.
 - Report markup the compiler wrongly rejects or wrongly accepts, with the smallest example that shows it.
 - Add an example site and write down where the format got in your way.
 
