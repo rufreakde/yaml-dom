@@ -1,0 +1,18 @@
+# → dist/cart/index.html
+$import:
+  cart: data/cart.data.yaml
+  shell: features/shell.feature.yaml
+  cartSummary: features/cartSummary.feature.yaml
+
+$head:
+  title: Your cart · ${state.brand}
+  meta:
+    robots: noindex
+
+$body:
+  - shell:
+      cartCurrent: page
+      $slots:
+        main:
+          - cartSummary:
+              cart: ${cart}

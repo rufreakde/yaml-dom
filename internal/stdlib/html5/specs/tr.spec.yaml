@@ -1,0 +1,4 @@
+$name: tr
+$void: false
+$categories: []
+$content: [td, th, script, template]

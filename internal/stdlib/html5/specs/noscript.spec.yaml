@@ -1,0 +1,4 @@
+$name: noscript
+$void: false
+$categories: [metadata, flow, phrasing]
+$content: transparent

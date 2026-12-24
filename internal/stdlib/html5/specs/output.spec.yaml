@@ -1,0 +1,8 @@
+$name: output
+$void: false
+$categories: [flow, phrasing]
+$content: phrasing
+$attributes:
+  for: string
+  form: string
+  name: string

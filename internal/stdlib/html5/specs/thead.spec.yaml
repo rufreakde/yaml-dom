@@ -1,0 +1,4 @@
+$name: thead
+$void: false
+$categories: []
+$content: [tr, script, template]

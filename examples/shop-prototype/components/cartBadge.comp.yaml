@@ -1,0 +1,17 @@
+$style: styles/cartBadge.scss
+$script: scripts/cartBadge.ts
+$inputs:
+  href: string
+  count: { type: number, default: 0 }
+$root:
+  a:
+    href: ${href}
+    class: cartBadge
+    ariaLabel: Cart
+    $content:
+      - span: Cart
+      - span:
+          class: cartBadge__count
+          dataCartCount: ""
+          $content:
+            - ${count}

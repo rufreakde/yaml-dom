@@ -1,0 +1,6 @@
+$name: li
+$void: false
+$categories: []
+$content: flow
+$attributes:
+  value: number

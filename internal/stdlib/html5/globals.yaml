@@ -1,0 +1,33 @@
+$attributes:
+  accesskey: string
+  autocapitalize: { enum: ["off", none, "on", sentences, words, characters] }
+  autocorrect: { enum: ["on", "off"] }
+  autofocus: boolean
+  class: string
+  contenteditable: any
+  dir: { enum: [ltr, rtl, auto] }
+  draggable: { enum: ["true", "false"] }
+  enterkeyhint: { enum: [enter, done, go, next, previous, search, send] }
+  hidden: any
+  id: string
+  inert: boolean
+  inputmode: { enum: [none, text, tel, url, email, numeric, decimal, search] }
+  is: string
+  itemid: string
+  itemprop: string
+  itemref: string
+  itemscope: boolean
+  itemtype: string
+  lang: string
+  nonce: string
+  popover: any
+  slot: string
+  spellcheck: any
+  style: string
+  tabindex: number
+  title: string
+  translate: { enum: ["yes", "no"] }
+  writingsuggestions: any
+  role: string
+  part: string
+  exportparts: string

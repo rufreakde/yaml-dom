@@ -1,0 +1,11 @@
+$inputs:
+  label: string
+  href: string
+  current: { type: string, optional: true }
+$root:
+  a:
+    href: ${href}
+    class: navLink
+    ariaCurrent: ${current}       # left out unless the caller passes "page"
+    $content:
+      - ${label}

@@ -1,0 +1,8 @@
+$name: td
+$void: false
+$categories: []
+$content: flow
+$attributes:
+  colspan: number
+  rowspan: number
+  headers: string

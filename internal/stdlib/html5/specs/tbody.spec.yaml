@@ -1,0 +1,4 @@
+$name: tbody
+$void: false
+$categories: []
+$content: [tr, script, template]

@@ -1,0 +1,6 @@
+$name: label
+$void: false
+$categories: [flow, phrasing, interactive]
+$content: phrasing
+$attributes:
+  for: string

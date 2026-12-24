@@ -1,0 +1,6 @@
+$name: colgroup
+$void: false
+$categories: []
+$content: [col, template]
+$attributes:
+  span: number

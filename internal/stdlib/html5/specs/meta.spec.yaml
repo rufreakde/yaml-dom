@@ -1,0 +1,11 @@
+$name: meta
+$void: true
+$categories: [metadata, flow, phrasing]
+$content: none
+$attributes:
+  name: string
+  httpEquiv: { enum: [content-type, default-style, refresh, x-ua-compatible, content-security-policy] }
+  content: string
+  property: string
+  charset: string
+  media: string

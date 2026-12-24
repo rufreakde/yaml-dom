@@ -1,0 +1,14 @@
+$inputs:
+  name: string
+  image: string
+  quantity: number
+$root:
+  li:
+    class: cartLine
+    $content:
+      - img:
+          src: ${image}
+          alt: ""
+      - span: ${name}
+      - span: × ${quantity}
+      - $slot: price

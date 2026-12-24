@@ -1,0 +1,27 @@
+# Reads brand and cart count straight from State: no input chain.
+# Which link is current still comes from the page, one input per link,
+# because nothing can compare a link with "the page I am on".
+$import:
+  siteHeader: components/siteHeader.comp.yaml
+  navLink: components/navLink.comp.yaml
+  cartBadge: components/cartBadge.comp.yaml
+$inputs:
+  shopCurrent: { type: string, optional: true }
+  cartCurrent: { type: string, optional: true }
+$content:
+  - siteHeader:
+      brand: ${state.brand}
+      $slots:
+        links:
+          - navLink:
+              label: Shop
+              href: /
+              current: ${shopCurrent}
+          - navLink:
+              label: Cart
+              href: /cart/
+              current: ${cartCurrent}
+        tools:
+          - cartBadge:
+              href: /cart/
+              count: ${state.cartCount}

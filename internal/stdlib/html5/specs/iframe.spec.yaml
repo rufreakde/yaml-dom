@@ -1,0 +1,15 @@
+$name: iframe
+$void: false
+$categories: [flow, phrasing, embedded, interactive]
+$content: none
+$attributes:
+  src: string
+  srcdoc: string
+  name: string
+  sandbox: string
+  allow: string
+  allowfullscreen: boolean
+  width: number
+  height: number
+  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }
+  loading: { enum: [eager, lazy] }

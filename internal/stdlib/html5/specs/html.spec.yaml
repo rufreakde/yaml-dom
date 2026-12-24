@@ -1,0 +1,4 @@
+$name: html
+$void: false
+$categories: []
+$content: [head, body]

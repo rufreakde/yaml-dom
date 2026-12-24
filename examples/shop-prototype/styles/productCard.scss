@@ -1,0 +1,4 @@
+:scope { display: grid; gap: .5rem; }
+.productCard__media { position: relative; }
+.productCard__badge { position: absolute; top: .5rem; left: .5rem; background: var(--color-accent); }
+img { width: 100%; border-radius: var(--radius); }

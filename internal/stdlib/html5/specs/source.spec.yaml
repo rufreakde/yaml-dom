@@ -1,0 +1,12 @@
+$name: source
+$void: true
+$categories: []
+$content: none
+$attributes:
+  type: string
+  media: string
+  src: string
+  srcset: string
+  sizes: string
+  width: number
+  height: number

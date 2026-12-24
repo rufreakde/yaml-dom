@@ -1,0 +1,7 @@
+$name: base
+$void: true
+$categories: [metadata]
+$content: none
+$attributes:
+  href: string
+  target: string

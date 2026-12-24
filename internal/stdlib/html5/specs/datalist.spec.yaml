@@ -1,0 +1,4 @@
+$name: datalist
+$void: false
+$categories: [flow, phrasing]
+$content: [option, phrasing]

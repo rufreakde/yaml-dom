@@ -1,0 +1,17 @@
+$style: styles/price.scss
+$inputs:
+  amount: string
+  currency: string
+  was: { type: string, optional: true }
+$root:
+  p:
+    class: price
+    $content:
+      - $if: ${was}
+        $content:
+          - s: ${was} ${currency}
+          - " "
+      - span:
+          class: price__now
+          $content:
+            - ${amount} ${currency}

@@ -1,0 +1,464 @@
+// Package compiler turns a yamldom Project into HTML.
+//
+// First slice. Implemented: local imports, Data files, Inputs, State, Slots,
+// $if, $each, Component ids, Round-trip metadata, $head, Pages, scoped styles,
+// scripts and preprocessor hooks. Not yet: Specs and the Standard library,
+// Packages, remote imports and Pins, fonts, the folder check, init/import/check.
+package compiler
+
+import (
+	"fmt"
+	"io/fs"
+	"os"
+	"os/exec"
+	"path"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Result reports what a build wrote.
+type Result struct {
+	Written  []string
+	Warnings []string
+}
+
+type document struct {
+	file *File
+	name string // first part of generated ids
+	out  string // folder below dist, "" for the Index
+	sc   *Scope
+}
+
+// Build compiles the Project in root into root/dist.
+func Build(root string, release bool) (*Result, error) {
+	res := &Result{}
+	p, err := loadProject(root, true)
+	if err != nil {
+		return res, err
+	}
+	b := newBuilder(p, release, filepath.Join(p.Root, "dist"))
+	err = b.build(res)
+	res.Warnings = p.Warnings
+	return res, err
+}
+
+func newBuilder(p *Project, release bool, distDir string) *builder {
+	return &builder{p: p, release: release, usedSeen: map[*File]bool{}, scripts: map[*File]string{}, distDir: distDir}
+}
+
+func (b *builder) build(res *Result) error {
+	docs, err := b.documents()
+	if err != nil {
+		return err
+	}
+	if err := b.p.walk(); err != nil {
+		return err
+	}
+	if err := os.RemoveAll(b.distDir); err != nil {
+		return err
+	}
+	write := func(rel, content string) error {
+		full := filepath.Join(b.distDir, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			return err
+		}
+		res.Written = append(res.Written, "dist/"+rel)
+		return os.WriteFile(full, []byte(content), 0o644)
+	}
+	for _, d := range docs {
+		html, err := b.renderDoc(d)
+		if err != nil {
+			return err
+		}
+		if err := write(path.Join(d.out, "index.html"), html); err != nil {
+			return err
+		}
+	}
+	css, err := b.styles()
+	if err != nil {
+		return err
+	}
+	if err := write("styles.css", css); err != nil {
+		return err
+	}
+	for _, href := range b.scripts {
+		if href != "" {
+			res.Written = append(res.Written, "dist/"+href)
+		}
+	}
+	if src := filepath.Join(b.p.Root, "assets"); dirExists(src) {
+		if err := os.CopyFS(filepath.Join(b.distDir, "assets"), os.DirFS(src)); err != nil {
+			return err
+		}
+		res.Written = append(res.Written, "dist/assets/")
+	}
+	sort.Strings(res.Written)
+	return nil
+}
+
+func dirExists(p string) bool {
+	st, err := os.Stat(p)
+	return err == nil && st.IsDir()
+}
+
+// documents lists every Document: the Index, then each Page (one per item for a
+// looped Page). Pages are found in pages/; nothing imports them.
+func (b *builder) documents() ([]*document, error) {
+	p := b.p
+	docs := []*document{{file: p.Index, name: "index", sc: &Scope{vars: p.Index.Data, state: p.State}}}
+	var rels []string
+	pagesDir := filepath.Join(p.Root, "pages")
+	if dirExists(pagesDir) {
+		err := filepath.WalkDir(pagesDir, func(full string, d fs.DirEntry, err error) error {
+			if err == nil && !d.IsDir() && strings.HasSuffix(full, ".page.yaml") {
+				rel, _ := filepath.Rel(p.Root, full)
+				rels = append(rels, filepath.ToSlash(rel))
+			}
+			return err
+		})
+		if err != nil {
+			return nil, err
+		}
+	}
+	sort.Strings(rels)
+	seen := map[string]string{"": "index.yaml"}
+	for _, rel := range rels {
+		f, err := p.load(rel)
+		if err != nil {
+			return nil, err
+		}
+		base := &Scope{vars: f.Data, state: p.State}
+		scopes := []*Scope{base}
+		if each := f.Top["$each"]; each != nil {
+			m := eachRe.FindStringSubmatch(each.Value)
+			if m == nil {
+				return nil, errAt(f, each, `$each must read "item in ${list}"`)
+			}
+			if f.Top["$path"] == nil {
+				return nil, errAt(f, each, "a looped Page needs $path")
+			}
+			lv, err := base.lookup(m[2])
+			if err != nil {
+				return nil, errAt(f, each, "%v", err)
+			}
+			items, _ := lv.([]any)
+			scopes = scopes[:0]
+			for _, it := range items {
+				scopes = append(scopes, base.child(m[1], it))
+			}
+		}
+		for _, sc := range scopes {
+			out := f.Name
+			if pn := f.Top["$path"]; pn != nil {
+				v, err := sc.eval(pn)
+				if err != nil {
+					return nil, errAt(f, pn, "%v", err)
+				}
+				out = strings.Trim(path.Clean("/"+text(v)), "/")
+			}
+			if other, dup := seen[out]; dup {
+				return nil, fmt.Errorf("%s: output path %q is already produced by %s", f.Rel, out, other)
+			}
+			seen[out] = f.Rel
+			docs = append(docs, &document{file: f, name: f.Name, out: out, sc: sc})
+		}
+	}
+	return docs, nil
+}
+
+func (b *builder) renderDoc(d *document) (string, error) {
+	dc := &docCtx{ids: map[string]bool{}, usedSet: map[*File]bool{}}
+	ex := &ectx{doc: dc, path: []string{d.name}, counters: map[string]int{}}
+	bodyN := d.file.Top["$body"]
+	if bodyN == nil {
+		return "", errAt(d.file, nil, "$body is required")
+	}
+	body := &Element{Tag: "body"}
+	list := bodyN
+	if bodyN.Kind == yaml.MappingNode {
+		el, err := b.element(&yaml.Node{Kind: yaml.ScalarNode, Value: "body"}, withoutKey(bodyN, "$content"), d.file, d.sc, nil)
+		if err != nil {
+			return "", err
+		}
+		body.Attrs = el.Attrs
+		list = get(bodyN, "$content")
+	}
+	var err error
+	if body.Children, err = b.uses(list, d.file, d.sc, ex, nil); err != nil {
+		return "", err
+	}
+	prefix := ""
+	if d.out != "" {
+		prefix = strings.Repeat("../", strings.Count(d.out, "/")+1)
+	}
+	lines, htmlAttrs, err := b.head(d, dc, prefix)
+	if err != nil {
+		return "", err
+	}
+	var sb strings.Builder
+	sb.WriteString("<!DOCTYPE html>\n")
+	(&Element{Tag: "html", Attrs: htmlAttrs}).render(&sb)
+	out := strings.TrimSuffix(sb.String(), "</html>")
+	// Only the head is laid out on separate lines: whitespace inside the body is
+	// significant, so it is emitted exactly as expanded.
+	return out + "\n<head>\n" + strings.Join(lines, "\n") + "\n</head>\n" + renderAll([]Node{body}) + "\n</html>\n", nil
+}
+
+func withoutKey(n *yaml.Node, key string) *yaml.Node {
+	c := &yaml.Node{Kind: yaml.MappingNode, Line: n.Line}
+	for i := 0; i+1 < len(n.Content); i += 2 {
+		if n.Content[i].Value != key {
+			c.Content = append(c.Content, n.Content[i], n.Content[i+1])
+		}
+	}
+	return c
+}
+
+type headItems struct {
+	list *yaml.Node
+	f    *File
+	sc   *Scope
+}
+
+// head builds the lines of <head>. A Page's $head starts from the Index's and
+// overrides it key by key; meta merges per entry.
+func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr, error) {
+	scalars := map[string]string{}
+	var metaNames []string
+	meta := map[string]string{}
+	var links, scripts headItems
+	var metaLists []headItems
+	gen := func(attrs ...Attr) []Attr { // marks what the compiler added, for the importer
+		if !b.release {
+			attrs = append(attrs, Attr{Name: "data-yd-gen", Bare: true})
+		}
+		return attrs
+	}
+	var tokens []string
+
+	apply := func(n *yaml.Node, f *File, sc *Scope) error {
+		if n == nil {
+			return nil
+		}
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			k, v := n.Content[i], n.Content[i+1]
+			switch k.Value {
+			case "title", "lang", "dir", "charset", "base":
+				x, err := sc.eval(v)
+				if err != nil {
+					return errAt(f, v, "%v", err)
+				}
+				scalars[k.Value] = text(x)
+			case "meta":
+				if v.Kind == yaml.SequenceNode { // list form: any attributes
+					metaLists = append(metaLists, headItems{v, f, sc})
+					continue
+				}
+				for j := 0; j+1 < len(v.Content); j += 2 {
+					x, err := sc.eval(v.Content[j+1])
+					if err != nil {
+						return errAt(f, v.Content[j+1], "%v", err)
+					}
+					name := v.Content[j].Value
+					if _, ok := meta[name]; !ok {
+						metaNames = append(metaNames, name)
+					}
+					meta[name] = text(x)
+				}
+			case "link":
+				links = headItems{v, f, sc}
+			case "script":
+				scripts = headItems{v, f, sc}
+			case "tokens":
+				if f.Kind != KindIndex {
+					return errAt(f, k, "Design tokens are declared only in the Index")
+				}
+				for j := 0; j+1 < len(v.Content); j += 2 {
+					tokens = append(tokens, "--"+b.p.htmlName(v.Content[j].Value)+":"+v.Content[j+1].Value)
+				}
+			case "fonts":
+				return errAt(f, k, "fonts are not implemented yet")
+			default:
+				return errAt(f, k, "%q is not a $head key", k.Value)
+			}
+		}
+		return nil
+	}
+	idx := b.p.Index
+	if err := apply(idx.Top["$head"], idx, &Scope{vars: idx.Data, state: b.p.State}); err != nil {
+		return nil, nil, err
+	}
+	if d.file != idx {
+		if err := apply(d.file.Top["$head"], d.file, d.sc); err != nil {
+			return nil, nil, err
+		}
+	}
+
+	var lines []string
+	add := func(e *Element) { lines = append(lines, "  "+renderAll([]Node{e})) }
+	if v := scalars["charset"]; v != "" {
+		add(&Element{Tag: "meta", Attrs: []Attr{{Name: "charset", Value: v}}})
+	}
+	if v, ok := scalars["title"]; ok {
+		add(&Element{Tag: "title", Children: []Node{Text(v)}})
+	}
+	for _, name := range metaNames {
+		add(&Element{Tag: "meta", Attrs: []Attr{{Name: "name", Value: name}, {Name: "content", Value: meta[name]}}})
+	}
+	if v := scalars["base"]; v != "" {
+		add(&Element{Tag: "base", Attrs: []Attr{{Name: "href", Value: v}}})
+	}
+	items := func(h headItems, tag string) error {
+		if h.list == nil {
+			return nil
+		}
+		for _, item := range h.list.Content {
+			el, err := b.element(&yaml.Node{Kind: yaml.ScalarNode, Value: tag, Line: item.Line}, item, h.f, h.sc, nil)
+			if err != nil {
+				return err
+			}
+			if rel, _ := el.attr("rel"); tag == "link" && strings.Contains(rel, "stylesheet") {
+				return errAt(h.f, item, "stylesheets are not allowed in $head; styles belong to Components")
+			}
+			add(el)
+		}
+		return nil
+	}
+	for _, ml := range metaLists {
+		if err := items(ml, "meta"); err != nil {
+			return nil, nil, err
+		}
+	}
+	if err := items(links, "link"); err != nil {
+		return nil, nil, err
+	}
+	if len(tokens) > 0 {
+		add(&Element{Tag: "style", Attrs: gen(), Children: []Node{Text(":root{" + strings.Join(tokens, ";") + "}")}})
+	}
+	styled := false
+	for _, c := range dc.used {
+		styled = styled || c.Top["$style"] != nil
+	}
+	if styled {
+		add(&Element{Tag: "link", Attrs: gen(Attr{Name: "rel", Value: "stylesheet"}, Attr{Name: "href", Value: prefix + "styles.css"})})
+	}
+	for _, c := range dc.used {
+		href, err := b.script(c)
+		if err != nil {
+			return nil, nil, err
+		}
+		if href != "" {
+			add(&Element{Tag: "script", Attrs: gen(Attr{Name: "type", Value: "module"}, Attr{Name: "src", Value: prefix + href})})
+		}
+	}
+	if err := items(scripts, "script"); err != nil {
+		return nil, nil, err
+	}
+	var htmlAttrs []Attr
+	for _, k := range []string{"lang", "dir"} {
+		if v := scalars[k]; v != "" {
+			htmlAttrs = append(htmlAttrs, Attr{Name: k, Value: v})
+		}
+	}
+	return lines, htmlAttrs, nil
+}
+
+// process turns a project file into outPath, through the preprocessor hook for
+// its extension if there is one. It reports false, with a warning, when the
+// hook's tool is not installed.
+func (b *builder) process(base, rel, outPath string) (bool, error) {
+	in := filepath.Join(base, filepath.FromSlash(rel))
+	if _, err := os.Stat(in); err != nil {
+		return false, err
+	}
+	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+		return false, err
+	}
+	tpl, hooked := b.p.Config.Preprocess[path.Ext(rel)]
+	if !hooked {
+		raw, err := os.ReadFile(in)
+		if err != nil {
+			return false, err
+		}
+		return true, os.WriteFile(outPath, raw, 0o644)
+	}
+	fields := strings.Fields(tpl)
+	if _, err := exec.LookPath(fields[0]); err != nil {
+		b.p.warn("%s: skipped, %q is not installed", rel, fields[0])
+		return false, nil
+	}
+	for i, fld := range fields {
+		fields[i] = strings.NewReplacer("${in}", in, "${out}", outPath).Replace(fld)
+	}
+	if out, err := exec.Command(fields[0], fields[1:]...).CombinedOutput(); err != nil {
+		return false, fmt.Errorf("%s: %s failed: %v\n%s", rel, fields[0], err, out)
+	}
+	return true, nil
+}
+
+// script processes a Component's $script once and returns its path below dist,
+// or "" if it has none or was skipped.
+func (b *builder) script(c *File) (string, error) {
+	n := c.Top["$script"]
+	if n == nil {
+		return "", nil
+	}
+	if href, done := b.scripts[c]; done {
+		return href, nil
+	}
+	href := n.Value
+	if _, hooked := b.p.Config.Preprocess[path.Ext(href)]; hooked {
+		href = strings.TrimSuffix(href, path.Ext(href)) + ".js"
+	}
+	ok, err := b.process(c.Base, n.Value, filepath.Join(b.distDir, filepath.FromSlash(href)))
+	if err != nil {
+		return "", errAt(c, n, "%v", err)
+	}
+	if !ok {
+		href = ""
+	}
+	b.scripts[c] = href
+	return href, nil
+}
+
+// styles merges the stylesheets of every used Component into one file, each
+// wrapped in an @scope rule keyed on the Component root. The files are not parsed.
+func (b *builder) styles() (string, error) {
+	tmp, err := os.MkdirTemp("", "yamldom")
+	if err != nil {
+		return "", err
+	}
+	defer os.RemoveAll(tmp)
+	owner := map[string]*File{}
+	var sb strings.Builder
+	for _, c := range b.usedAll {
+		n := c.Top["$style"]
+		if n == nil {
+			continue
+		}
+		key := filepath.Join(c.Base, filepath.FromSlash(n.Value))
+		if o := owner[key]; o != nil {
+			return "", errAt(c, n, "%s already belongs to %s; a stylesheet has exactly one Component", n.Value, o.Rel)
+		}
+		owner[key] = c
+		out := filepath.Join(tmp, fmt.Sprintf("%d.css", len(owner)))
+		ok, err := b.process(c.Base, n.Value, out)
+		if err != nil {
+			return "", errAt(c, n, "%v", err)
+		}
+		if !ok {
+			continue
+		}
+		css, err := os.ReadFile(out)
+		if err != nil {
+			return "", err
+		}
+		// The lower limit stops the rules at nested Component roots, so a
+		// Component's styles never reach what is placed in its Slots.
+		fmt.Fprintf(&sb, "@scope ([data-yd=%q]) to (:scope [data-yd]) {\n%s\n}\n", c.Name, strings.TrimSpace(string(css)))
+	}
+	return sb.String(), nil
+}

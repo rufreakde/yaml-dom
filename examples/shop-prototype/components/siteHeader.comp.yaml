@@ -1,0 +1,21 @@
+$style: styles/siteHeader.scss
+$inputs:
+  brand: string
+  homeHref: { type: string, default: / }
+$root:
+  header:
+    class: siteHeader
+    $content:
+      - a:
+          href: ${homeHref}
+          class: siteHeader__brand
+          $content:
+            - ${brand}
+      - nav:
+          ariaLabel: Main
+          $content:
+            - $slot: links
+      - div:
+          class: siteHeader__tools
+          $content:
+            - $slot: tools

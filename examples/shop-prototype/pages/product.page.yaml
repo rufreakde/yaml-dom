@@ -1,0 +1,20 @@
+# One Document per product → dist/products/<slug>/index.html
+$import:
+  products: data/products.data.yaml
+  shell: features/shell.feature.yaml
+  productDetail: features/productDetail.feature.yaml
+
+$each: product in ${products}
+$path: products/${product.slug}
+
+$head:
+  title: ${product.name} · ${state.brand}
+  meta:
+    description: ${product.description}
+
+$body:
+  - shell:
+      $slots:
+        main:
+          - productDetail:
+              product: ${product}

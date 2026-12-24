@@ -1,0 +1,20 @@
+$import:
+  siteFooter: components/siteFooter.comp.yaml
+  newsletterForm: components/newsletterForm.comp.yaml
+  navLink: components/navLink.comp.yaml
+$content:
+  - siteFooter:
+      brand: ${state.brand}
+      year: ${state.year}
+      $slots:
+        newsletter:
+          - newsletterForm:
+              action: /newsletter
+              label: Get new arrivals by email
+        links:
+          - $each: link in ${state.footerLinks}
+            $key: link.label
+            $content:
+              - navLink:
+                  label: ${link.label}
+                  href: ${link.href}

@@ -1,0 +1,2 @@
+@use "buttonBase" as *;
+:scope { @include buttonBase; background: var(--color-brand); color: white; }

@@ -1,0 +1,24 @@
+$style: styles/newsletterForm.scss
+$script: scripts/newsletterForm.ts
+$inputs:
+  action: string
+  label: string
+  cta: { type: string, default: Subscribe }
+$root:
+  form:
+    class: newsletterForm
+    action: ${action}
+    method: post
+    $content:
+      # The label wraps the input: a "for" attribute would need a unique id,
+      # and a fixed one would repeat if the component is used twice.
+      - label:
+          - ${label}
+          - input:
+              type: email
+              name: email
+              required: true
+      - button:
+          type: submit
+          $content:
+            - ${cta}

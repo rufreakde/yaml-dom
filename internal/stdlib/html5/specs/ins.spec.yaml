@@ -1,0 +1,7 @@
+$name: ins
+$void: false
+$categories: [flow, phrasing]
+$content: transparent
+$attributes:
+  cite: string
+  datetime: string

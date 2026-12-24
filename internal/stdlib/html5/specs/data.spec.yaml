@@ -1,0 +1,6 @@
+$name: data
+$void: false
+$categories: [flow, phrasing]
+$content: phrasing
+$attributes:
+  value: string

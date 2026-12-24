@@ -1,0 +1,6 @@
+$name: time
+$void: false
+$categories: [flow, phrasing]
+$content: phrasing
+$attributes:
+  datetime: string

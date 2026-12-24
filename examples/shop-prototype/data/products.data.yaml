@@ -1,0 +1,23 @@
+- slug: wool-blanket
+  name: Wool blanket
+  image: /assets/wool-blanket.jpg
+  price: "89.00"
+  was: "119.00"
+  badge: Sale
+  description: Woven from undyed lambswool. Heavy enough for winter, soft enough for a sofa.
+- slug: oak-tray
+  name: Oak serving tray
+  image: /assets/oak-tray.jpg
+  price: "42.00"
+  description: Turned from a single piece of oak and finished with food-safe oil.
+- slug: stone-mug
+  name: Stoneware mug
+  image: /assets/stone-mug.jpg
+  price: "18.00"
+  badge: New
+  description: Thrown by hand, glazed inside, left raw outside.
+- slug: linen-apron
+  name: Linen apron
+  image: /assets/linen-apron.jpg
+  price: "35.00"
+  description: Washed linen with a crossed back and two deep pockets.

@@ -1,0 +1,6 @@
+$name: map
+$void: false
+$categories: [flow, phrasing]
+$content: transparent
+$attributes:
+  name: string

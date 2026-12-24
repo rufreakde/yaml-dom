@@ -1,0 +1,17 @@
+$style: styles/productDetail.scss
+$inputs:
+  name: string
+  image: string
+  description: string
+$root:
+  article:
+    class: productDetail
+    $content:
+      - img:
+          src: ${image}
+          alt: ${name}
+      - div:
+          - h1: ${name}
+          - $slot: price
+          - p: ${description}
+          - $slot: actions

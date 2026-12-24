@@ -1,0 +1,12 @@
+$style: styles/addToCartButton.scss
+$script: scripts/addToCart.ts
+$inputs:
+  productId: string
+  label: { type: string, default: Add to cart }
+$root:
+  button:
+    type: button
+    class: button button--primary
+    dataProductId: ${productId}
+    $content:
+      - ${label}

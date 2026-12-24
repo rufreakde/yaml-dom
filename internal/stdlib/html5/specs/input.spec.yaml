@@ -1,0 +1,39 @@
+$name: input
+$void: true
+$categories: [flow, phrasing, interactive]
+$content: none
+$attributes:
+  formaction: string
+  formenctype: { enum: [application/x-www-form-urlencoded, multipart/form-data, text/plain] }
+  formmethod: { enum: [get, post, dialog] }
+  formnovalidate: boolean
+  formtarget: string
+  popovertarget: string
+  popovertargetaction: { enum: [toggle, show, hide] }
+  accept: string
+  alpha: boolean
+  alt: string
+  autocomplete: string
+  checked: boolean
+  colorspace: { enum: [limited-srgb, display-p3] }
+  dirname: string
+  disabled: boolean
+  form: string
+  height: number
+  list: string
+  max: string
+  maxlength: number
+  min: string
+  minlength: number
+  multiple: boolean
+  name: string
+  pattern: string
+  placeholder: string
+  readonly: boolean
+  required: boolean
+  size: number
+  src: string
+  step: string
+  type: { enum: [hidden, text, search, tel, url, email, password, date, month, week, time, datetime-local, number, range, color, checkbox, radio, file, submit, image, reset, button] }
+  value: string
+  width: number

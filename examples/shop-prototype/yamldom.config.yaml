@@ -1,0 +1,7 @@
+depth: 10
+stdlib:
+  - html5
+names: {}
+preprocess:
+  .scss: sass --no-source-map ${in} ${out}
+  .ts: esbuild ${in} --outfile=${out}

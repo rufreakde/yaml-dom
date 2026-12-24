@@ -1,0 +1,31 @@
+$style: styles/productCard.scss
+$inputs:
+  name: string
+  href: string
+  image: string
+  badge: { type: string, optional: true }
+$root:
+  article:
+    class: productCard
+    $content:
+      - a:
+          href: ${href}
+          class: productCard__media
+          $content:
+            - img:
+                src: ${image}
+                alt: ${name}
+                loading: lazy
+            - $if: ${badge}
+              $content:
+                - span:
+                    class: productCard__badge
+                    $content:
+                      - ${badge}
+      - h3:
+          - a:
+              href: ${href}
+              $content:
+                - ${name}
+      - $slot: price
+      - $slot: actions

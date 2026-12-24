@@ -1,0 +1,6 @@
+$name: q
+$void: false
+$categories: [flow, phrasing]
+$content: phrasing
+$attributes:
+  cite: string

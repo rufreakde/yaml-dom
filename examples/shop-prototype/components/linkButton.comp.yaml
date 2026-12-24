@@ -1,0 +1,11 @@
+$style: styles/linkButton.scss
+$inputs:
+  label: string
+  href: string
+  kind: { enum: [primary, ghost], default: primary }
+$root:
+  a:
+    href: ${href}
+    class: button button--${kind}
+    $content:
+      - ${label}

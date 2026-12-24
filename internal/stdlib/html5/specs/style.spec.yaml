@@ -1,0 +1,7 @@
+$name: style
+$void: false
+$categories: [metadata]
+$content: text
+$attributes:
+  media: string
+  blocking: string

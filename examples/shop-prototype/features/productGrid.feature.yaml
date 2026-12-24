@@ -1,0 +1,32 @@
+$import:
+  grid: components/grid.comp.yaml
+  productCard: components/productCard.comp.yaml
+  price: components/price.comp.yaml
+  addToCartButton: components/addToCartButton.comp.yaml
+$inputs:
+  products: list
+  columns: { enum: [two, three, four], default: three }
+  anchor: { type: string, optional: true }
+$content:
+  - grid:
+      $id: ${anchor}              # explicit id so a link can point here
+      columns: ${columns}
+      $slots:
+        items:
+          - $each: product in ${products}
+            $key: product.slug
+            $content:
+              - productCard:
+                  name: ${product.name}
+                  href: /products/${product.slug}/
+                  image: ${product.image}
+                  badge: ${product.badge}
+                  $slots:
+                    price:
+                      - price:
+                          amount: ${product.price}
+                          currency: ${state.currency}
+                          was: ${product.was}
+                    actions:
+                      - addToCartButton:
+                          productId: ${product.slug}

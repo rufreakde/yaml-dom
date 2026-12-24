@@ -1,0 +1,20 @@
+$import:
+  productDetail: components/productDetail.comp.yaml
+  price: components/price.comp.yaml
+  addToCartButton: components/addToCartButton.comp.yaml
+$inputs:
+  product: map
+$content:
+  - productDetail:
+      name: ${product.name}
+      image: ${product.image}
+      description: ${product.description}
+      $slots:
+        price:
+          - price:
+              amount: ${product.price}
+              currency: ${state.currency}
+              was: ${product.was}
+        actions:
+          - addToCartButton:
+              productId: ${product.slug}

@@ -1,0 +1,4 @@
+$name: article
+$void: false
+$categories: [flow, sectioning]
+$content: flow

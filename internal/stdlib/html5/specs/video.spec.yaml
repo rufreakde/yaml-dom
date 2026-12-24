@@ -1,0 +1,17 @@
+$name: video
+$void: false
+$categories: [flow, phrasing, embedded, interactive]
+$content: [source, track, transparent]
+$attributes:
+  src: string
+  crossorigin: { enum: [anonymous, use-credentials] }
+  preload: { enum: [none, metadata, auto] }
+  autoplay: boolean
+  loop: boolean
+  muted: boolean
+  controls: boolean
+  loading: { enum: [eager, lazy] }
+  poster: string
+  playsinline: boolean
+  width: number
+  height: number

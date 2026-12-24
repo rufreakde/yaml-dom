@@ -1,0 +1,10 @@
+$name: track
+$void: true
+$categories: []
+$content: none
+$attributes:
+  kind: { enum: [subtitles, captions, descriptions, chapters, metadata] }
+  src: string
+  srclang: string
+  label: string
+  default: boolean

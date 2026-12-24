@@ -1,0 +1,68 @@
+<!-- PROTOTYPE: written by hand to show what `yamldom build` should emit for index.yaml
+     (dist/index.html, not a release build). Three of the four products are left out. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fjord Goods</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simple things for the home.">
+  <style>:root{--color-brand:#1f4e5f;--color-accent:#f2c14e;--color-line:#dddddd;--space:1.5rem;--radius:0.5rem}</style>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/scripts/cartBadge.js"></script>
+  <script type="module" src="/scripts/addToCart.js"></script>
+  <script type="module" src="/scripts/newsletterForm.js"></script>
+</head>
+<body>
+<!--yd:shell {"shopCurrent":"page"}-->
+<div id="index-shell-pageLayout-1" class="pageLayout" data-yd="pageLayout" data-yd-in='{}'>
+  <!--yd:topBar {"shopCurrent":"page"}-->
+  <header id="index-shell-topBar-siteHeader-1" class="siteHeader" data-yd="siteHeader" data-yd-in='{"brand":"Fjord Goods"}'>
+    <a href="/" class="siteHeader__brand">Fjord Goods</a>
+    <nav aria-label="Main">
+      <a id="index-shell-topBar-navLink-1" href="/" class="navLink" aria-current="page" data-yd="navLink" data-yd-in='{"label":"Shop","href":"/","current":"page"}'>Shop</a>
+      <a id="index-shell-topBar-navLink-2" href="/cart/" class="navLink" data-yd="navLink" data-yd-in='{"label":"Cart","href":"/cart/"}'>Cart</a>
+    </nav>
+    <div class="siteHeader__tools">
+      <a id="index-shell-topBar-cartBadge-1" href="/cart/" class="cartBadge" aria-label="Cart" data-yd="cartBadge" data-yd-in='{"href":"/cart/","count":2}'><span>Cart</span><span class="cartBadge__count" data-cart-count="">2</span></a>
+    </div>
+  </header>
+  <!--/yd-->
+  <main>
+    <section id="index-hero-1" class="hero" data-yd="hero" data-yd-in='{"title":"Simple things for the home",…}'>
+      <div class="hero__copy">
+        <h1>Simple things for the home</h1>
+        <p>Made slowly, in small batches, to be used every day.</p>
+        <a id="index-linkButton-1" href="#products" class="button button--primary" data-yd="linkButton" data-yd-in='{"label":"Browse the shop","href":"#products"}'>Browse the shop</a>
+      </div>
+      <img src="/assets/hero.jpg" alt="A set table with a wool blanket over a chair">
+    </section>
+    <!--yd:productGrid {"products":[…],"columns":"four","anchor":"products"}-->
+    <div id="products" class="grid grid--four" data-yd="grid" data-yd-in='{"columns":"four"}'>
+      <article id="index-productGrid-productCard-wool-blanket" class="productCard" data-yd="productCard" data-yd-in='{"name":"Wool blanket","href":"/products/wool-blanket/","image":"/assets/wool-blanket.jpg","badge":"Sale"}'>
+        <a href="/products/wool-blanket/" class="productCard__media"><img src="/assets/wool-blanket.jpg" alt="Wool blanket" loading="lazy"><span class="productCard__badge">Sale</span></a>
+        <h3><a href="/products/wool-blanket/">Wool blanket</a></h3>
+        <p id="index-productGrid-price-wool-blanket" class="price" data-yd="price" data-yd-in='{"amount":"89.00","currency":"EUR","was":"119.00"}'><s>119.00 EUR</s> <span class="price__now">89.00 EUR</span></p>
+        <button id="index-productGrid-addToCartButton-wool-blanket" type="button" class="button button--primary" data-product-id="wool-blanket" data-yd="addToCartButton" data-yd-in='{"productId":"wool-blanket"}'>Add to cart</button>
+      </article>
+      <!-- oak-tray, stone-mug, linen-apron: no badge span, no <s> -->
+    </div>
+    <!--/yd-->
+  </main>
+  <!--yd:pageFooter {}-->
+  <footer id="index-shell-pageFooter-siteFooter-1" class="siteFooter" data-yd="siteFooter" data-yd-in='{"brand":"Fjord Goods","year":"2026"}'>
+    <form id="index-shell-pageFooter-newsletterForm-1" class="newsletterForm" action="/newsletter" method="post" data-yd="newsletterForm" data-yd-in='{"action":"/newsletter","label":"Get new arrivals by email"}'>
+      <label>Get new arrivals by email<input type="email" name="email" required></label>
+      <button type="submit">Subscribe</button>
+    </form>
+    <nav aria-label="Footer">
+      <a id="index-shell-pageFooter-navLink-Shipping" href="/shipping/" class="navLink" data-yd="navLink" data-yd-in='{"label":"Shipping","href":"/shipping/"}'>Shipping</a>
+      <a id="index-shell-pageFooter-navLink-Returns" href="/returns/" class="navLink" data-yd="navLink" data-yd-in='{"label":"Returns","href":"/returns/"}'>Returns</a>
+    </nav>
+    <small>© 2026 Fjord Goods</small>
+  </footer>
+  <!--/yd-->
+</div>
+<!--/yd-->
+</body>
+</html>

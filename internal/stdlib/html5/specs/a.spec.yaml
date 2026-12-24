@@ -1,0 +1,13 @@
+$name: a
+$void: false
+$categories: [flow, phrasing, interactive]
+$content: transparent
+$attributes:
+  href: string
+  target: string
+  download: any
+  ping: string
+  rel: string
+  hreflang: string
+  type: string
+  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }

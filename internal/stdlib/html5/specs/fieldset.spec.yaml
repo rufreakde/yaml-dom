@@ -1,0 +1,8 @@
+$name: fieldset
+$void: false
+$categories: [flow]
+$content: [legend, flow]
+$attributes:
+  disabled: boolean
+  form: string
+  name: string

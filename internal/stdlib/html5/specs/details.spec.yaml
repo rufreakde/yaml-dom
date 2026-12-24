@@ -1,0 +1,7 @@
+$name: details
+$void: false
+$categories: [flow, interactive]
+$content: [summary, flow]
+$attributes:
+  open: boolean
+  name: string

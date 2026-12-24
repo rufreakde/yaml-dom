@@ -1,0 +1,14 @@
+$name: area
+$void: true
+$categories: [flow, phrasing]
+$content: none
+$attributes:
+  alt: string
+  coords: string
+  shape: { enum: [circle, default, poly, rect] }
+  href: string
+  target: string
+  download: any
+  ping: string
+  rel: string
+  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }

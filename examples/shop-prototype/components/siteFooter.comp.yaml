@@ -1,0 +1,14 @@
+$style: styles/siteFooter.scss
+$inputs:
+  brand: string
+  year: string
+$root:
+  footer:
+    class: siteFooter
+    $content:
+      - $slot: newsletter
+      - nav:
+          ariaLabel: Footer
+          $content:
+            - $slot: links
+      - small: © ${year} ${brand}

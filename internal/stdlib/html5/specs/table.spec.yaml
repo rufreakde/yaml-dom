@@ -1,0 +1,4 @@
+$name: table
+$void: false
+$categories: [flow]
+$content: [caption, colgroup, thead, tbody, tfoot, tr, script, template]

@@ -1,0 +1,4 @@
+@use "buttonBase" as *;
+:scope { @include buttonBase; text-decoration: none; }
+:scope.button--primary { background: var(--color-brand); color: white; }
+:scope.button--ghost { outline: 1px solid currentColor; }

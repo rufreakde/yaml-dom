@@ -1,0 +1,19 @@
+# The page frame, written once. Each page fills "main".
+$import:
+  pageLayout: components/pageLayout.comp.yaml
+  topBar: features/topBar.feature.yaml
+  pageFooter: features/pageFooter.feature.yaml
+$inputs:
+  shopCurrent: { type: string, optional: true }
+  cartCurrent: { type: string, optional: true }
+$content:
+  - pageLayout:
+      $slots:
+        header:
+          - topBar:
+              shopCurrent: ${shopCurrent}
+              cartCurrent: ${cartCurrent}
+        main:
+          - $slot: main
+        footer:
+          - pageFooter: {}

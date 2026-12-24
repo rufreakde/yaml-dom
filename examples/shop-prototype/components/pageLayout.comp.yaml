@@ -1,0 +1,9 @@
+$style: styles/pageLayout.scss
+$root:
+  div:
+    class: pageLayout
+    $content:
+      - $slot: header
+      - main:
+          - $slot: main
+      - $slot: footer

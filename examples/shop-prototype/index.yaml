@@ -1,0 +1,49 @@
+$import:
+  products: data/products.data.yaml
+  shell: features/shell.feature.yaml
+  hero: components/hero.comp.yaml
+  linkButton: components/linkButton.comp.yaml
+  productGrid: features/productGrid.feature.yaml
+
+$state:
+  brand: Fjord Goods
+  currency: EUR
+  year: "2026"
+  cartCount: 2
+  footerLinks:
+    - { label: Shipping, href: /shipping/ }
+    - { label: Returns, href: /returns/ }
+
+$head:
+  title: Fjord Goods
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: Simple things for the home.
+  tokens:
+    colorBrand: "#1f4e5f"
+    colorAccent: "#f2c14e"
+    colorLine: "#dddddd"
+    space: 1.5rem
+    radius: 0.5rem
+
+$body:
+  - shell:
+      shopCurrent: page
+      $slots:
+        main:
+          - hero:
+              title: Simple things for the home
+              text: Made slowly, in small batches, to be used every day.
+              image: /assets/hero.jpg
+              imageAlt: A set table with a wool blanket over a chair
+              $slots:
+                actions:
+                  - linkButton:
+                      label: Browse the shop
+                      href: "#products"
+          - productGrid:
+              products: ${products}
+              columns: four
+              anchor: products

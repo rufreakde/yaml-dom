@@ -1,0 +1,7 @@
+$name: optgroup
+$void: false
+$categories: []
+$content: [option, script, template]
+$attributes:
+  disabled: boolean
+  label: string

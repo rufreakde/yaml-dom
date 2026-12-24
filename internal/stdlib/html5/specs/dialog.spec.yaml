@@ -1,0 +1,7 @@
+$name: dialog
+$void: false
+$categories: [flow]
+$content: flow
+$attributes:
+  open: boolean
+  closedby: { enum: [any, closerequest, none] }

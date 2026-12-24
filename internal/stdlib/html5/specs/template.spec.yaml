@@ -1,0 +1,11 @@
+$name: template
+$void: false
+$categories: [metadata, flow, phrasing]
+$content: transparent
+$attributes:
+  shadowrootmode: { enum: [open, closed] }
+  shadowrootdelegatesfocus: boolean
+  shadowrootclonable: boolean
+  shadowrootserializable: boolean
+  shadowrootslotassignment: { enum: [named, manual] }
+  shadowrootcustomelementregistry: boolean

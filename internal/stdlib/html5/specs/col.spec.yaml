@@ -1,0 +1,6 @@
+$name: col
+$void: true
+$categories: []
+$content: none
+$attributes:
+  span: number

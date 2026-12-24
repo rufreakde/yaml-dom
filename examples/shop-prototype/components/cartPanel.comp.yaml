@@ -1,0 +1,16 @@
+$style: styles/cartPanel.scss
+$inputs:
+  title: string
+$root:
+  section:
+    class: cartPanel
+    $content:
+      - h2: ${title}
+      - ul:
+          - $slot: lines
+      - div:
+          class: cartPanel__total
+          $content:
+            - strong: Total
+            - $slot: total
+      - $slot: actions

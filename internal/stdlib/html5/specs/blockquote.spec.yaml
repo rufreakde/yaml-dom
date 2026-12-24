@@ -1,0 +1,6 @@
+$name: blockquote
+$void: false
+$categories: [flow]
+$content: flow
+$attributes:
+  cite: string

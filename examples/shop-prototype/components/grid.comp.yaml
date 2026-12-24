@@ -1,0 +1,8 @@
+$style: styles/grid.scss
+$inputs:
+  columns: { enum: [two, three, four], default: three }
+$root:
+  div:
+    class: grid grid--${columns}
+    $content:
+      - $slot: items

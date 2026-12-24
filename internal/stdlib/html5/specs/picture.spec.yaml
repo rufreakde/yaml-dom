@@ -1,0 +1,4 @@
+$name: picture
+$void: false
+$categories: [flow, phrasing, embedded]
+$content: [source, img, script, template]

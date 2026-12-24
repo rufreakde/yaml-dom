@@ -1,0 +1,10 @@
+$name: th
+$void: false
+$categories: []
+$content: flow
+$attributes:
+  colspan: number
+  rowspan: number
+  headers: string
+  scope: { enum: [row, col, rowgroup, colgroup] }
+  abbr: string

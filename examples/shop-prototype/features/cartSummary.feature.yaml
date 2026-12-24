@@ -1,0 +1,32 @@
+$import:
+  cartPanel: components/cartPanel.comp.yaml
+  cartLine: components/cartLine.comp.yaml
+  price: components/price.comp.yaml
+  linkButton: components/linkButton.comp.yaml
+$inputs:
+  cart: map             # { total, lines: [{ slug, name, image, quantity, price }] }
+$content:
+  - cartPanel:
+      title: Your cart
+      $slots:
+        lines:
+          - $each: line in ${cart.lines}
+            $key: line.slug
+            $content:
+              - cartLine:
+                  name: ${line.name}
+                  image: ${line.image}
+                  quantity: ${line.quantity}
+                  $slots:
+                    price:
+                      - price:
+                          amount: ${line.price}
+                          currency: ${state.currency}
+        total:
+          - price:
+              amount: ${cart.total}
+              currency: ${state.currency}
+        actions:
+          - linkButton:
+              label: Checkout
+              href: /checkout/

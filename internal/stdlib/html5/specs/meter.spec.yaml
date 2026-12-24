@@ -1,0 +1,11 @@
+$name: meter
+$void: false
+$categories: [flow, phrasing]
+$content: phrasing
+$attributes:
+  value: string
+  min: string
+  max: string
+  low: number
+  high: number
+  optimum: number

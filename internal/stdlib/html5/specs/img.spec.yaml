@@ -1,0 +1,18 @@
+$name: img
+$void: true
+$categories: [flow, phrasing, embedded, interactive]
+$content: none
+$attributes:
+  alt: string
+  src: string
+  srcset: string
+  sizes: string
+  crossorigin: { enum: [anonymous, use-credentials] }
+  usemap: string
+  ismap: boolean
+  width: number
+  height: number
+  referrerpolicy: { enum: [no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin, unsafe-url] }
+  decoding: { enum: [sync, async, auto] }
+  loading: { enum: [eager, lazy] }
+  fetchpriority: { enum: [high, low, auto] }

@@ -1,0 +1,6 @@
+$name: slot
+$void: false
+$categories: [flow, phrasing]
+$content: transparent
+$attributes:
+  name: string

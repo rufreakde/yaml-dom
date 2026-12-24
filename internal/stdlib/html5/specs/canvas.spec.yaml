@@ -1,0 +1,7 @@
+$name: canvas
+$void: false
+$categories: [flow, phrasing, embedded]
+$content: transparent
+$attributes:
+  width: number
+  height: number

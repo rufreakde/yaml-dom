@@ -1,0 +1,19 @@
+$style: styles/hero.scss
+$inputs:
+  title: string
+  text: string
+  image: string
+  imageAlt: string
+$root:
+  section:
+    class: hero
+    $content:
+      - div:
+          class: hero__copy
+          $content:
+            - h1: ${title}
+            - p: ${text}
+            - $slot: actions
+      - img:
+          src: ${image}
+          alt: ${imageAlt}
