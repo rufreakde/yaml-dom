@@ -54,6 +54,10 @@ _Avoid_: Route, view, screen
 A file of plain values with no Reserved keywords, imported by name and read like an Input.
 _Avoid_: Fixture, content file, JSON
 
+**Query file**:
+Data whose values are the rows of a query against a local database, read once when the Project is built and used exactly like a Data file.
+_Avoid_: Data source, model, live data
+
 ### Document
 
 **Project**:

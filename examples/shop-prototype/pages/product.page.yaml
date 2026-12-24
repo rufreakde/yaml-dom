@@ -1,6 +1,6 @@
 # One Document per product → dist/products/<slug>/index.html
 $import:
-  products: data/products.data.yaml
+  products: data/products.query.yaml
   shell: features/shell.feature.yaml
   productDetail: features/productDetail.feature.yaml
 

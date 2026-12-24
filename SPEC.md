@@ -21,6 +21,7 @@ Status: draft 0.1. Vocabulary is defined in [GLOSSARY.md](GLOSSARY.md); the reas
 | `index.yaml` | Components, Features | Elements |
 | `*.page.yaml` | Components, Features | Elements, `$state`, Design tokens |
 | `*.data.yaml` | Plain values | Reserved keywords |
+| `*.query.yaml` | `$db` and `$query` | Anything else |
 | `exports.yaml` | One `$export` map | Anything else |
 
 Violating a "may not contain" cell is a build error.
@@ -35,7 +36,7 @@ specs/                  *.spec.yaml
 components/             *.comp.yaml
 features/               *.feature.yaml
 pages/                  *.page.yaml
-data/                   *.data.yaml
+data/                   *.data.yaml, *.query.yaml and the databases they read
 scripts/                JavaScript, TypeScript and similar
 styles/                 CSS, SCSS and similar
 assets/                 images, fonts, other static files
@@ -76,6 +77,7 @@ Rules:
 | `$id` | feature, index | Sets the Component id of a use explicitly |
 | `$if`, `$else` | comp, feature, index | Build-time condition |
 | `$each`, `$key` | comp, feature, index | Build-time loop |
+| `$db`, `$query` | query | The SQLite database and the `SELECT` whose rows are the data |
 | `$path` | page | Output location of each Document a looped Page produces |
 | `$comment` | comp | Emits an HTML comment |
 | `$name`, `$void`, `$attributes` | spec | Element definition |
@@ -310,6 +312,14 @@ $import:
 
 - Local paths resolve from the folder of `index.yaml`. Paths inside a Package resolve from that Package's root.
 - A Data file (`data/*.data.yaml`) holds plain YAML with no Reserved keywords. It is imported by name like anything else and read as `${products}`.
+- A Query file (`data/*.query.yaml`) is data read from a local SQLite database at build time:
+
+  ```yaml
+  $db: data/shop.sqlite
+  $query: SELECT slug, name, price, was, badge FROM products ORDER BY position
+  ```
+
+  It is imported and used exactly like a Data file, so a Project can move from one to the other without changing a Component. The value is the list of rows, each a map keyed by column name; numbers stay numbers, text stays text, and `NULL` is a missing value. The database is opened read-only and `$query` must be a `SELECT`. The result is a snapshot: the Document shows the database as it was when it was built. The SQLite reader is part of the compiler; nothing extra is installed.
 - A Package is a folder with an `exports.yaml` holding exactly one key:
 
   ```yaml

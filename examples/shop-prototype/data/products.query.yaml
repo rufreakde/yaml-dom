@@ -1,0 +1,2 @@
+$db: data/shop.sqlite
+$query: SELECT slug, name, image, price, was, badge, description FROM products ORDER BY position

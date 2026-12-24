@@ -10,7 +10,8 @@ This is the third version. The first exposed ten gaps in the spec and the second
 index.yaml                 the shop front page, plus State and Design tokens for every page
 pages/cart.page.yaml       the cart
 pages/product.page.yaml    one Document per product, looped over the catalogue
-data/                      the catalogue and a sample cart
+data/                      the catalogue (a SQLite database read through products.query.yaml,
+                           rebuilt from shop.seed.sql) and a sample cart (plain YAML)
 components/                15 Components
 features/                  6 Features, including the page frame (shell)
 styles/  scripts/          one stylesheet per Component; three scripts

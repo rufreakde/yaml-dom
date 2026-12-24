@@ -29,10 +29,11 @@ const (
 	KindFeature
 	KindData
 	KindSpec
+	KindQuery
 )
 
 func (k Kind) String() string {
-	return [...]string{"Index", "Page", "Component", "Feature", "Data file", "Spec"}[k]
+	return [...]string{"Index", "Page", "Component", "Feature", "Data file", "Spec", "Query file"}[k]
 }
 
 var fileTypes = []struct {
@@ -44,6 +45,7 @@ var fileTypes = []struct {
 	{".feature.yaml", "features", KindFeature},
 	{".data.yaml", "data", KindData},
 	{".spec.yaml", "specs", KindSpec},
+	{".query.yaml", "data", KindQuery},
 }
 
 var allowedKeys = map[Kind]map[string]bool{
@@ -51,6 +53,7 @@ var allowedKeys = map[Kind]map[string]bool{
 	KindPage:    {"$import": true, "$head": true, "$body": true, "$each": true, "$path": true},
 	KindComp:    {"$import": true, "$style": true, "$script": true, "$inputs": true, "$root": true},
 	KindFeature: {"$import": true, "$inputs": true, "$content": true},
+	KindQuery:   {"$db": true, "$query": true},
 	KindSpec:    {"$name": true, "$void": true, "$categories": true, "$attributes": true, "$content": true},
 }
 
@@ -218,6 +221,20 @@ func (p *Project) loadIn(base, rel string, external bool) (*File, error) {
 			return nil, errAt(f, k, "%q is not allowed at the top of a %s", k.Value, kind)
 		}
 		f.Top[k.Value] = root.Content[i+1]
+	}
+	if kind == KindQuery {
+		// A Query file is data whose rows come from a database; from here on
+		// it is used exactly like a Data file.
+		dbN, queryN := f.Top["$db"], f.Top["$query"]
+		if dbN == nil || queryN == nil {
+			return nil, errAt(f, root, "a Query file needs $db and $query")
+		}
+		rows, err := runQuery(filepath.Join(base, filepath.FromSlash(dbN.Value)), queryN.Value)
+		if err != nil {
+			return nil, errAt(f, queryN, "%v", err)
+		}
+		f.Value, f.Kind, f.loading = rows, KindData, false
+		return f, nil
 	}
 	if kind == KindSpec {
 		if f.Spec, err = parseSpec(root); err != nil {
