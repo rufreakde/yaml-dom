@@ -1,0 +1,28 @@
+$import:
+  featured: data/featured.data.yaml
+  featuredBanner: components/featuredBanner.comp.yaml
+  featuredSlide: components/featuredSlide.comp.yaml
+  tagItem: components/tagItem.comp.yaml
+$content:
+  - featuredBanner:
+      heading: Popular new titles
+      $slots:
+        slides:
+          - $each: item in ${featured}
+            $key: item.slug
+            $content:
+              - featuredSlide:
+                  name: ${item.name}
+                  href: ${item.href}
+                  cover: ${item.cover}
+                  banner: ${item.banner}
+                  author: ${item.author}
+                  synopsis: ${item.synopsis}
+                  rank: ${item.rank}
+                  $slots:
+                    tags:
+                      - $each: tag in ${item.tags}
+                        $key: tag
+                        $content:
+                          - tagItem:
+                              label: ${tag}

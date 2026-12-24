@@ -1,0 +1,13 @@
+$style: styles/chip.scss
+$inputs:
+  label: string
+  value: string
+  pressed: { enum: ["true", "false"], default: "false" }
+$root:
+  button:
+    type: button
+    class: chip
+    dataChip: ${value}
+    ariaPressed: ${pressed}
+    $content:
+      - ${label}

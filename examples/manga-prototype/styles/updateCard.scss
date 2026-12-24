@@ -1,0 +1,12 @@
+@use "base" as *;
+:scope {
+  @include box;
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; align-items: start;
+  padding: 0.75rem;
+  border-radius: var(--radius); background: var(--color-surface);
+}
+:scope[hidden] { display: none; }
+img { display: block; width: 100%; height: auto; border-radius: 0.35rem; }
+h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+a { @include link; }
+ul { @include list; }

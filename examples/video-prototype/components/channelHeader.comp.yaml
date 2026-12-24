@@ -1,0 +1,23 @@
+$style: styles/channelHeader.scss
+$inputs:
+  slug: string
+  name: string
+  handle: string
+  subscribers: string
+  about: string
+$root:
+  section:
+    class: channelHeader
+    ariaLabel: Channel
+    $content:
+      - img:
+          src: /assets/avatars/${slug}.svg
+          alt: ""
+          width: 112
+          height: 112
+      - div:
+          $content:
+            - h1: ${name}
+            - p: ${handle} · ${subscribers} subscribers
+            - p: ${about}
+            - $slot: action

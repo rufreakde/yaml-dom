@@ -1,0 +1,3 @@
+@use "base" as *;
+:scope { @include button; padding: 0.35rem 0.9rem; white-space: nowrap; }
+:scope[aria-pressed="true"] { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }

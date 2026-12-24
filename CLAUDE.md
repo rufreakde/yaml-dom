@@ -22,4 +22,4 @@ go test ./...
 
 ## Ports
 
-`yamldom watch` defaults to port 8000. The preview in `.claude/launch.json` serves `examples/shop-prototype` on 8765.
+`yamldom watch` defaults to port 8000. The preview in `.claude/launch.json` runs `yamldom watch --port 8765 ./examples/...`, which serves the examples in alphabetical order: deals on 8765, manga on 8766, shop on 8767, video on 8768.

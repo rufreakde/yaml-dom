@@ -1,0 +1,2 @@
+$db: data/shop.sqlite
+$query: SELECT slug, label FROM departments ORDER BY position

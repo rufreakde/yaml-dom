@@ -1,0 +1,28 @@
+@use "base" as *;
+:scope { @include box; @include theme; min-height: 100vh; }
+.pageFrame__skip {
+  position: absolute; left: -999rem;
+  &:focus { left: 0.5rem; top: 0.5rem; z-index: 30; padding: 0.5rem 1rem; background: var(--color-surface); }
+}
+.pageFrame__body { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: start; }
+.pageFrame__side { position: sticky; top: 3.75rem; max-height: calc(100vh - 3.75rem); overflow-y: auto; }
+main { width: 100%; max-width: 80rem; margin: 0 auto; padding: var(--space); min-width: 0; }
+:scope[data-nav="closed"] {
+  .pageFrame__side { display: none; }
+  .pageFrame__body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 56rem) {
+  .pageFrame__body { grid-template-columns: minmax(0, 1fr); }
+  .pageFrame__side {
+    display: none;
+    position: fixed; top: 3.75rem; bottom: 0; left: 0; z-index: 20;
+    width: min(16rem, 85vw); max-height: none;
+    background: var(--color-surface);
+    box-shadow: 0 0 2rem rgb(0 0 0 / 0.35);
+  }
+  :scope[data-nav="open"] .pageFrame__side { display: block; }
+}
+// The top bar wraps its search box onto a second row here, and is taller.
+@media (max-width: 40rem) {
+  .pageFrame__side { top: 6.5rem; }
+}

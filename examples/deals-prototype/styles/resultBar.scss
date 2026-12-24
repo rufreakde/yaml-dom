@@ -1,0 +1,10 @@
+:scope { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+p { margin: 0; color: var(--color-muted); }
+button {
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}

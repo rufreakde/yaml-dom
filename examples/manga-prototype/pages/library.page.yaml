@@ -1,0 +1,13 @@
+$import:
+  shell: features/shell.feature.yaml
+  library: features/library.feature.yaml
+$path: follows/library
+$head:
+  title: Your library · ${state.brand}
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - library: {}

@@ -1,0 +1,9 @@
+$style: styles/filterGroup.scss
+$inputs:
+  legend: string
+$root:
+  fieldset:
+    class: filterGroup
+    $content:
+      - legend: ${legend}
+      - $slot: options

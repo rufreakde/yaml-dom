@@ -1,0 +1,3 @@
+@use "base" as *;
+:scope { @include box; font-size: 0.8rem; color: var(--color-muted); }
+a { @include link; }

@@ -1,0 +1,10 @@
+$style: styles/readerPage.scss
+$inputs:
+  src: string
+  number: string
+$root:
+  figure:
+    class: readerPage
+    dataPage: ${number}
+    $content:
+      - img: { src: "${src}", alt: "Page ${number}", width: 800, height: 1150, loading: lazy }

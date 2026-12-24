@@ -3,6 +3,9 @@ $import:
   shell: features/shell.feature.yaml
   hero: components/hero.comp.yaml
   linkButton: components/linkButton.comp.yaml
+  valueStrip: components/valueStrip.comp.yaml
+  valueItem: components/valueItem.comp.yaml
+  sectionHeading: components/sectionHeading.comp.yaml
   productGrid: features/productGrid.feature.yaml
 
 $state:
@@ -13,6 +16,8 @@ $state:
   footerLinks:
     - { label: Shipping, href: /shipping/ }
     - { label: Returns, href: /returns/ }
+    - { label: Care guides, href: /care/ }
+    - { label: Contact, href: /contact/ }
 
 $head:
   title: Fjord Goods
@@ -22,28 +27,60 @@ $head:
     viewport: width=device-width, initial-scale=1
     description: Simple things for the home.
   tokens:
+    colorInk: "#1c2a2e"
+    colorMuted: "#5f6f72"
+    colorPaper: "#f6f1e7"
+    colorSurface: "#fffdf8"
+    colorLine: "#e2dac8"
     colorBrand: "#1f4e5f"
-    colorAccent: "#f2c14e"
-    colorLine: "#dddddd"
+    colorBrandDeep: "#143540"
+    colorAccent: "#d9912b"
+    colorAccentSoft: "#f6dfb6"
+    fontDisplay: Georgia, "Iowan Old Style", "Times New Roman", serif
+    fontBody: system-ui, -apple-system, "Segoe UI", sans-serif
     space: 1.5rem
-    radius: 0.5rem
+    radius: 0.9rem
+    shadow: 0 1px 2px rgb(28 42 46 / 0.06), 0 8px 24px rgb(28 42 46 / 0.08)
 
+# There are no global styles, so the one page-wide reset sits on <body> itself.
 $body:
-  - shell:
-      shopCurrent: page
-      $slots:
-        main:
-          - hero:
-              title: Simple things for the home
-              text: Made slowly, in small batches, to be used every day.
-              image: /assets/hero.jpg
-              imageAlt: A set table with a wool blanket over a chair
-              $slots:
-                actions:
-                  - linkButton:
-                      label: Browse the shop
-                      href: "#products"
-          - productGrid:
-              products: ${products}
-              columns: four
-              anchor: products
+  style: "margin: 0"
+  $content:
+    - shell:
+        shopCurrent: page
+        $slots:
+          main:
+            - hero:
+                kicker: New this season
+                title: Simple things for the home
+                text: Made slowly, in small batches, to be used every day and mended when they wear.
+                image: /assets/hero.svg
+                imageAlt: A mug, a tray and a folded blanket on a table
+                $slots:
+                  actions:
+                    - linkButton:
+                        label: Browse the shop
+                        href: "#products"
+                    - linkButton:
+                        label: Our care guides
+                        href: /care/
+                        kind: ghost
+            - valueStrip:
+                $slots:
+                  items:
+                    - valueItem:
+                        title: Small batches
+                        text: Made by eleven workshops we know by name.
+                    - valueItem:
+                        title: Built to be mended
+                        text: Spare parts and repairs for everything we sell.
+                    - valueItem:
+                        title: Plastic-free post
+                        text: Paper, card and wool. Nothing to throw away.
+            - sectionHeading:
+                title: The collection
+                text: Four things we would not be without.
+            - productGrid:
+                products: ${products}
+                columns: four
+                anchor: products

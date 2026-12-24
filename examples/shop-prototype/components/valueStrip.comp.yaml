@@ -1,0 +1,6 @@
+$style: styles/valueStrip.scss
+$root:
+  ul:
+    class: valueStrip
+    $content:
+      - $slot: items

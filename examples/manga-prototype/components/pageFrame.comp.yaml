@@ -1,0 +1,24 @@
+# Page frame: top bar, side navigation and content. Carries the theme and menu state.
+$style: styles/pageFrame.scss
+$script: scripts/theme.js
+$root:
+  div:
+    class: pageFrame
+    dataThemeRoot: ""
+    dataNavRoot: ""
+    $content:
+      - a: { class: pageFrame__skip, href: "#content", $content: [Skip to content] }
+      - $slot: header
+      - div:
+          class: pageFrame__body
+          $content:
+            - div:
+                class: pageFrame__side
+                id: side-nav
+                $content:
+                  - $slot: side
+            - main:
+                id: content
+                tabindex: -1
+                $content:
+                  - $slot: main

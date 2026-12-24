@@ -1,0 +1,17 @@
+$style: styles/readerPages.scss
+$script: scripts/reader.js
+$inputs:
+  pageCount: string
+$root:
+  div:
+    class: readerPages
+    dataReader: ""
+    dataMode: strip
+    $content:
+      - $slot: pages
+      - div:
+          class: readerPages__bar
+          $content:
+            - button: { type: button, dataPagePrev: "", hidden: true, ariaLabel: Previous page, $content: ["‹"] }
+            - output: { dataPageIndicator: "", ariaLive: polite, $content: ["${pageCount} pages"] }
+            - button: { type: button, dataPageNext: "", hidden: true, ariaLabel: Next page, $content: ["›"] }

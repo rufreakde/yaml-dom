@@ -1,0 +1,44 @@
+strip:
+  - { label: Today's deals, href: /, current: page }
+  - { label: Gift ideas, href: /gifts/ }
+  - { label: New arrivals, href: /new/ }
+  - { label: Bestsellers, href: /bestsellers/ }
+  - { label: Customer service, href: /help/ }
+
+discounts:
+  - { id: discount-any, value: "0", label: All discounts, checked: true }
+  - { id: discount-10, value: "10", label: 10% off or more }
+  - { id: discount-25, value: "25", label: 25% off or more }
+  - { id: discount-40, value: "40", label: 40% off or more }
+
+prices:
+  - { id: price-any, value: "", label: Any price, checked: true }
+  - { id: price-under-25, value: 0-25, label: Under €25 }
+  - { id: price-25-50, value: 25-50, label: €25 to €50 }
+  - { id: price-over-50, value: 50-100000, label: €50 and above }
+
+ratings:
+  - { id: rating-any, value: "0", label: Any rating, checked: true }
+  - { id: rating-4, value: "4", label: 4 stars and up }
+  - { id: rating-45, value: "4.5", label: 4.5 stars and up }
+
+footer:
+  - heading: Get to know us
+    links:
+      - { label: About Kontor, href: /about/ }
+      - { label: Careers, href: /careers/ }
+      - { label: Sustainability, href: /sustainability/ }
+  - heading: Shop with us
+    links:
+      - { label: Your account, href: /account/ }
+      - { label: Your orders, href: /orders/ }
+      - { label: Delivery rates, href: /delivery/ }
+  - heading: Sell with us
+    links:
+      - { label: Open a shop, href: /sell/ }
+      - { label: Seller handbook, href: /sell/handbook/ }
+  - heading: Help
+    links:
+      - { label: Returns, href: /returns/ }
+      - { label: Contact us, href: /contact/ }
+      - { label: Accessibility, href: /accessibility/ }

@@ -1,0 +1,31 @@
+# Navigation and placeholder sections.
+randomPool: /title/the-lighthouse-postman/ /title/moss-and-mainspring/ /title/noodle-stand-at-the-end-of-line-nine/ /title/glass-orchard/ /title/sprocket-takes-the-bus/ /title/the-cartographers-second-map/ /title/kite-season/ /title/barrow-hill-choir/ /title/salt-road-apothecary/ /title/umbrella-registry/ /title/comet-gardeners/ /title/fox-at-the-ferry/ /title/night-shift-at-the-aquarium/ /title/tin-crown-bakery/
+nav:
+- heading: Follows
+  links:
+  - label: Updates
+    href: /#latest
+  - label: Library
+    href: /follows/library/
+- heading: Titles
+  links:
+  - label: Advanced search
+    href: /titles/search/
+  - label: Recently added
+    href: /#recently-added
+  - label: Random
+    href: /title/the-cartographers-second-map/
+    random: /title/the-lighthouse-postman/ /title/moss-and-mainspring/ /title/noodle-stand-at-the-end-of-line-nine/ /title/glass-orchard/ /title/sprocket-takes-the-bus/ /title/the-cartographers-second-map/ /title/kite-season/ /title/barrow-hill-choir/ /title/salt-road-apothecary/ /title/umbrella-registry/ /title/comet-gardeners/ /title/fox-at-the-ferry/ /title/night-shift-at-the-aquarium/ /title/tin-crown-bakery/
+- heading: Community
+  links:
+  - label: Groups
+    href: /community/groups/
+  - label: Users
+    href: /community/users/
+footer:
+- label: About
+  href: /about/
+- label: House rules
+  href: /rules/
+- label: Contact
+  href: /contact/

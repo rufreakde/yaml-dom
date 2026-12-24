@@ -1,0 +1,7 @@
+@use "base" as *;
+:scope { @include box; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+button, select { @include button; }
+.titleActions__library { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); }
+.titleActions__library[aria-pressed="true"] { background: var(--color-surface); color: var(--color-brand); }
+.titleActions__start { @include button; text-decoration: none; }
+output { color: var(--color-muted); font-size: 0.85rem; }

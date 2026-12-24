@@ -1,0 +1,22 @@
+$import:
+  recent: data/recent.data.yaml
+  shelf: components/shelf.comp.yaml
+  coverCard: components/coverCard.comp.yaml
+$content:
+  - shelf:
+      $id: recently-added
+      heading: Recently added
+      layout: covers
+      $slots:
+        items:
+          - $each: item in ${recent}
+            $key: item.slug
+            $content:
+              - coverCard:
+                  slug: ${item.slug}
+                  name: ${item.name}
+                  href: ${item.href}
+                  cover: ${item.cover}
+                  status: ${item.status}
+                  statusKey: ${item.statusKey}
+                  rating: ${item.rating}

@@ -1,0 +1,9 @@
+$import:
+  topBar: components/topBar.comp.yaml
+  searchBox: components/searchBox.comp.yaml
+$content:
+  - topBar:
+      brand: ${state.brand}
+      $slots:
+        search:
+          - searchBox: {}

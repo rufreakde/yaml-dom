@@ -1,0 +1,18 @@
+@use "base" as *;
+:scope { @include box; margin-top: calc(var(--space) * 2); background: var(--color-brand-dark); color: #fff; font-size: 0.9rem; }
+.siteFooter__top {
+  @include link;
+  display: block;
+  padding: 0.8rem;
+  background: var(--color-brand);
+  text-align: center;
+}
+.siteFooter__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: calc(var(--space) * 1.5);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) var(--space);
+}
+.siteFooter__legal { margin: 0; padding: var(--space); border-top: 1px solid rgb(255 255 255 / 0.15); text-align: center; opacity: 0.8; }

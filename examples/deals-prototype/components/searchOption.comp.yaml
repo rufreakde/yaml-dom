@@ -1,0 +1,8 @@
+$inputs:
+  value: string
+  label: string
+$root:
+  option:
+    value: ${value}
+    $content:
+      - ${label}

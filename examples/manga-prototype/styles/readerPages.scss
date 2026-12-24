@@ -1,0 +1,11 @@
+@use "base" as *;
+:scope { @include box; margin-bottom: var(--space); }
+.readerPages__bar {
+  position: sticky; bottom: 0.5rem;
+  display: flex; justify-content: center; align-items: center; gap: 0.75rem;
+  width: max-content; margin: 0.5rem auto 0; padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-line); border-radius: 2rem; background: var(--color-surface);
+}
+button { @include button; }
+button[hidden] { display: none; }
+output { font-variant-numeric: tabular-nums; }

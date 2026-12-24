@@ -1,0 +1,42 @@
+$import:
+  shell: features/shell.feature.yaml
+  featured: features/featured.feature.yaml
+  latestUpdates: features/latestUpdates.feature.yaml
+  recentlyAdded: features/recentlyAdded.feature.yaml
+
+$state:
+  brand: Quirefold
+
+$head:
+  title: Quirefold · comics shelf
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: An invented comics shelf with new titles and the latest chapters.
+  link:
+    - { rel: icon, href: /assets/brand.svg, type: image/svg+xml }
+  tokens:
+    colorInk: "#231f2e"
+    colorMuted: "#625c72"
+    colorPage: "#f6f4f0"
+    colorSurface: "#ffffff"
+    colorLine: "#dcd7e3"
+    colorBrand: "#6b3fa0"
+    colorOnBrand: "#ffffff"
+    colorAccent: "#0f6e68"
+    colorFocus: "#c2410c"
+    radius: 0.6rem
+    space: 1rem
+    fontBody: system-ui, -apple-system, "Segoe UI", sans-serif
+
+# No global styles exist, so the one page-wide reset sits on <body> itself.
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - featured: {}
+            - latestUpdates: {}
+            - recentlyAdded: {}

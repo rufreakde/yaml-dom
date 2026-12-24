@@ -1,0 +1,16 @@
+@use "base" as *;
+:scope { @include box; margin-top: 1.5rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.commentList__add { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+img { border-radius: var(--radius); }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  font: inherit;
+  cursor: not-allowed;
+}
+ul { list-style: none; margin: 0; padding: 0; }

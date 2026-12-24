@@ -1,0 +1,16 @@
+$style: styles/cartLink.scss
+$script: scripts/cart.js
+$inputs:
+  href: string
+  count: { type: number, default: 0 }
+$root:
+  a:
+    class: cartLink
+    href: ${href}
+    $content:
+      - span:
+          class: cartLink__count
+          dataCartCount: ""
+          $content:
+            - ${count}
+      - strong: Cart

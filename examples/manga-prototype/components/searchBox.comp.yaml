@@ -1,0 +1,20 @@
+$style: styles/searchBox.scss
+$script: scripts/search.js
+$root:
+  form:
+    class: searchBox
+    role: search
+    action: /
+    method: get
+    $content:
+      - input:
+          type: search
+          name: q
+          placeholder: Search titles
+          ariaLabel: Search titles
+          autocomplete: "off"
+          dataTitleSearch: ""
+      - button:
+          type: submit
+          $content:
+            - Search

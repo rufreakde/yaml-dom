@@ -431,3 +431,67 @@ $body:
 	bad("    - { fontFamily: A, src: fonts/b.woff2 }\n", "must be under assets/")
 	bad("    - { fontFamily: A, src: assets/missing.woff2 }\n", "does not exist")
 }
+
+func TestNestedLoopIdsAndDuplicateKeys(t *testing.T) {
+	files := map[string]string{
+		"components/tag.comp.yaml": "$inputs:\n  t: string\n$root:\n  p: ${t}\n",
+		"data/d.data.yaml":         "- { id: a, tags: [x, y] }\n- { id: b, tags: [z] }\n",
+		"index.yaml": `$import:
+  d: data/d.data.yaml
+  tag: components/tag.comp.yaml
+$body:
+  - $each: item in ${d}
+    $key: item.id
+    $content:
+      - tag: { t: head }
+      - $each: t in ${item.tags}
+        $content:
+          - tag: { t: "${t}" }
+`}
+	html, _ := build(t, files, true)
+	// Uses that share a loop item are numbered from the second.
+	wantContains(t, html, `id="index-tag-a" data-yd="tag">head`, `id="index-tag-a-2" data-yd="tag">x`,
+		`id="index-tag-a-3" data-yd="tag">y`, `id="index-tag-b" data-yd="tag">head`, `id="index-tag-b-2" data-yd="tag">z`)
+
+	files["data/d.data.yaml"] = "- { id: a, tags: [x] }\n- { id: a, tags: [y] }\n"
+	_, err := Build(project(t, files), false)
+	wantErr(t, err, `two items share the $key value "a"`)
+}
+
+func TestScriptNeighboursAreCopied(t *testing.T) {
+	files := map[string]string{
+		"yamldom.config.yaml":    "preprocess:\n  .ts: no-such-tool ${in} ${out}\n",
+		"components/c.comp.yaml": "$script: scripts/a.js\n$root:\n  div: x\n",
+		"components/d.comp.yaml": "$script: scripts/a.js\n$root:\n  div: y\n",
+		"scripts/a.js":           "import \"./lib/helper.js\";\n",
+		"scripts/lib/helper.js":  "export const x = 1;\n",
+		"scripts/typed.ts":       "let a: number = 1\n",
+		"index.yaml":             "$import:\n  c: components/c.comp.yaml\n  d: components/d.comp.yaml\n$body:\n  - c: {}\n  - d: {}\n",
+	}
+	dir := project(t, files)
+	res, err := Build(dir, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, rel := range []string{"scripts/a.js", "scripts/lib/helper.js"} {
+		if _, err := os.Stat(filepath.Join(dir, "dist", filepath.FromSlash(rel))); err != nil {
+			t.Errorf("%s should be in dist: %v", rel, err)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(dir, "dist", "scripts", "typed.ts")); err == nil {
+		t.Error("a file that needs preprocessing is not copied as it is")
+	}
+	count := 0
+	for _, w := range res.Written {
+		if w == "dist/scripts/a.js" {
+			count++
+		}
+	}
+	if count != 1 {
+		t.Errorf("a script two Components share is reported once, got %d in %v", count, res.Written)
+	}
+	html, _ := os.ReadFile(filepath.Join(dir, "dist", "index.html"))
+	if n := strings.Count(string(html), `src="scripts/a.js"`); n != 1 {
+		t.Errorf("the page should load the shared script once, got %d", n)
+	}
+}

@@ -1,0 +1,20 @@
+# One of the newest chapters inside an update card.
+$style: styles/chapterLine.scss
+$inputs:
+  number: string
+  name: string
+  href: string
+  language: string
+  group: string
+  uploader: string
+  age: string
+  comments: string
+$root:
+  li:
+    class: chapterLine
+    $content:
+      - a: { class: chapterLine__title, href: "${href}", $content: ["Ch. ${number} · ${name}"] }
+      - span: { class: chapterLine__comments, $content: ["${comments} comments"] }
+      - span: { class: chapterLine__language, title: Language, $content: ["${language}"] }
+      - span: { class: chapterLine__group, $content: ["${group} · ${uploader}"] }
+      - span: { class: chapterLine__age, $content: ["${age}"] }

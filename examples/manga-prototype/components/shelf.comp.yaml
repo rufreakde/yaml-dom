@@ -1,0 +1,20 @@
+# A headed section holding a list of cards. "layout" picks the grid.
+$style: styles/shelf.scss
+$inputs:
+  heading: string
+  layout: { enum: [updates, covers] }
+$root:
+  section:
+    class: shelf shelf--${layout}
+    dataShelf: ""
+    ariaLabel: ${heading}
+    $content:
+      - h2: ${heading}
+      - ul:
+          - $slot: items
+      - p:
+          class: shelf__empty
+          dataShelfEmpty: ""
+          hidden: true
+          $content:
+            - No titles match your search.

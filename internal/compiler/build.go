@@ -138,9 +138,48 @@ func (b *builder) build(res *Result) error {
 	if err := write("styles.css", css); err != nil {
 		return err
 	}
-	for _, href := range b.scripts {
-		if href != "" {
+	written := map[string]bool{}
+	for c, href := range b.scripts {
+		if href == "" {
+			continue
+		}
+		if !written[href] {
+			written[href] = true
 			res.Written = append(res.Written, "dist/"+href)
+		}
+		// A script may import its neighbours (import "./helper.js"). Files in
+		// the same top folder that need no preprocessing are copied alongside,
+		// so those imports resolve in the browser.
+		top := strings.SplitN(c.Top["$script"].Value, "/", 2)[0]
+		err := filepath.WalkDir(filepath.Join(c.Base, top), func(full string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return err
+			}
+			if _, hooked := b.p.Config.Preprocess[path.Ext(full)]; hooked {
+				return nil
+			}
+			rel, _ := filepath.Rel(c.Base, full)
+			rel = filepath.ToSlash(rel)
+			if written[rel] {
+				return nil
+			}
+			written[rel] = true
+			out := filepath.Join(b.distDir, filepath.FromSlash(rel))
+			if _, err := os.Stat(out); err == nil {
+				return nil
+			}
+			raw, err := os.ReadFile(full)
+			if err != nil {
+				return err
+			}
+			if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+				return err
+			}
+			res.Written = append(res.Written, "dist/"+rel)
+			return os.WriteFile(out, raw, 0o644)
+		})
+		if err != nil {
+			return err
 		}
 	}
 	if src := filepath.Join(b.p.Root, "assets"); dirExists(src) {
@@ -411,12 +450,14 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 	if styled {
 		add(&Element{Tag: "link", Attrs: gen(Attr{Name: "rel", Value: "stylesheet"}, Attr{Name: "href", Value: prefix + "styles.css"})})
 	}
+	loaded := map[string]bool{}
 	for _, c := range dc.used {
 		href, err := b.script(c)
 		if err != nil {
 			return nil, nil, err
 		}
-		if href != "" {
+		if href != "" && !loaded[href] { // Components may share one script
+			loaded[href] = true
 			add(&Element{Tag: "script", Attrs: gen(Attr{Name: "type", Value: "module"}, Attr{Name: "src", Value: prefix + href})})
 		}
 	}

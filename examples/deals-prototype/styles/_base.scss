@@ -1,0 +1,12 @@
+// Shared by every component stylesheet. There are no global styles, so each
+// component that needs border-box sizing or the body font asks for it here.
+@mixin box {
+  box-sizing: border-box;
+  *, *::before, *::after { box-sizing: border-box; }
+}
+
+@mixin link {
+  color: inherit;
+  text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: underline; }
+}

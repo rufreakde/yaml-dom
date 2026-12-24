@@ -1,0 +1,12 @@
+$style: styles/notice.scss
+$inputs:
+  heading: string
+  text: string
+$root:
+  section:
+    class: notice
+    $content:
+      - h1: ${heading}
+      - p: ${text}
+      - p:
+          - a: { href: /, $content: [Back to the home page] }

@@ -1,0 +1,47 @@
+@use "base" as *;
+:scope { @include box; color: #fff; }
+.siteHeader__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding: 0.6rem var(--space);
+  background: var(--color-brand-dark);
+}
+.siteHeader__brand {
+  @include link;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.siteHeader__mark {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-brand-dark);
+  font-size: 1.1rem;
+}
+.siteHeader__location {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  small { opacity: 0.75; }
+}
+.siteHeader__tools { display: flex; align-items: center; gap: var(--space); }
+.siteHeader__strip {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem var(--space);
+  background: var(--color-brand);
+  overflow-x: auto;
+}
+@media (max-width: 52rem) {
+  .siteHeader__bar { flex-wrap: wrap; }
+  .siteHeader__location { display: none; }
+}

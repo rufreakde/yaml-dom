@@ -1,0 +1,8 @@
+$db: data/shop.sqlite
+$query: >-
+  SELECT d.slug, d.title, d.department, p.label AS departmentLabel,
+         d.price, d.was, d.price_value AS priceValue, d.discount,
+         d.rating, d.reviews, d.claimed, d.hours_left AS hoursLeft,
+         d.label, d.description
+  FROM deals d JOIN departments p ON p.slug = d.department
+  ORDER BY d.position

@@ -1,0 +1,14 @@
+$style: styles/noticeItem.scss
+$inputs:
+  text: string
+  age: string
+  href: string
+$root:
+  li:
+    class: noticeItem
+    $content:
+      - a:
+          href: ${href}
+          $content:
+            - ${text}
+      - small: ${age}

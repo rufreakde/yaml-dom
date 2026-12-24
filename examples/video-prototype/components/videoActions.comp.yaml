@@ -1,0 +1,50 @@
+$style: styles/videoActions.scss
+$script: scripts/videoActions.js
+$inputs:
+  slug: string
+  likes: number
+  likesLabel: string
+  dislikes: number
+  dislikesLabel: string
+$root:
+  div:
+    class: videoActions
+    role: group
+    ariaLabel: Video actions
+    dataActions: ${slug}
+    $content:
+      - button:
+          type: button
+          dataVote: like
+          ariaPressed: "false"
+          $content:
+            - "▲ Like "
+            - span:
+                dataCount: ${likes}
+                $content:
+                  - ${likesLabel}
+      - button:
+          type: button
+          dataVote: dislike
+          ariaPressed: "false"
+          $content:
+            - "▼ Dislike "
+            - span:
+                dataCount: ${dislikes}
+                $content:
+                  - ${dislikesLabel}
+      - button:
+          type: button
+          dataShare: ""
+          $content:
+            - "↗ Share"
+      - button:
+          type: button
+          dataSave: ""
+          ariaPressed: "false"
+          $content:
+            - "✚ Save"
+      - span:
+          class: videoActions__status
+          role: status
+          dataStatus: ""

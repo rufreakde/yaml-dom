@@ -1,0 +1,11 @@
+:scope {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-surface);
+}
+strong { font: 700 1.1rem/1.2 var(--font-display); color: var(--color-brand-deep); }
+span { color: var(--color-muted); font-size: 0.95rem; }

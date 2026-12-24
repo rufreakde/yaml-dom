@@ -1,4 +1,4 @@
-:scope { display: grid; gap: var(--space); }
-:scope.grid--two { grid-template-columns: repeat(2, 1fr); }
-:scope.grid--three { grid-template-columns: repeat(3, 1fr); }
-:scope.grid--four { grid-template-columns: repeat(4, 1fr); }
+:scope { display: grid; gap: var(--space); scroll-margin-top: 6rem; }
+:scope.grid--two { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
+:scope.grid--three { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+:scope.grid--four { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }

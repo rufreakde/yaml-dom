@@ -1,0 +1,38 @@
+$style: styles/featuredSlide.scss
+$inputs:
+  name: string
+  href: string
+  cover: string
+  banner: string
+  author: string
+  synopsis: string
+  rank: string
+$root:
+  article:
+    class: featuredSlide
+    dataSlide: ""
+    $content:
+      - img: { class: featuredSlide__banner, src: "${banner}", alt: "", width: 1200, height: 360 }
+      - a:
+          class: featuredSlide__cover
+          href: ${href}
+          tabindex: -1
+          ariaHidden: "true"
+          $content:
+            - img: { src: "${cover}", alt: "", width: 300, height: 420 }
+      - div:
+          class: featuredSlide__text
+          $content:
+            - h3:
+                - a: { href: "${href}", $content: ["${name}"] }
+            - ul:
+                class: featuredSlide__tags
+                ariaLabel: Tags
+                $content:
+                  - $slot: tags
+            - p: { class: featuredSlide__synopsis, $content: ["${synopsis}"] }
+            - p:
+                class: featuredSlide__author
+                $content:
+                  - "${author}"
+                  - span: { $content: ["${rank}"] }

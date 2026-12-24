@@ -1,0 +1,8 @@
+@use "base" as *;
+:scope { @include box; margin-bottom: 2rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.featuredBanner__slides { display: grid; gap: var(--space); }
+.featuredBanner__controls { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.featuredBanner__controls[hidden] { display: none; }
+button { @include button; min-width: 2.75rem; font-size: 1.2rem; line-height: 1; }
+output { color: var(--color-muted); font-variant-numeric: tabular-nums; }

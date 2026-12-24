@@ -1,0 +1,6 @@
+@use "base" as *;
+a { @include link; display: flex; align-items: center; gap: 0.75rem; padding: 0.45rem 0.6rem; border-radius: var(--radius); }
+a:hover { background: var(--color-brand-soft); }
+a:focus-visible { @include focus; outline-offset: -3px; }
+a[aria-current="page"] { background: var(--color-brand-soft); color: var(--color-brand); font-weight: 700; }
+span { width: 1.5rem; text-align: center; }

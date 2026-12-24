@@ -1,0 +1,10 @@
+$style: styles/navGroup.scss
+$inputs:
+  heading: string
+$root:
+  div:
+    class: navGroup
+    $content:
+      - h2: ${heading}
+      - ul:
+          - $slot: links

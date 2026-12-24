@@ -1,0 +1,37 @@
+# One Document per channel → dist/channel/<slug>/index.html
+$import:
+  channels: data/channels.query.yaml
+  shell: features/shell.feature.yaml
+  channelHeader: components/channelHeader.comp.yaml
+  subscribeButton: components/subscribeButton.comp.yaml
+  videoFeed: features/videoFeed.feature.yaml
+
+$each: channel in ${channels}
+$path: channel/${channel.slug}
+
+$head:
+  title: ${channel.name} · ${state.brand}
+  meta:
+    description: ${channel.about}
+
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - channelHeader:
+                slug: ${channel.slug}
+                name: ${channel.name}
+                handle: ${channel.handle}
+                subscribers: ${channel.subscribers}
+                about: ${channel.about}
+                $slots:
+                  action:
+                    - subscribeButton:
+                        channel: ${channel.slug}
+                        name: ${channel.name}
+                        pressed: ${channel.subscribed}
+                        label: ${channel.subscribeLabel}
+            - videoFeed:
+                onlyChannel: ${channel.slug}

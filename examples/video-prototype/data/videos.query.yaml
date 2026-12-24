@@ -1,0 +1,8 @@
+$db: data/site.sqlite
+$query: >-
+  SELECT v.slug, v.title, v.channel, c.name AS channelName, v.topic,
+         v.duration, v.views, v.age, v.published, v.badge,
+         lower(v.badge) AS badgeKind,
+         CASE WHEN v.badge = 'Live' THEN v.views ELSE v.views || ' views' END AS viewsLabel
+  FROM videos v JOIN channels c ON c.slug = v.channel
+  ORDER BY v.position

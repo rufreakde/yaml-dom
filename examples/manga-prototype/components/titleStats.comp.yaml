@@ -1,0 +1,14 @@
+$style: styles/titleStats.scss
+$inputs:
+  rating: string
+  follows: string
+  views: string
+  chapterCount: string
+$root:
+  dl:
+    class: titleStats
+    $content:
+      - div: { $content: [ { dt: Rating }, { dd: "★ ${rating}" } ] }
+      - div: { $content: [ { dt: Follows }, { dd: "${follows}" } ] }
+      - div: { $content: [ { dt: Views }, { dd: "${views}" } ] }
+      - div: { $content: [ { dt: Length }, { dd: "${chapterCount}" } ] }

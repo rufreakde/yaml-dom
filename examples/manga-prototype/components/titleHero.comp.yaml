@@ -1,0 +1,27 @@
+$style: styles/titleHero.scss
+$inputs:
+  name: string
+  altTitles: string
+  author: string
+  artist: string
+  cover: string
+  banner: string
+  status: string
+  year: string
+$root:
+  header:
+    class: titleHero
+    $content:
+      - img: { class: titleHero__banner, src: "${banner}", alt: "", width: 1200, height: 360 }
+      - img: { class: titleHero__cover, src: "${cover}", alt: "Cover of ${name}", width: 300, height: 420 }
+      - div:
+          class: titleHero__text
+          $content:
+            - h1: ${name}
+            - p: { class: titleHero__alt, $content: ["${altTitles}"] }
+            - p: { class: titleHero__people, $content: ["Story by ${author} · Art by ${artist}"] }
+            - p: { class: titleHero__status, $content: ["Publication: ${year}, ${status}"] }
+      - div:
+          class: titleHero__actions
+          $content:
+            - $slot: actions

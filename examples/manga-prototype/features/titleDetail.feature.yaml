@@ -1,0 +1,42 @@
+$import:
+  titleHero: components/titleHero.comp.yaml
+  titleActions: components/titleActions.comp.yaml
+  tagList: components/tagList.comp.yaml
+  tagItem: components/tagItem.comp.yaml
+  titleStats: components/titleStats.comp.yaml
+  synopsis: components/synopsis.comp.yaml
+  chapters: features/chapters.feature.yaml
+$inputs:
+  series: map
+$content:
+  - titleHero:
+      name: ${series.name}
+      altTitles: ${series.altTitles}
+      author: ${series.author}
+      artist: ${series.artist}
+      cover: ${series.cover}
+      banner: ${series.banner}
+      status: ${series.status}
+      year: ${series.year}
+      $slots:
+        actions:
+          - titleActions:
+              slug: ${series.slug}
+              startHref: ${series.startHref}
+  - tagList:
+      $slots:
+        tags:
+          - $each: tag in ${series.tags}
+            $key: tag
+            $content:
+              - tagItem:
+                  label: ${tag}
+  - titleStats:
+      rating: ${series.rating}
+      follows: ${series.follows}
+      views: ${series.views}
+      chapterCount: ${series.chapterCount}
+  - synopsis:
+      text: ${series.synopsis}
+  - chapters:
+      volumes: ${series.volumes}

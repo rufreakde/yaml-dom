@@ -1,0 +1,18 @@
+$style: styles/navLink.scss
+$inputs:
+  label: string
+  href: string
+  symbol: string
+$root:
+  li:
+    class: navLink
+    $content:
+      - a:
+          href: ${href}
+          dataNavLink: ""
+          $content:
+            - span:
+                ariaHidden: "true"
+                $content:
+                  - ${symbol}
+            - ${label}

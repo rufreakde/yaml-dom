@@ -1,0 +1,31 @@
+$import:
+  site: data/site.data.yaml
+  sideNav: components/sideNav.comp.yaml
+  navGroup: components/navGroup.comp.yaml
+  navLink: components/navLink.comp.yaml
+  footLink: components/footLink.comp.yaml
+$content:
+  - sideNav:
+      $slots:
+        groups:
+          - $each: group in ${site.nav}
+            $key: group.heading
+            $content:
+              - navGroup:
+                  heading: ${group.heading}
+                  $slots:
+                    links:
+                      - $each: link in ${group.links}
+                        $key: link.label
+                        $content:
+                          - navLink:
+                              label: ${link.label}
+                              href: ${link.href}
+                              random: ${link.random}
+        foot:
+          - $each: link in ${site.footer}
+            $key: link.label
+            $content:
+              - footLink:
+                  label: ${link.label}
+                  href: ${link.href}

@@ -1,0 +1,24 @@
+$style: styles/updateCard.scss
+$inputs:
+  name: string
+  href: string
+  cover: string
+$root:
+  li:
+    class: updateCard
+    dataSearchText: ${name}
+    $content:
+      - a:
+          class: updateCard__cover
+          href: ${href}
+          tabindex: -1
+          ariaHidden: "true"
+          $content:
+            - img: { src: "${cover}", alt: "", width: 300, height: 420, loading: lazy }
+      - div:
+          class: updateCard__body
+          $content:
+            - h3:
+                - a: { href: "${href}", $content: ["${name}"] }
+            - ul:
+                - $slot: chapters

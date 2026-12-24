@@ -1,0 +1,34 @@
+// Shared by the component stylesheets. There are no global styles, so a
+// component that wants border-box sizing or the house button asks for it here.
+@mixin box {
+  box-sizing: border-box;
+  *, *::before, *::after { box-sizing: border-box; }
+}
+
+@mixin quietLink {
+  color: inherit;
+  text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+
+@mixin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: 600 1rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  &:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  &:active { transform: none; }
+}
+
+@mixin primary {
+  background: var(--color-brand);
+  color: #fff;
+  &:hover { background: var(--color-brand-deep); }
+}

@@ -1,0 +1,30 @@
+$import:
+  chapterList: components/chapterList.comp.yaml
+  volume: components/volume.comp.yaml
+  chapterRow: components/chapterRow.comp.yaml
+$inputs:
+  volumes: list
+$content:
+  - chapterList:
+      $slots:
+        volumes:
+          - $each: book in ${volumes}
+            $key: book.key
+            $content:
+              - volume:
+                  heading: ${book.heading}
+                  $slots:
+                    chapters:
+                      - $each: chapter in ${book.chapters}
+                        $key: chapter.id
+                        $content:
+                          - chapterRow:
+                              number: ${chapter.number}
+                              name: ${chapter.name}
+                              href: ${chapter.href}
+                              language: ${chapter.language}
+                              group: ${chapter.group}
+                              uploader: ${chapter.uploader}
+                              age: ${chapter.age}
+                              views: ${chapter.views}
+                              comments: ${chapter.comments}

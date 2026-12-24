@@ -1,0 +1,14 @@
+$style: styles/sideNav.scss
+$root:
+  nav:
+    class: sideNav
+    ariaLabel: Main
+    $content:
+      - ul:
+          - $slot: primary
+      - h2: Subscriptions
+      - ul:
+          - $slot: channels
+      - h2: Explore
+      - ul:
+          - $slot: explore

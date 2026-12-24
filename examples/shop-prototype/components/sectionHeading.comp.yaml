@@ -1,0 +1,12 @@
+$style: styles/sectionHeading.scss
+$inputs:
+  title: string
+  text: { type: string, optional: true }
+$root:
+  div:
+    class: sectionHeading
+    $content:
+      - h2: ${title}
+      - $if: ${text}
+        $content:
+          - p: ${text}

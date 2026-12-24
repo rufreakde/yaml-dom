@@ -1,0 +1,7 @@
+$db: data/site.sqlite
+$query: >-
+  SELECT slug, name, handle, subscribers, about,
+         CASE WHEN subscribed THEN 'true' ELSE 'false' END AS subscribed,
+         CASE WHEN subscribed THEN 'Subscribed' ELSE 'Subscribe' END AS subscribeLabel,
+         CASE WHEN subscribed THEN NULL ELSE 'hidden' END AS hidden
+  FROM channels ORDER BY position

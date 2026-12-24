@@ -1,0 +1,37 @@
+$style: styles/topBar.scss
+$script: scripts/menu.js
+$inputs:
+  brand: string
+$root:
+  header:
+    class: topBar
+    $content:
+      - button:
+          type: button
+          class: topBar__menu
+          dataMenuToggle: ""
+          ariaControls: side-nav
+          ariaExpanded: "false"
+          ariaLabel: Menu
+          $content:
+            - span: { ariaHidden: "true", $content: ["☰"] }
+      - a:
+          class: topBar__brand
+          href: /
+          $content:
+            - img: { src: /assets/brand.svg, alt: "", width: 32, height: 32 }
+            - span: ${brand}
+      - $slot: search
+      - button:
+          type: button
+          class: topBar__theme
+          dataThemeToggle: ""
+          ariaPressed: "false"
+          $content:
+            - Dark mode
+      - a:
+          class: topBar__account
+          href: /sign-in/
+          $content:
+            - img: { src: /assets/avatar.svg, alt: "", width: 32, height: 32 }
+            - span: Sign in

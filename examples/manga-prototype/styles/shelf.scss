@@ -1,0 +1,8 @@
+@use "base" as *;
+:scope { @include box; margin-bottom: 2rem; scroll-margin-top: 4.5rem; }
+:scope[hidden] { display: none; }
+h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+ul { @include list; display: grid; gap: var(--space); }
+:scope.shelf--updates ul { grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); }
+:scope.shelf--covers ul { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.shelf__empty { color: var(--color-muted); }

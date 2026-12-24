@@ -1,0 +1,18 @@
+$style: styles/resultBar.scss
+$inputs:
+  count: number
+$root:
+  div:
+    class: resultBar
+    $content:
+      - p:
+          - strong:
+              dataResultCount: ""
+              $content:
+                - ${count}
+          - " deals"
+      - button:
+          type: button
+          dataClearFilters: ""
+          $content:
+            - Clear filters

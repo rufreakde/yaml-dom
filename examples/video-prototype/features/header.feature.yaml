@@ -1,0 +1,17 @@
+$import:
+  site: data/site.data.yaml
+  topBar: components/topBar.comp.yaml
+  noticeItem: components/noticeItem.comp.yaml
+$content:
+  - topBar:
+      brand: ${state.brand}
+      notificationCount: ${site.notificationCount}
+      $slots:
+        notices:
+          - $each: notice in ${site.notifications}
+            $key: notice.id
+            $content:
+              - noticeItem:
+                  text: ${notice.text}
+                  age: ${notice.age}
+                  href: ${notice.href}

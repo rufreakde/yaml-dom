@@ -1,2 +1,2 @@
-@use "buttonBase" as *;
-:scope { @include buttonBase; background: var(--color-brand); color: white; }
+@use "base" as *;
+:scope { @include button; @include primary; width: 100%; padding: 0.65rem 1rem; font-size: 0.95rem; }

@@ -1,0 +1,19 @@
+# One Document per title → dist/title/<slug>/index.html
+$import:
+  titles: data/titles.data.yaml
+  shell: features/shell.feature.yaml
+  titleDetail: features/titleDetail.feature.yaml
+$each: series in ${titles}
+$path: title/${series.slug}
+$head:
+  title: ${series.name} · ${state.brand}
+  meta:
+    description: ${series.synopsis}
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - titleDetail:
+                series: ${series}

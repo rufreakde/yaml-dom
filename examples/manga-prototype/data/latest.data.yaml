@@ -1,0 +1,351 @@
+# Latest updates: titles with their three newest chapters.
+- slug: the-lighthouse-postman
+  name: The Lighthouse Postman
+  href: /title/the-lighthouse-postman/
+  cover: /assets/covers/the-lighthouse-postman.svg
+  chapters:
+  - id: the-lighthouse-postman-6
+    number: '6'
+    name: Warm Stones
+    href: /chapter/the-lighthouse-postman-6/
+    language: FR
+    group: Lamplighter Scans
+    uploader: mossfern
+    age: 2 hours ago
+    views: 7.5k
+    comments: '39'
+  - id: the-lighthouse-postman-5
+    number: '5'
+    name: Tally Marks
+    href: /chapter/the-lighthouse-postman-5/
+    language: EN
+    group: Lamplighter Scans
+    uploader: tallow_w
+    age: 14 hours ago
+    views: 0.7k
+    comments: '17'
+  - id: the-lighthouse-postman-4
+    number: '4'
+    name: Second Kettle
+    href: /chapter/the-lighthouse-postman-4/
+    language: FR
+    group: Lamplighter Scans
+    uploader: mossfern
+    age: 3 days ago
+    views: 3.0k
+    comments: '7'
+- slug: moss-and-mainspring
+  name: Moss and Mainspring
+  href: /title/moss-and-mainspring/
+  cover: /assets/covers/moss-and-mainspring.svg
+  chapters:
+  - id: moss-and-mainspring-6
+    number: '6'
+    name: The Long Way Round
+    href: /chapter/moss-and-mainspring-6/
+    language: DE
+    group: Teacup Circle
+    uploader: mossfern
+    age: 2 hours ago
+    views: 2.9k
+    comments: '36'
+  - id: moss-and-mainspring-5
+    number: '5'
+    name: Crossing
+    href: /chapter/moss-and-mainspring-5/
+    language: EN
+    group: Teacup Circle
+    uploader: mossfern
+    age: 14 hours ago
+    views: 6.1k
+    comments: '45'
+  - id: moss-and-mainspring-4
+    number: '4'
+    name: Open Door
+    href: /chapter/moss-and-mainspring-4/
+    language: EN
+    group: Teacup Circle
+    uploader: pebblecount
+    age: 3 days ago
+    views: 7.5k
+    comments: '57'
+- slug: noodle-stand-at-the-end-of-line-nine
+  name: Noodle Stand at the End of Line Nine
+  href: /title/noodle-stand-at-the-end-of-line-nine/
+  cover: /assets/covers/noodle-stand-at-the-end-of-line-nine.svg
+  chapters:
+  - id: noodle-stand-at-the-end-of-line-nine-5
+    number: '5'
+    name: Uninvited
+    href: /chapter/noodle-stand-at-the-end-of-line-nine-5/
+    language: FR
+    group: Night Ferry
+    uploader: mossfern
+    age: 5 hours ago
+    views: 1.1k
+    comments: '26'
+  - id: noodle-stand-at-the-end-of-line-nine-4
+    number: '4'
+    name: The Reply
+    href: /chapter/noodle-stand-at-the-end-of-line-nine-4/
+    language: EN
+    group: Night Ferry
+    uploader: mossfern
+    age: 1 day ago
+    views: 7.4k
+    comments: '19'
+  - id: noodle-stand-at-the-end-of-line-nine-3
+    number: '3'
+    name: Paper Weather
+    href: /chapter/noodle-stand-at-the-end-of-line-nine-3/
+    language: EN
+    group: Night Ferry
+    uploader: brindle
+    age: 5 days ago
+    views: 2.2k
+    comments: '14'
+- slug: glass-orchard
+  name: Glass Orchard
+  href: /title/glass-orchard/
+  cover: /assets/covers/glass-orchard.svg
+  chapters:
+  - id: glass-orchard-5
+    number: '5'
+    name: Lanterns
+    href: /chapter/glass-orchard-5/
+    language: DE
+    group: Paper Heron
+    uploader: pebblecount
+    age: 5 hours ago
+    views: 4.6k
+    comments: '46'
+  - id: glass-orchard-4
+    number: '4'
+    name: Crossing
+    href: /chapter/glass-orchard-4/
+    language: EN
+    group: Paper Heron
+    uploader: brindle
+    age: 1 day ago
+    views: 3.5k
+    comments: '24'
+  - id: glass-orchard-3
+    number: '3'
+    name: Second Kettle
+    href: /chapter/glass-orchard-3/
+    language: EN
+    group: Paper Heron
+    uploader: ori.sand
+    age: 5 days ago
+    views: 6.5k
+    comments: '45'
+- slug: sprocket-takes-the-bus
+  name: Sprocket Takes the Bus
+  href: /title/sprocket-takes-the-bus/
+  cover: /assets/covers/sprocket-takes-the-bus.svg
+  chapters:
+  - id: sprocket-takes-the-bus-4
+    number: '4'
+    name: Paper Weather
+    href: /chapter/sprocket-takes-the-bus-4/
+    language: FR
+    group: Sixth Bell
+    uploader: tallow_w
+    age: 9 hours ago
+    views: 7.7k
+    comments: '41'
+  - id: sprocket-takes-the-bus-3
+    number: '3'
+    name: An Honest Trade
+    href: /chapter/sprocket-takes-the-bus-3/
+    language: DE
+    group: Sixth Bell
+    uploader: tallow_w
+    age: 2 days ago
+    views: 2.9k
+    comments: '3'
+  - id: sprocket-takes-the-bus-2
+    number: '2'
+    name: Half a Map
+    href: /chapter/sprocket-takes-the-bus-2/
+    language: EN
+    group: Sixth Bell
+    uploader: mossfern
+    age: 1 week ago
+    views: 0.3k
+    comments: '13'
+- slug: the-cartographers-second-map
+  name: The Cartographer's Second Map
+  href: /title/the-cartographers-second-map/
+  cover: /assets/covers/the-cartographers-second-map.svg
+  chapters:
+  - id: the-cartographers-second-map-4
+    number: '4'
+    name: Counting Gulls
+    href: /chapter/the-cartographers-second-map-4/
+    language: DE
+    group: Lamplighter Scans
+    uploader: quietkettle
+    age: 9 hours ago
+    views: 8.0k
+    comments: '64'
+  - id: the-cartographers-second-map-3
+    number: '3'
+    name: Lanterns
+    href: /chapter/the-cartographers-second-map-3/
+    language: FR
+    group: Lamplighter Scans
+    uploader: brindle
+    age: 2 days ago
+    views: 7.3k
+    comments: '3'
+  - id: the-cartographers-second-map-2
+    number: '2'
+    name: Before the Rain
+    href: /chapter/the-cartographers-second-map-2/
+    language: FR
+    group: Lamplighter Scans
+    uploader: mossfern
+    age: 1 week ago
+    views: 3.3k
+    comments: '24'
+- slug: kite-season
+  name: Kite Season
+  href: /title/kite-season/
+  cover: /assets/covers/kite-season.svg
+  chapters:
+  - id: kite-season-5
+    number: '5'
+    name: The Quiet Part
+    href: /chapter/kite-season-5/
+    language: DE
+    group: Teacup Circle
+    uploader: brindle
+    age: 14 hours ago
+    views: 9.2k
+    comments: '2'
+  - id: kite-season-4
+    number: '4'
+    name: Warm Stones
+    href: /chapter/kite-season-4/
+    language: EN
+    group: Teacup Circle
+    uploader: mossfern
+    age: 3 days ago
+    views: 9.4k
+    comments: '46'
+  - id: kite-season-3
+    number: '3'
+    name: Before the Rain
+    href: /chapter/kite-season-3/
+    language: DE
+    group: Teacup Circle
+    uploader: ori.sand
+    age: 2 weeks ago
+    views: 5.3k
+    comments: '43'
+- slug: barrow-hill-choir
+  name: Barrow Hill Choir
+  href: /title/barrow-hill-choir/
+  cover: /assets/covers/barrow-hill-choir.svg
+  chapters:
+  - id: barrow-hill-choir-4
+    number: '4'
+    name: Open Door
+    href: /chapter/barrow-hill-choir-4/
+    language: EN
+    group: Night Ferry
+    uploader: pebblecount
+    age: 14 hours ago
+    views: 4.1k
+    comments: '26'
+  - id: barrow-hill-choir-3
+    number: '3'
+    name: Before the Rain
+    href: /chapter/barrow-hill-choir-3/
+    language: EN
+    group: Night Ferry
+    uploader: mossfern
+    age: 3 days ago
+    views: 2.2k
+    comments: '33'
+  - id: barrow-hill-choir-2
+    number: '2'
+    name: Spare Room
+    href: /chapter/barrow-hill-choir-2/
+    language: DE
+    group: Night Ferry
+    uploader: quietkettle
+    age: 2 weeks ago
+    views: 8.1k
+    comments: '16'
+- slug: salt-road-apothecary
+  name: Salt Road Apothecary
+  href: /title/salt-road-apothecary/
+  cover: /assets/covers/salt-road-apothecary.svg
+  chapters:
+  - id: salt-road-apothecary-5
+    number: '5'
+    name: Loose Thread
+    href: /chapter/salt-road-apothecary-5/
+    language: DE
+    group: Paper Heron
+    uploader: tallow_w
+    age: 1 day ago
+    views: 2.2k
+    comments: '34'
+  - id: salt-road-apothecary-4
+    number: '4'
+    name: North Window
+    href: /chapter/salt-road-apothecary-4/
+    language: FR
+    group: Paper Heron
+    uploader: pebblecount
+    age: 5 days ago
+    views: 3.8k
+    comments: '31'
+  - id: salt-road-apothecary-3
+    number: '3'
+    name: Uninvited
+    href: /chapter/salt-road-apothecary-3/
+    language: EN
+    group: Lamplighter Scans
+    uploader: brindle
+    age: 3 weeks ago
+    views: 2.2k
+    comments: '7'
+- slug: umbrella-registry
+  name: The Umbrella Registry
+  href: /title/umbrella-registry/
+  cover: /assets/covers/umbrella-registry.svg
+  chapters:
+  - id: umbrella-registry-3
+    number: '3'
+    name: Tally Marks
+    href: /chapter/umbrella-registry-3/
+    language: FR
+    group: Sixth Bell
+    uploader: pebblecount
+    age: 1 day ago
+    views: 5.6k
+    comments: '64'
+  - id: umbrella-registry-2
+    number: '2'
+    name: Before the Rain
+    href: /chapter/umbrella-registry-2/
+    language: DE
+    group: Sixth Bell
+    uploader: tallow_w
+    age: 5 days ago
+    views: 3.8k
+    comments: '18'
+  - id: umbrella-registry-1
+    number: '1'
+    name: Paper Weather
+    href: /chapter/umbrella-registry-1/
+    language: FR
+    group: Sixth Bell
+    uploader: tallow_w
+    age: 3 weeks ago
+    views: 8.6k
+    comments: '49'

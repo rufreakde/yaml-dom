@@ -1,0 +1,25 @@
+$import:
+  site: data/site.data.yaml
+  siteFooter: components/siteFooter.comp.yaml
+  footerColumn: components/footerColumn.comp.yaml
+  footerLink: components/footerLink.comp.yaml
+$content:
+  - siteFooter:
+      brand: ${state.brand}
+      year: ${state.year}
+      note: A sample shop built with yamldom. Every brand and product is invented.
+      $slots:
+        columns:
+          - $each: column in ${site.footer}
+            $key: column.heading
+            $content:
+              - footerColumn:
+                  heading: ${column.heading}
+                  $slots:
+                    links:
+                      - $each: link in ${column.links}
+                        $key: link.label
+                        $content:
+                          - footerLink:
+                              label: ${link.label}
+                              href: ${link.href}

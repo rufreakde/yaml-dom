@@ -1,0 +1,33 @@
+$import:
+  counts: data/counts.query.yaml
+  resultBar: components/resultBar.comp.yaml
+  dealGrid: components/dealGrid.comp.yaml
+  dealCard: components/dealCard.comp.yaml
+$inputs:
+  deals: list
+$content:
+  # counts has exactly one row; looping over it is the only way to read it.
+  - $each: row in ${counts}
+    $content:
+      - resultBar:
+          count: ${row.total}
+  - dealGrid:
+      $slots:
+        cards:
+          - $each: deal in ${deals}
+            $key: deal.slug
+            $content:
+              - dealCard:
+                  title: ${deal.title}
+                  href: /deals/${deal.slug}/
+                  image: /assets/products/${deal.slug}.svg
+                  department: ${deal.department}
+                  price: ${deal.price}
+                  was: ${deal.was}
+                  priceValue: ${deal.priceValue}
+                  discount: ${deal.discount}
+                  rating: ${deal.rating}
+                  reviews: ${deal.reviews}
+                  claimed: ${deal.claimed}
+                  hoursLeft: ${deal.hoursLeft}
+                  label: ${deal.label}

@@ -1,0 +1,10 @@
+:scope { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: var(--space); }
+.dealGrid__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: calc(var(--space) * 2);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  text-align: center;
+}

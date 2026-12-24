@@ -1,0 +1,53 @@
+$import:
+  deals: data/deals.query.yaml
+  shell: features/shell.feature.yaml
+  pageHeading: components/pageHeading.comp.yaml
+  categoryChips: features/categoryChips.feature.yaml
+  dealsLayout: components/dealsLayout.comp.yaml
+  dealFilters: features/dealFilters.feature.yaml
+  dealList: features/dealList.feature.yaml
+
+$state:
+  brand: Kontor
+  location: Berlin 10115
+  year: "2026"
+
+$head:
+  title: Today's deals · Kontor
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: Limited-time prices on things for the kitchen, home and garden.
+  tokens:
+    colorInk: "#17201d"
+    colorMuted: "#5a6661"
+    colorPage: "#f2f3ef"
+    colorSurface: "#ffffff"
+    colorLine: "#d8dcd5"
+    colorBrand: "#0f5f57"
+    colorBrandDark: "#0a3f3a"
+    colorAccent: "#f2b33d"
+    colorDeal: "#b3261e"
+    radius: 0.5rem
+    space: 1rem
+    fontBody: system-ui, -apple-system, "Segoe UI", sans-serif
+
+# There are no global styles, so the one page-wide reset sits on <body> itself.
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - pageHeading:
+                title: Today's deals
+                text: Limited-time prices, updated through the day. When a deal is fully claimed, it ends early.
+            - categoryChips: {}
+            - dealsLayout:
+                $slots:
+                  filters:
+                    - dealFilters: {}
+                  results:
+                    - dealList:
+                        deals: ${deals}

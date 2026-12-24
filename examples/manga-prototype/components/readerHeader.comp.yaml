@@ -1,0 +1,19 @@
+$style: styles/readerHeader.scss
+$inputs:
+  title: string
+  titleHref: string
+  number: string
+  name: string
+  group: string
+$root:
+  header:
+    class: readerHeader
+    $content:
+      - div:
+          class: readerHeader__what
+          $content:
+            - a: { href: "${titleHref}", $content: ["${title}"] }
+            - h1: Ch. ${number} · ${name}
+            - small: ${group}
+      - $slot: nav
+      - button: { type: button, dataReadingMode: "", ariaPressed: "false", $content: [Single page] }

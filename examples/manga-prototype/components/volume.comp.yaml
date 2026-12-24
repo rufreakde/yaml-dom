@@ -1,0 +1,12 @@
+$style: styles/volume.scss
+$inputs:
+  heading: string
+$root:
+  li:
+    class: volume
+    $content:
+      - h3: ${heading}
+      - ol:
+          dataOrder: ""
+          $content:
+            - $slot: chapters

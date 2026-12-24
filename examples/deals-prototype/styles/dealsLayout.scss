@@ -1,0 +1,12 @@
+:scope { display: grid; grid-template-columns: 15rem 1fr; gap: calc(var(--space) * 1.5); align-items: start; }
+aside {
+  position: sticky;
+  top: var(--space);
+  padding: var(--space);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+@media (max-width: 52rem) {
+  :scope { grid-template-columns: 1fr; }
+  aside { position: static; }
+}

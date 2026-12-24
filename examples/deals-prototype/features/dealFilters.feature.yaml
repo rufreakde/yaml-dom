@@ -1,0 +1,56 @@
+$import:
+  departments: data/departments.query.yaml
+  site: data/site.data.yaml
+  filterGroup: components/filterGroup.comp.yaml
+  filterOption: components/filterOption.comp.yaml
+$content:
+  - filterGroup:
+      legend: Department
+      $slots:
+        options:
+          - $each: department in ${departments}
+            $key: department.slug
+            $content:
+              - filterOption:
+                  group: department
+                  value: ${department.slug}
+                  label: ${department.label}
+  - filterGroup:
+      legend: Discount
+      $slots:
+        options:
+          - $each: option in ${site.discounts}
+            $key: option.id
+            $content:
+              - filterOption:
+                  kind: radio
+                  group: discount
+                  value: ${option.value}
+                  label: ${option.label}
+                  checked: ${option.checked}
+  - filterGroup:
+      legend: Price
+      $slots:
+        options:
+          - $each: option in ${site.prices}
+            $key: option.id
+            $content:
+              - filterOption:
+                  kind: radio
+                  group: price
+                  value: ${option.value}
+                  label: ${option.label}
+                  checked: ${option.checked}
+  - filterGroup:
+      legend: Customer rating
+      $slots:
+        options:
+          - $each: option in ${site.ratings}
+            $key: option.id
+            $content:
+              - filterOption:
+                  kind: radio
+                  group: rating
+                  value: ${option.value}
+                  label: ${option.label}
+                  checked: ${option.checked}

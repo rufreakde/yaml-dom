@@ -1,0 +1,33 @@
+$import:
+  latest: data/latest.data.yaml
+  shelf: components/shelf.comp.yaml
+  updateCard: components/updateCard.comp.yaml
+  chapterLine: components/chapterLine.comp.yaml
+$content:
+  - shelf:
+      $id: latest
+      heading: Latest updates
+      layout: updates
+      $slots:
+        items:
+          - $each: item in ${latest}
+            $key: item.slug
+            $content:
+              - updateCard:
+                  name: ${item.name}
+                  href: ${item.href}
+                  cover: ${item.cover}
+                  $slots:
+                    chapters:
+                      - $each: chapter in ${item.chapters}
+                        $key: chapter.id
+                        $content:
+                          - chapterLine:
+                              number: ${chapter.number}
+                              name: ${chapter.name}
+                              href: ${chapter.href}
+                              language: ${chapter.language}
+                              group: ${chapter.group}
+                              uploader: ${chapter.uploader}
+                              age: ${chapter.age}
+                              comments: ${chapter.comments}

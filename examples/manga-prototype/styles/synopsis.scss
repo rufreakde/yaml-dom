@@ -1,0 +1,4 @@
+@use "base" as *;
+:scope { @include box; max-width: 48rem; margin-bottom: 1.5rem; }
+h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+p { margin: 0; }

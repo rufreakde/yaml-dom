@@ -1,0 +1,20 @@
+$import:
+  departments: data/departments.query.yaml
+  chipBar: components/chipBar.comp.yaml
+  chip: components/chip.comp.yaml
+$content:
+  - chipBar:
+      label: Departments
+      $slots:
+        chips:
+          - chip:
+              $id: chip-all
+              label: All deals
+              value: ""
+              pressed: "true"
+          - $each: department in ${departments}
+            $key: department.slug
+            $content:
+              - chip:
+                  label: ${department.label}
+                  value: ${department.slug}

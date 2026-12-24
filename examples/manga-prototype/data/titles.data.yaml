@@ -1,0 +1,1007 @@
+# Every title with its volumes and chapters, newest first. Display strings are pre-formatted.
+- slug: the-lighthouse-postman
+  name: The Lighthouse Postman
+  altTitles: Letters to the Last Beacon
+  author: Edda Varnholt
+  artist: Edda Varnholt
+  year: '2022'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Slice of life
+  - Drama
+  - Seaside
+  synopsis: A postman rows between lighthouses delivering letters that keepers have been too shy to send. One envelope has no address and keeps coming back.
+  rating: '8.7'
+  follows: 12.4k
+  views: 310k
+  chapterCount: 6 chapters
+  cover: /assets/covers/the-lighthouse-postman.svg
+  banner: /assets/banners/the-lighthouse-postman.svg
+  href: /title/the-lighthouse-postman/
+  startHref: /chapter/the-lighthouse-postman-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: the-lighthouse-postman-6
+      number: '6'
+      name: Warm Stones
+      href: /chapter/the-lighthouse-postman-6/
+      language: FR
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 2 hours ago
+      views: 7.5k
+      comments: '39'
+    - id: the-lighthouse-postman-5
+      number: '5'
+      name: Tally Marks
+      href: /chapter/the-lighthouse-postman-5/
+      language: EN
+      group: Lamplighter Scans
+      uploader: tallow_w
+      age: 14 hours ago
+      views: 0.7k
+      comments: '17'
+    - id: the-lighthouse-postman-4
+      number: '4'
+      name: Second Kettle
+      href: /chapter/the-lighthouse-postman-4/
+      language: FR
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 3 days ago
+      views: 3.0k
+      comments: '7'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: the-lighthouse-postman-3
+      number: '3'
+      name: What the Ferry Carried
+      href: /chapter/the-lighthouse-postman-3/
+      language: DE
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 2 weeks ago
+      views: 3.2k
+      comments: '11'
+    - id: the-lighthouse-postman-2
+      number: '2'
+      name: Open Door
+      href: /chapter/the-lighthouse-postman-2/
+      language: FR
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 2 months ago
+      views: 6.6k
+      comments: '27'
+    - id: the-lighthouse-postman-1
+      number: '1'
+      name: Half a Map
+      href: /chapter/the-lighthouse-postman-1/
+      language: DE
+      group: Lamplighter Scans
+      uploader: pebblecount
+      age: 7 months ago
+      views: 0.8k
+      comments: '9'
+- slug: moss-and-mainspring
+  name: Moss and Mainspring
+  altTitles: The Clockmender of Fenwick Bog
+  author: Tobin Ashgrove
+  artist: Rhea Calloway
+  year: '2021'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Fantasy
+  - Mystery
+  - Craft
+  synopsis: A clockmender finds that every watch buried in the bog is still ticking, and each one is counting down to something different.
+  rating: '9.1'
+  follows: 18.9k
+  views: 524k
+  chapterCount: 6 chapters
+  cover: /assets/covers/moss-and-mainspring.svg
+  banner: /assets/banners/moss-and-mainspring.svg
+  href: /title/moss-and-mainspring/
+  startHref: /chapter/moss-and-mainspring-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: moss-and-mainspring-6
+      number: '6'
+      name: The Long Way Round
+      href: /chapter/moss-and-mainspring-6/
+      language: DE
+      group: Teacup Circle
+      uploader: mossfern
+      age: 2 hours ago
+      views: 2.9k
+      comments: '36'
+    - id: moss-and-mainspring-5
+      number: '5'
+      name: Crossing
+      href: /chapter/moss-and-mainspring-5/
+      language: EN
+      group: Teacup Circle
+      uploader: mossfern
+      age: 14 hours ago
+      views: 6.1k
+      comments: '45'
+    - id: moss-and-mainspring-4
+      number: '4'
+      name: Open Door
+      href: /chapter/moss-and-mainspring-4/
+      language: EN
+      group: Teacup Circle
+      uploader: pebblecount
+      age: 3 days ago
+      views: 7.5k
+      comments: '57'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: moss-and-mainspring-3
+      number: '3'
+      name: Fog Bell
+      href: /chapter/moss-and-mainspring-3/
+      language: EN
+      group: Teacup Circle
+      uploader: brindle
+      age: 2 weeks ago
+      views: 9.1k
+      comments: '8'
+    - id: moss-and-mainspring-2
+      number: '2'
+      name: Small Repairs
+      href: /chapter/moss-and-mainspring-2/
+      language: FR
+      group: Teacup Circle
+      uploader: brindle
+      age: 2 months ago
+      views: 7.6k
+      comments: '58'
+    - id: moss-and-mainspring-1
+      number: '1'
+      name: Paper Weather
+      href: /chapter/moss-and-mainspring-1/
+      language: EN
+      group: Teacup Circle
+      uploader: ori.sand
+      age: 7 months ago
+      views: 7.5k
+      comments: '40'
+- slug: noodle-stand-at-the-end-of-line-nine
+  name: Noodle Stand at the End of Line Nine
+  altTitles: Last Stop Broth
+  author: Junia Petrakis
+  artist: Junia Petrakis
+  year: '2023'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Cooking
+  - Slice of life
+  - Comedy
+  synopsis: The night trains empty out at a tiny noodle stand where the cook never asks questions and the broth seems to answer them anyway.
+  rating: '8.4'
+  follows: 9.8k
+  views: 201k
+  chapterCount: 5 chapters
+  cover: /assets/covers/noodle-stand-at-the-end-of-line-nine.svg
+  banner: /assets/banners/noodle-stand-at-the-end-of-line-nine.svg
+  href: /title/noodle-stand-at-the-end-of-line-nine/
+  startHref: /chapter/noodle-stand-at-the-end-of-line-nine-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: noodle-stand-at-the-end-of-line-nine-5
+      number: '5'
+      name: Uninvited
+      href: /chapter/noodle-stand-at-the-end-of-line-nine-5/
+      language: FR
+      group: Night Ferry
+      uploader: mossfern
+      age: 5 hours ago
+      views: 1.1k
+      comments: '26'
+    - id: noodle-stand-at-the-end-of-line-nine-4
+      number: '4'
+      name: The Reply
+      href: /chapter/noodle-stand-at-the-end-of-line-nine-4/
+      language: EN
+      group: Night Ferry
+      uploader: mossfern
+      age: 1 day ago
+      views: 7.4k
+      comments: '19'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: noodle-stand-at-the-end-of-line-nine-3
+      number: '3'
+      name: Paper Weather
+      href: /chapter/noodle-stand-at-the-end-of-line-nine-3/
+      language: EN
+      group: Night Ferry
+      uploader: brindle
+      age: 5 days ago
+      views: 2.2k
+      comments: '14'
+    - id: noodle-stand-at-the-end-of-line-nine-2
+      number: '2'
+      name: Fog Bell
+      href: /chapter/noodle-stand-at-the-end-of-line-nine-2/
+      language: EN
+      group: Night Ferry
+      uploader: brindle
+      age: 3 weeks ago
+      views: 8.3k
+      comments: '51'
+    - id: noodle-stand-at-the-end-of-line-nine-1
+      number: '1'
+      name: Warm Stones
+      href: /chapter/noodle-stand-at-the-end-of-line-nine-1/
+      language: EN
+      group: Sixth Bell
+      uploader: brindle
+      age: 3 months ago
+      views: 8.9k
+      comments: '50'
+- slug: glass-orchard
+  name: Glass Orchard
+  altTitles: Where the Pears Chime
+  author: Severin Oakes
+  artist: Mira Delacourt
+  year: '2019'
+  status: Completed
+  statusKey: completed
+  tags:
+  - Fantasy
+  - Family
+  - Drama
+  synopsis: Three siblings inherit an orchard of glass fruit and must decide whether to harvest it before the first hard storm.
+  rating: '8.9'
+  follows: 15.2k
+  views: 477k
+  chapterCount: 5 chapters
+  cover: /assets/covers/glass-orchard.svg
+  banner: /assets/banners/glass-orchard.svg
+  href: /title/glass-orchard/
+  startHref: /chapter/glass-orchard-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: glass-orchard-5
+      number: '5'
+      name: Lanterns
+      href: /chapter/glass-orchard-5/
+      language: DE
+      group: Paper Heron
+      uploader: pebblecount
+      age: 5 hours ago
+      views: 4.6k
+      comments: '46'
+    - id: glass-orchard-4
+      number: '4'
+      name: Crossing
+      href: /chapter/glass-orchard-4/
+      language: EN
+      group: Paper Heron
+      uploader: brindle
+      age: 1 day ago
+      views: 3.5k
+      comments: '24'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: glass-orchard-3
+      number: '3'
+      name: Second Kettle
+      href: /chapter/glass-orchard-3/
+      language: EN
+      group: Paper Heron
+      uploader: ori.sand
+      age: 5 days ago
+      views: 6.5k
+      comments: '45'
+    - id: glass-orchard-2
+      number: '2'
+      name: Small Repairs
+      href: /chapter/glass-orchard-2/
+      language: FR
+      group: Paper Heron
+      uploader: tallow_w
+      age: 3 weeks ago
+      views: 3.2k
+      comments: '51'
+    - id: glass-orchard-1
+      number: '1'
+      name: The Long Way Round
+      href: /chapter/glass-orchard-1/
+      language: EN
+      group: Sixth Bell
+      uploader: quietkettle
+      age: 3 months ago
+      views: 3.0k
+      comments: '64'
+- slug: sprocket-takes-the-bus
+  name: Sprocket Takes the Bus
+  altTitles: A Small Robot's Commute
+  author: Halvard Nyberg
+  artist: Halvard Nyberg
+  year: '2024'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Science fiction
+  - Comedy
+  - All ages
+  synopsis: A small courier robot learns the city one bus route at a time, mostly by getting on the wrong one.
+  rating: '8.2'
+  follows: 7.1k
+  views: 96k
+  chapterCount: 4 chapters
+  cover: /assets/covers/sprocket-takes-the-bus.svg
+  banner: /assets/banners/sprocket-takes-the-bus.svg
+  href: /title/sprocket-takes-the-bus/
+  startHref: /chapter/sprocket-takes-the-bus-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: sprocket-takes-the-bus-4
+      number: '4'
+      name: Paper Weather
+      href: /chapter/sprocket-takes-the-bus-4/
+      language: FR
+      group: Sixth Bell
+      uploader: tallow_w
+      age: 9 hours ago
+      views: 7.7k
+      comments: '41'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: sprocket-takes-the-bus-3
+      number: '3'
+      name: An Honest Trade
+      href: /chapter/sprocket-takes-the-bus-3/
+      language: DE
+      group: Sixth Bell
+      uploader: tallow_w
+      age: 2 days ago
+      views: 2.9k
+      comments: '3'
+    - id: sprocket-takes-the-bus-2
+      number: '2'
+      name: Half a Map
+      href: /chapter/sprocket-takes-the-bus-2/
+      language: EN
+      group: Sixth Bell
+      uploader: mossfern
+      age: 1 week ago
+      views: 0.3k
+      comments: '13'
+    - id: sprocket-takes-the-bus-1
+      number: '1'
+      name: Uninvited
+      href: /chapter/sprocket-takes-the-bus-1/
+      language: FR
+      group: Teacup Circle
+      uploader: brindle
+      age: 1 month ago
+      views: 8.6k
+      comments: '44'
+- slug: the-cartographers-second-map
+  name: The Cartographer's Second Map
+  altTitles: Ink Beyond the Margin
+  author: Ilse Marrow
+  artist: Cassian Ferro
+  year: '2020'
+  status: On hiatus
+  statusKey: hiatus
+  tags:
+  - Adventure
+  - Mystery
+  - Travel
+  synopsis: A surveyor discovers that the blank edges of an old map fill themselves in, but only for places nobody has visited yet.
+  rating: '8.6'
+  follows: 11.3k
+  views: 265k
+  chapterCount: 4 chapters
+  cover: /assets/covers/the-cartographers-second-map.svg
+  banner: /assets/banners/the-cartographers-second-map.svg
+  href: /title/the-cartographers-second-map/
+  startHref: /chapter/the-cartographers-second-map-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: the-cartographers-second-map-4
+      number: '4'
+      name: Counting Gulls
+      href: /chapter/the-cartographers-second-map-4/
+      language: DE
+      group: Lamplighter Scans
+      uploader: quietkettle
+      age: 9 hours ago
+      views: 8.0k
+      comments: '64'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: the-cartographers-second-map-3
+      number: '3'
+      name: Lanterns
+      href: /chapter/the-cartographers-second-map-3/
+      language: FR
+      group: Lamplighter Scans
+      uploader: brindle
+      age: 2 days ago
+      views: 7.3k
+      comments: '3'
+    - id: the-cartographers-second-map-2
+      number: '2'
+      name: Before the Rain
+      href: /chapter/the-cartographers-second-map-2/
+      language: FR
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 1 week ago
+      views: 3.3k
+      comments: '24'
+    - id: the-cartographers-second-map-1
+      number: '1'
+      name: Warm Stones
+      href: /chapter/the-cartographers-second-map-1/
+      language: FR
+      group: Lamplighter Scans
+      uploader: ori.sand
+      age: 1 month ago
+      views: 7.3k
+      comments: '61'
+- slug: kite-season
+  name: Kite Season
+  altTitles: Strings over Harrow Hill
+  author: Perpetua Lind
+  artist: Perpetua Lind
+  year: '2023'
+  status: Completed
+  statusKey: completed
+  tags:
+  - Sports
+  - Friendship
+  - School
+  synopsis: A rooftop kite club has one windy month left to win the hill festival before the old school closes.
+  rating: '7.9'
+  follows: 5.4k
+  views: 88k
+  chapterCount: 5 chapters
+  cover: /assets/covers/kite-season.svg
+  banner: /assets/banners/kite-season.svg
+  href: /title/kite-season/
+  startHref: /chapter/kite-season-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: kite-season-5
+      number: '5'
+      name: The Quiet Part
+      href: /chapter/kite-season-5/
+      language: DE
+      group: Teacup Circle
+      uploader: brindle
+      age: 14 hours ago
+      views: 9.2k
+      comments: '2'
+    - id: kite-season-4
+      number: '4'
+      name: Warm Stones
+      href: /chapter/kite-season-4/
+      language: EN
+      group: Teacup Circle
+      uploader: mossfern
+      age: 3 days ago
+      views: 9.4k
+      comments: '46'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: kite-season-3
+      number: '3'
+      name: Before the Rain
+      href: /chapter/kite-season-3/
+      language: DE
+      group: Teacup Circle
+      uploader: ori.sand
+      age: 2 weeks ago
+      views: 5.3k
+      comments: '43'
+    - id: kite-season-2
+      number: '2'
+      name: Loose Thread
+      href: /chapter/kite-season-2/
+      language: EN
+      group: Teacup Circle
+      uploader: brindle
+      age: 2 months ago
+      views: 6.4k
+      comments: '20'
+    - id: kite-season-1
+      number: '1'
+      name: Fog Bell
+      href: /chapter/kite-season-1/
+      language: EN
+      group: Teacup Circle
+      uploader: tallow_w
+      age: 7 months ago
+      views: 3.4k
+      comments: '17'
+- slug: barrow-hill-choir
+  name: Barrow Hill Choir
+  altTitles: Songs under the Mound
+  author: Osric Penhallow
+  artist: Wen Halloran
+  year: '2022'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Music
+  - Supernatural
+  - Comedy
+  synopsis: The village choir is short of altos until the cheerful ghosts from the burial mound volunteer.
+  rating: '8.3'
+  follows: 6.7k
+  views: 120k
+  chapterCount: 4 chapters
+  cover: /assets/covers/barrow-hill-choir.svg
+  banner: /assets/banners/barrow-hill-choir.svg
+  href: /title/barrow-hill-choir/
+  startHref: /chapter/barrow-hill-choir-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: barrow-hill-choir-4
+      number: '4'
+      name: Open Door
+      href: /chapter/barrow-hill-choir-4/
+      language: EN
+      group: Night Ferry
+      uploader: pebblecount
+      age: 14 hours ago
+      views: 4.1k
+      comments: '26'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: barrow-hill-choir-3
+      number: '3'
+      name: Before the Rain
+      href: /chapter/barrow-hill-choir-3/
+      language: EN
+      group: Night Ferry
+      uploader: mossfern
+      age: 3 days ago
+      views: 2.2k
+      comments: '33'
+    - id: barrow-hill-choir-2
+      number: '2'
+      name: Spare Room
+      href: /chapter/barrow-hill-choir-2/
+      language: DE
+      group: Night Ferry
+      uploader: quietkettle
+      age: 2 weeks ago
+      views: 8.1k
+      comments: '16'
+    - id: barrow-hill-choir-1
+      number: '1'
+      name: The Quiet Part
+      href: /chapter/barrow-hill-choir-1/
+      language: EN
+      group: Night Ferry
+      uploader: quietkettle
+      age: 2 months ago
+      views: 1.7k
+      comments: '58'
+- slug: salt-road-apothecary
+  name: Salt Road Apothecary
+  altTitles: Remedies for Travellers
+  author: Nadira Quell
+  artist: Bastien Roux
+  year: '2021'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Adventure
+  - Medicine
+  - Fantasy
+  synopsis: An apothecary with a handcart trades cures for stories along a road that moves a little every night.
+  rating: '9.0'
+  follows: 16.0k
+  views: 402k
+  chapterCount: 5 chapters
+  cover: /assets/covers/salt-road-apothecary.svg
+  banner: /assets/banners/salt-road-apothecary.svg
+  href: /title/salt-road-apothecary/
+  startHref: /chapter/salt-road-apothecary-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: salt-road-apothecary-5
+      number: '5'
+      name: Loose Thread
+      href: /chapter/salt-road-apothecary-5/
+      language: DE
+      group: Paper Heron
+      uploader: tallow_w
+      age: 1 day ago
+      views: 2.2k
+      comments: '34'
+    - id: salt-road-apothecary-4
+      number: '4'
+      name: North Window
+      href: /chapter/salt-road-apothecary-4/
+      language: FR
+      group: Paper Heron
+      uploader: pebblecount
+      age: 5 days ago
+      views: 3.8k
+      comments: '31'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: salt-road-apothecary-3
+      number: '3'
+      name: Uninvited
+      href: /chapter/salt-road-apothecary-3/
+      language: EN
+      group: Lamplighter Scans
+      uploader: brindle
+      age: 3 weeks ago
+      views: 2.2k
+      comments: '7'
+    - id: salt-road-apothecary-2
+      number: '2'
+      name: Low Tide
+      href: /chapter/salt-road-apothecary-2/
+      language: EN
+      group: Night Ferry
+      uploader: brindle
+      age: 3 months ago
+      views: 4.6k
+      comments: '6'
+    - id: salt-road-apothecary-1
+      number: '1'
+      name: Spare Room
+      href: /chapter/salt-road-apothecary-1/
+      language: FR
+      group: Paper Heron
+      uploader: quietkettle
+      age: 1 year ago
+      views: 9.0k
+      comments: '27'
+- slug: umbrella-registry
+  name: The Umbrella Registry
+  altTitles: Lost and Found, Floor Minus Two
+  author: Corin Vasquez
+  artist: Aki Lowell
+  year: '2024'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Mystery
+  - Office
+  - Comedy
+  synopsis: The clerk of a lost property office can tell whose umbrella is whose, which the police find extremely interesting.
+  rating: '8.0'
+  follows: 4.2k
+  views: 51k
+  chapterCount: 3 chapters
+  cover: /assets/covers/umbrella-registry.svg
+  banner: /assets/banners/umbrella-registry.svg
+  href: /title/umbrella-registry/
+  startHref: /chapter/umbrella-registry-1/
+  volumes:
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: umbrella-registry-3
+      number: '3'
+      name: Tally Marks
+      href: /chapter/umbrella-registry-3/
+      language: FR
+      group: Sixth Bell
+      uploader: pebblecount
+      age: 1 day ago
+      views: 5.6k
+      comments: '64'
+    - id: umbrella-registry-2
+      number: '2'
+      name: Before the Rain
+      href: /chapter/umbrella-registry-2/
+      language: DE
+      group: Sixth Bell
+      uploader: tallow_w
+      age: 5 days ago
+      views: 3.8k
+      comments: '18'
+    - id: umbrella-registry-1
+      number: '1'
+      name: Paper Weather
+      href: /chapter/umbrella-registry-1/
+      language: FR
+      group: Sixth Bell
+      uploader: tallow_w
+      age: 3 weeks ago
+      views: 8.6k
+      comments: '49'
+- slug: comet-gardeners
+  name: Comet Gardeners
+  altTitles: Planting on a Passing Rock
+  author: Liv Ostrander
+  artist: Liv Ostrander
+  year: '2020'
+  status: Completed
+  statusKey: completed
+  tags:
+  - Science fiction
+  - Drama
+  - Nature
+  synopsis: Two botanists have one orbit to grow a garden on a comet before it swings back into the dark.
+  rating: '8.8'
+  follows: 10.5k
+  views: 233k
+  chapterCount: 4 chapters
+  cover: /assets/covers/comet-gardeners.svg
+  banner: /assets/banners/comet-gardeners.svg
+  href: /title/comet-gardeners/
+  startHref: /chapter/comet-gardeners-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: comet-gardeners-4
+      number: '4'
+      name: A Borrowed Key
+      href: /chapter/comet-gardeners-4/
+      language: DE
+      group: Lamplighter Scans
+      uploader: brindle
+      age: 2 days ago
+      views: 5.0k
+      comments: '9'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: comet-gardeners-3
+      number: '3'
+      name: The Quiet Part
+      href: /chapter/comet-gardeners-3/
+      language: EN
+      group: Lamplighter Scans
+      uploader: tallow_w
+      age: 1 week ago
+      views: 9.5k
+      comments: '26'
+    - id: comet-gardeners-2
+      number: '2'
+      name: Open Door
+      href: /chapter/comet-gardeners-2/
+      language: FR
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 1 month ago
+      views: 9.7k
+      comments: '60'
+    - id: comet-gardeners-1
+      number: '1'
+      name: Crossing
+      href: /chapter/comet-gardeners-1/
+      language: DE
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 5 months ago
+      views: 9.7k
+      comments: '64'
+- slug: fox-at-the-ferry
+  name: The Fox at the Ferry
+  altTitles: Toll Paid in Acorns
+  author: Amadou Bellweather
+  artist: Yrsa Holm
+  year: '2023'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Folklore
+  - All ages
+  - Fantasy
+  synopsis: A river fox runs the only ferry in the valley and accepts payment in anything except money.
+  rating: '8.5'
+  follows: 8.3k
+  views: 144k
+  chapterCount: 4 chapters
+  cover: /assets/covers/fox-at-the-ferry.svg
+  banner: /assets/banners/fox-at-the-ferry.svg
+  href: /title/fox-at-the-ferry/
+  startHref: /chapter/fox-at-the-ferry-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: fox-at-the-ferry-4
+      number: '4'
+      name: Small Repairs
+      href: /chapter/fox-at-the-ferry-4/
+      language: EN
+      group: Teacup Circle
+      uploader: quietkettle
+      age: 2 days ago
+      views: 1.8k
+      comments: '35'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: fox-at-the-ferry-3
+      number: '3'
+      name: North Window
+      href: /chapter/fox-at-the-ferry-3/
+      language: EN
+      group: Paper Heron
+      uploader: mossfern
+      age: 1 week ago
+      views: 7.6k
+      comments: '11'
+    - id: fox-at-the-ferry-2
+      number: '2'
+      name: Counting Gulls
+      href: /chapter/fox-at-the-ferry-2/
+      language: DE
+      group: Lamplighter Scans
+      uploader: mossfern
+      age: 1 month ago
+      views: 6.6k
+      comments: '57'
+    - id: fox-at-the-ferry-1
+      number: '1'
+      name: Second Kettle
+      href: /chapter/fox-at-the-ferry-1/
+      language: FR
+      group: Teacup Circle
+      uploader: tallow_w
+      age: 5 months ago
+      views: 4.1k
+      comments: '10'
+- slug: night-shift-at-the-aquarium
+  name: Night Shift at the Aquarium
+  altTitles: Quiet Water
+  author: Theo Marchbanks
+  artist: Signe Arlo
+  year: '2022'
+  status: On hiatus
+  statusKey: hiatus
+  tags:
+  - Slice of life
+  - Animals
+  - Romance
+  synopsis: Two night guards communicate through notes taped to the octopus tank, which the octopus edits.
+  rating: '8.1'
+  follows: 6.0k
+  views: 102k
+  chapterCount: 3 chapters
+  cover: /assets/covers/night-shift-at-the-aquarium.svg
+  banner: /assets/banners/night-shift-at-the-aquarium.svg
+  href: /title/night-shift-at-the-aquarium/
+  startHref: /chapter/night-shift-at-the-aquarium-1/
+  volumes:
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: night-shift-at-the-aquarium-3
+      number: '3'
+      name: Small Repairs
+      href: /chapter/night-shift-at-the-aquarium-3/
+      language: EN
+      group: Night Ferry
+      uploader: mossfern
+      age: 3 days ago
+      views: 0.8k
+      comments: '36'
+    - id: night-shift-at-the-aquarium-2
+      number: '2'
+      name: Paper Weather
+      href: /chapter/night-shift-at-the-aquarium-2/
+      language: DE
+      group: Night Ferry
+      uploader: ori.sand
+      age: 2 weeks ago
+      views: 1.1k
+      comments: '46'
+    - id: night-shift-at-the-aquarium-1
+      number: '1'
+      name: The Reply
+      href: /chapter/night-shift-at-the-aquarium-1/
+      language: EN
+      group: Teacup Circle
+      uploader: pebblecount
+      age: 2 months ago
+      views: 3.9k
+      comments: '32'
+- slug: tin-crown-bakery
+  name: The Tin Crown Bakery
+  altTitles: Rise Before Dawn
+  author: Rosalind Kemp
+  artist: Dario Finch
+  year: '2024'
+  status: Ongoing
+  statusKey: ongoing
+  tags:
+  - Cooking
+  - Historical
+  - Family
+  synopsis: A runaway herald takes a job kneading dough and hopes the palace never orders bread from this side of town.
+  rating: '7.8'
+  follows: 3.9k
+  views: 47k
+  chapterCount: 4 chapters
+  cover: /assets/covers/tin-crown-bakery.svg
+  banner: /assets/banners/tin-crown-bakery.svg
+  href: /title/tin-crown-bakery/
+  startHref: /chapter/tin-crown-bakery-1/
+  volumes:
+  - key: v2
+    heading: Volume 2
+    chapters:
+    - id: tin-crown-bakery-4
+      number: '4'
+      name: Spare Room
+      href: /chapter/tin-crown-bakery-4/
+      language: EN
+      group: Paper Heron
+      uploader: mossfern
+      age: 3 days ago
+      views: 2.8k
+      comments: '64'
+  - key: v1
+    heading: Volume 1
+    chapters:
+    - id: tin-crown-bakery-3
+      number: '3'
+      name: Small Repairs
+      href: /chapter/tin-crown-bakery-3/
+      language: EN
+      group: Paper Heron
+      uploader: brindle
+      age: 2 weeks ago
+      views: 7.3k
+      comments: '50'
+    - id: tin-crown-bakery-2
+      number: '2'
+      name: Half a Map
+      href: /chapter/tin-crown-bakery-2/
+      language: EN
+      group: Paper Heron
+      uploader: quietkettle
+      age: 2 months ago
+      views: 9.6k
+      comments: '33'
+    - id: tin-crown-bakery-1
+      number: '1'
+      name: Crossing
+      href: /chapter/tin-crown-bakery-1/
+      language: FR
+      group: Paper Heron
+      uploader: tallow_w
+      age: 7 months ago
+      views: 2.3k
+      comments: '60'

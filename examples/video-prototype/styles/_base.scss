@@ -1,0 +1,34 @@
+// Shared by the component stylesheets. There are no global styles, so every
+// component that needs sizing, link or focus rules asks for them here.
+@mixin box {
+  box-sizing: border-box;
+  *, *::before, *::after { box-sizing: border-box; }
+}
+
+@mixin link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@mixin focus {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@mixin button {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  &:hover { border-color: var(--color-brand); }
+  &:focus-visible { @include focus; }
+}
+
+@mixin clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

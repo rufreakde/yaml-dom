@@ -1,0 +1,25 @@
+# Lists every video; scripts/upNext.js removes the one being watched.
+$import:
+  videos: data/videos.query.yaml
+  upNextList: components/upNextList.comp.yaml
+  upNextItem: components/upNextItem.comp.yaml
+$inputs:
+  current: string
+  topic: string
+$content:
+  - upNextList:
+      current: ${current}
+      topic: ${topic}
+      $slots:
+        items:
+          - $each: video in ${videos}
+            $key: video.slug
+            $content:
+              - upNextItem:
+                  slug: ${video.slug}
+                  title: ${video.title}
+                  channelName: ${video.channelName}
+                  topic: ${video.topic}
+                  viewsLabel: ${video.viewsLabel}
+                  age: ${video.age}
+                  duration: ${video.duration}

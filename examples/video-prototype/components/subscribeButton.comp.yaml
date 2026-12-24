@@ -1,0 +1,17 @@
+$style: styles/subscribeButton.scss
+$script: scripts/subscribeButton.js
+$inputs:
+  channel: string
+  name: string
+  pressed: { enum: ["true", "false"] }
+  label: string
+$root:
+  button:
+    type: button
+    class: subscribeButton
+    dataSubscribe: ${channel}
+    dataDefault: ${pressed}
+    ariaPressed: ${pressed}
+    title: Subscribe to ${name}
+    $content:
+      - ${label}

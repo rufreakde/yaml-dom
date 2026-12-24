@@ -1,0 +1,45 @@
+$import:
+  departments: data/departments.query.yaml
+  site: data/site.data.yaml
+  siteHeader: components/siteHeader.comp.yaml
+  searchBar: components/searchBar.comp.yaml
+  searchOption: components/searchOption.comp.yaml
+  headerLink: components/headerLink.comp.yaml
+  cartLink: components/cartLink.comp.yaml
+  stripLink: components/stripLink.comp.yaml
+$content:
+  - siteHeader:
+      brand: ${state.brand}
+      location: ${state.location}
+      $slots:
+        search:
+          - searchBar:
+              action: /search/
+              placeholder: Search today's deals
+              $slots:
+                options:
+                  - $each: department in ${departments}
+                    $key: department.slug
+                    $content:
+                      - searchOption:
+                          value: ${department.slug}
+                          label: ${department.label}
+        tools:
+          - headerLink:
+              top: Hello, sign in
+              label: Account
+              href: /account/
+          - headerLink:
+              top: Returns
+              label: Orders
+              href: /orders/
+          - cartLink:
+              href: /cart/
+        strip:
+          - $each: link in ${site.strip}
+            $key: link.label
+            $content:
+              - stripLink:
+                  label: ${link.label}
+                  href: ${link.href}
+                  current: ${link.current}

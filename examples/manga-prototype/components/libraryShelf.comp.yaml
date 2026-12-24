@@ -1,0 +1,14 @@
+$style: styles/libraryShelf.scss
+$script: scripts/library.js
+$root:
+  section:
+    class: libraryShelf
+    dataLibrary: ""
+    $content:
+      - h1: Your library
+      - p:
+          dataLibraryEmpty: ""
+          $content:
+            - "Nothing saved in this browser yet. Use “Add to library” on a title page."
+      - ul:
+          - $slot: items

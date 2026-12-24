@@ -1,0 +1,6 @@
+@use "base" as *;
+:scope { display: grid; padding: 0.5rem 0; border-top: 1px solid var(--color-line); }
+a { @include link; }
+a:hover { text-decoration: underline; }
+a:focus-visible { @include focus; }
+small { color: var(--color-muted); }

@@ -1,0 +1,35 @@
+# The three comment columns of the watch query, written out one by one.
+$import:
+  commentList: components/commentList.comp.yaml
+  comment: components/comment.comp.yaml
+$inputs:
+  video: map
+$content:
+  - commentList:
+      countLabel: ${video.commentsLabel}
+      $slots:
+        comments:
+          - $if: ${video.aAuthor}
+            $content:
+              - comment:
+                  author: ${video.aAuthor}
+                  avatar: ${video.aAvatar}
+                  age: ${video.aAge}
+                  body: ${video.aBody}
+                  likes: ${video.aLikes}
+          - $if: ${video.bAuthor}
+            $content:
+              - comment:
+                  author: ${video.bAuthor}
+                  avatar: ${video.bAvatar}
+                  age: ${video.bAge}
+                  body: ${video.bBody}
+                  likes: ${video.bLikes}
+          - $if: ${video.cAuthor}
+            $content:
+              - comment:
+                  author: ${video.cAuthor}
+                  avatar: ${video.cAvatar}
+                  age: ${video.cAge}
+                  body: ${video.cBody}
+                  likes: ${video.cLikes}

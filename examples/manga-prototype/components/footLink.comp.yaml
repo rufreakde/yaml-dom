@@ -1,0 +1,7 @@
+$style: styles/footLink.scss
+$inputs:
+  label: string
+  href: string
+$root:
+  li:
+    - a: { href: "${href}", $content: ["${label}"] }

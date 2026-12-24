@@ -1,0 +1,73 @@
+$style: styles/videoCard.scss
+$inputs:
+  slug: string
+  title: string
+  channel: string
+  channelName: string
+  topic: string
+  viewsLabel: string
+  age: string
+  duration: { type: string, optional: true }
+  badge: { type: string, optional: true }
+  badgeKind: { type: string, optional: true }
+$root:
+  article:
+    class: videoCard
+    dataVideo: ${slug}
+    dataTopic: ${topic}
+    dataChannel: ${channel}
+    dataTitle: ${title}
+    $content:
+      - div:
+          class: videoCard__media
+          $content:
+            - a:
+                href: /watch/${slug}/
+                tabindex: -1
+                ariaHidden: "true"
+                $content:
+                  - img:
+                      src: /assets/thumbs/${slug}.svg
+                      alt: ""
+                      width: 640
+                      height: 360
+                      loading: lazy
+            - $if: ${duration}
+              $content:
+                - span:
+                    class: videoCard__duration
+                    $content:
+                      - ${duration}
+      - div:
+          class: videoCard__body
+          $content:
+            - a:
+                href: /channel/${channel}/
+                class: videoCard__avatar
+                tabindex: -1
+                ariaHidden: "true"
+                $content:
+                  - img:
+                      src: /assets/avatars/${channel}.svg
+                      alt: ""
+                      width: 36
+                      height: 36
+            - div:
+                $content:
+                  - h2:
+                      - a:
+                          href: /watch/${slug}/
+                          $content:
+                            - ${title}
+                  - p:
+                      - a:
+                          href: /channel/${channel}/
+                          $content:
+                            - ${channelName}
+                  - p: ${viewsLabel} · ${age}
+                  - $if: ${badge}
+                    $content:
+                      - span:
+                          class: videoCard__badge videoCard__badge--${badgeKind}
+                          $content:
+                            - ${badge}

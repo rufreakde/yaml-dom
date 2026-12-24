@@ -1,0 +1,5 @@
+@use "base" as *;
+:scope { @include box; }
+a { @include link; display: block; padding: 0.35rem 0.5rem; border-radius: var(--radius); }
+a:hover { background: var(--color-page); }
+a[aria-current="page"] { font-weight: 700; color: var(--color-brand); }

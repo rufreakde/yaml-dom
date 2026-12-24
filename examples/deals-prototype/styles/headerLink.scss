@@ -1,0 +1,9 @@
+@use "base" as *;
+:scope {
+  @include link;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+small { opacity: 0.75; }

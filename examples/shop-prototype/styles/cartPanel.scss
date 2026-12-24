@@ -1,2 +1,21 @@
-ul { list-style: none; padding: 0; }
-.cartPanel__total { display: flex; justify-content: space-between; }
+@use "base" as *;
+:scope {
+  @include box;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 1.5);
+  border-radius: calc(var(--radius) * 1.4);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+h2 { margin: 0 0 var(--space); font: 700 2rem/1.1 var(--font-display); color: var(--color-brand-deep); }
+ul { margin: 0; padding: 0; list-style: none; }
+.cartPanel__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: var(--space) 0;
+  padding-top: var(--space);
+  border-top: 2px solid var(--color-ink);
+  font-size: 1.15rem;
+}

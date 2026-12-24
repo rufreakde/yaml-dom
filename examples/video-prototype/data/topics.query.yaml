@@ -1,0 +1,2 @@
+$db: data/site.sqlite
+$query: SELECT slug, label, symbol FROM topics ORDER BY position

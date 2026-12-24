@@ -1,0 +1,6 @@
+@use "base" as *;
+:scope { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+button { @include button; padding: 0.45rem 0.85rem; }
+button[aria-pressed="true"] { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+span[data-count] { font-variant-numeric: tabular-nums; font-weight: 600; }
+.videoActions__status { font-size: 0.85rem; color: var(--color-muted); }

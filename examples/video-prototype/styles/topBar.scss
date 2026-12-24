@@ -1,0 +1,73 @@
+@use "base" as *;
+:scope {
+  @include box;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--bar-height);
+  padding: 0 1rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+.topBar__start, .topBar__account { display: flex; align-items: center; gap: 0.5rem; }
+.topBar__icon { @include button; position: relative; width: 2.4rem; height: 2.4rem; font-size: 1.1rem; }
+.topBar__brand { @include link; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; }
+.topBar__brand:focus-visible { @include focus; }
+.topBar__mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50% 50% 0.2rem 50%;
+  background: linear-gradient(160deg, var(--color-brand) 55%, var(--color-accent) 55%);
+}
+.topBar__search { display: flex; flex: 1; max-width: 34rem; margin: 0; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem 0 0 0.25rem;
+  background: var(--color-page);
+  color: inherit;
+  font: inherit;
+  &:focus-visible { @include focus; }
+}
+.topBar__search button { @include button; padding: 0 0.9rem; border-radius: 0 0.25rem 0.9rem 0; }
+.topBar__count {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  min-width: 1.15rem;
+  border-radius: 1rem;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+}
+.topBar__avatar { padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius); }
+.topBar__avatar:focus-visible { @include focus; }
+img { display: block; border-radius: var(--radius); }
+.topBar__panel {
+  position: fixed;
+  inset: var(--bar-height) 0.75rem auto auto;
+  margin: 0;
+  width: min(20rem, calc(100vw - 1.5rem));
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 0.75rem 2rem rgb(35 31 46 / 0.2);
+}
+ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+p { margin: 0.5rem 0 0; }
+@media (max-width: 40rem) {
+  :scope { gap: 0.4rem; padding: 0 0.5rem; }
+  .topBar__brand { font-size: 0; gap: 0; }
+  .topBar__search button, .topBar__account .topBar__icon:first-child { display: none; }
+  input { border-radius: var(--radius); }
+}

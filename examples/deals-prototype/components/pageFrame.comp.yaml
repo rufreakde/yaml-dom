@@ -1,0 +1,9 @@
+$style: styles/pageFrame.scss
+$root:
+  div:
+    class: pageFrame
+    $content:
+      - $slot: header
+      - main:
+          - $slot: main
+      - $slot: footer

@@ -1,0 +1,13 @@
+@use "base" as *;
+:scope {
+  @include box;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  padding: 0.5rem var(--space);
+  border-bottom: 1px solid var(--color-line); background: var(--color-surface);
+}
+.readerHeader__what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+a { color: var(--color-brand); font-weight: 700; }
+h1 { margin: 0; font-size: 1rem; }
+small { color: var(--color-muted); }
+button { @include button; }
+button[aria-pressed="true"] { background: var(--color-brand); color: var(--color-on-brand); }

@@ -101,6 +101,7 @@ func (b *builder) control(item *yaml.Node, f *File, sc *Scope, ex *ectx, slots f
 			return nil, true, errAt(f, n, "$each: %q is not a list", m[2])
 		}
 		keyN := get(item, "$key")
+		seenKeys := map[string]bool{}
 		var out []Node
 		for _, it := range items {
 			sc2 := sc.child(m[1], it)
@@ -114,6 +115,10 @@ func (b *builder) control(item *yaml.Node, f *File, sc *Scope, ex *ectx, slots f
 				if k == "" {
 					return nil, true, errAt(f, keyN, "$key %q is missing on an item", keyN.Value)
 				}
+				if seenKeys[k] {
+					return nil, true, errAt(f, keyN, "two items share the $key value %q", k)
+				}
+				seenKeys[k] = true
 				if ex.loopKey != "" {
 					k = ex.loopKey + "-" + k
 				}
@@ -295,7 +300,14 @@ func (b *builder) use(nameN, val *yaml.Node, f *File, sc *Scope, ex *ectx, slots
 	if id == "" {
 		parts := append(append([]string{}, ex.path...), short)
 		if ex.loopKey != "" {
+			// Several uses can share one loop item: two in its body, or the
+			// items of an inner loop that has no $key. They are numbered
+			// from the second.
 			parts = append(parts, ex.loopKey)
+			counter := short + " " + ex.loopKey
+			if ex.counters[counter]++; ex.counters[counter] > 1 {
+				parts = append(parts, strconv.Itoa(ex.counters[counter]))
+			}
 		} else {
 			ex.counters[short]++
 			parts = append(parts, strconv.Itoa(ex.counters[short]))

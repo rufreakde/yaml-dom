@@ -1,0 +1,12 @@
+$style: styles/navLink.scss
+$inputs:
+  label: string
+  href: string
+  random: { type: string, optional: true }
+$root:
+  li:
+    - a:
+        href: ${href}
+        dataRandom: ${random}
+        $content:
+          - ${label}

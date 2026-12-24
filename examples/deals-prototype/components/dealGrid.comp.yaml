@@ -1,0 +1,13 @@
+$style: styles/dealGrid.scss
+$script: scripts/dealFilter.js
+$root:
+  div:
+    class: dealGrid
+    dataDealGrid: ""
+    $content:
+      - $slot: cards
+      - p:
+          class: dealGrid__empty
+          hidden: true
+          $content:
+            - No deals match these filters.

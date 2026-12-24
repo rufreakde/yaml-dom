@@ -1,0 +1,4 @@
+@use "base" as *;
+:scope { @include box; margin-top: 1rem; }
+h2 { margin: 0 0 0.25rem; padding: 0 0.5rem; color: var(--color-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+ul { @include list; }

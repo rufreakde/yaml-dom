@@ -1,0 +1,8 @@
+$style: styles/chipBar.scss
+$root:
+  div:
+    class: chipBar
+    role: group
+    ariaLabel: Filter by topic
+    $content:
+      - $slot: chips

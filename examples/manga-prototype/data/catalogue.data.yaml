@@ -1,0 +1,99 @@
+# Every title as a card, for the library page.
+- slug: the-lighthouse-postman
+  name: The Lighthouse Postman
+  href: /title/the-lighthouse-postman/
+  cover: /assets/covers/the-lighthouse-postman.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.7'
+- slug: moss-and-mainspring
+  name: Moss and Mainspring
+  href: /title/moss-and-mainspring/
+  cover: /assets/covers/moss-and-mainspring.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '9.1'
+- slug: noodle-stand-at-the-end-of-line-nine
+  name: Noodle Stand at the End of Line Nine
+  href: /title/noodle-stand-at-the-end-of-line-nine/
+  cover: /assets/covers/noodle-stand-at-the-end-of-line-nine.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.4'
+- slug: glass-orchard
+  name: Glass Orchard
+  href: /title/glass-orchard/
+  cover: /assets/covers/glass-orchard.svg
+  status: Completed
+  statusKey: completed
+  rating: '8.9'
+- slug: sprocket-takes-the-bus
+  name: Sprocket Takes the Bus
+  href: /title/sprocket-takes-the-bus/
+  cover: /assets/covers/sprocket-takes-the-bus.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.2'
+- slug: the-cartographers-second-map
+  name: The Cartographer's Second Map
+  href: /title/the-cartographers-second-map/
+  cover: /assets/covers/the-cartographers-second-map.svg
+  status: On hiatus
+  statusKey: hiatus
+  rating: '8.6'
+- slug: kite-season
+  name: Kite Season
+  href: /title/kite-season/
+  cover: /assets/covers/kite-season.svg
+  status: Completed
+  statusKey: completed
+  rating: '7.9'
+- slug: barrow-hill-choir
+  name: Barrow Hill Choir
+  href: /title/barrow-hill-choir/
+  cover: /assets/covers/barrow-hill-choir.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.3'
+- slug: salt-road-apothecary
+  name: Salt Road Apothecary
+  href: /title/salt-road-apothecary/
+  cover: /assets/covers/salt-road-apothecary.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '9.0'
+- slug: umbrella-registry
+  name: The Umbrella Registry
+  href: /title/umbrella-registry/
+  cover: /assets/covers/umbrella-registry.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.0'
+- slug: comet-gardeners
+  name: Comet Gardeners
+  href: /title/comet-gardeners/
+  cover: /assets/covers/comet-gardeners.svg
+  status: Completed
+  statusKey: completed
+  rating: '8.8'
+- slug: fox-at-the-ferry
+  name: The Fox at the Ferry
+  href: /title/fox-at-the-ferry/
+  cover: /assets/covers/fox-at-the-ferry.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.5'
+- slug: night-shift-at-the-aquarium
+  name: Night Shift at the Aquarium
+  href: /title/night-shift-at-the-aquarium/
+  cover: /assets/covers/night-shift-at-the-aquarium.svg
+  status: On hiatus
+  statusKey: hiatus
+  rating: '8.1'
+- slug: tin-crown-bakery
+  name: The Tin Crown Bakery
+  href: /title/tin-crown-bakery/
+  cover: /assets/covers/tin-crown-bakery.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '7.8'

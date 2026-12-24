@@ -4,6 +4,7 @@ $inputs:
   text: string
   image: string
   imageAlt: string
+  kicker: { type: string, optional: true }
 $root:
   section:
     class: hero
@@ -11,9 +12,23 @@ $root:
       - div:
           class: hero__copy
           $content:
+            - $if: ${kicker}
+              $content:
+                - p:
+                    class: hero__kicker
+                    $content:
+                      - ${kicker}
             - h1: ${title}
-            - p: ${text}
-            - $slot: actions
+            - p:
+                class: hero__text
+                $content:
+                  - ${text}
+            - div:
+                class: hero__actions
+                $content:
+                  - $slot: actions
       - img:
           src: ${image}
           alt: ${imageAlt}
+          width: 640
+          height: 520

@@ -1,0 +1,34 @@
+$style: styles/upNextItem.scss
+$inputs:
+  slug: string
+  title: string
+  channelName: string
+  topic: string
+  viewsLabel: string
+  age: string
+  duration: { type: string, default: Live }
+$root:
+  li:
+    class: upNextItem
+    dataVideo: ${slug}
+    dataTopic: ${topic}
+    $content:
+      - a:
+          href: /watch/${slug}/
+          $content:
+            - span:
+                class: upNextItem__media
+                $content:
+                  - img:
+                      src: /assets/thumbs/${slug}.svg
+                      alt: ""
+                      width: 160
+                      height: 90
+                      loading: lazy
+                  - span: ${duration}
+            - span:
+                class: upNextItem__text
+                $content:
+                  - strong: ${title}
+                  - small: ${channelName}
+                  - small: ${viewsLabel} · ${age}

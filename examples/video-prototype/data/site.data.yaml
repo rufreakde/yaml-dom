@@ -1,0 +1,12 @@
+nav:
+  - { id: home, label: Home, symbol: "⌂", href: / }
+  - { id: subscriptions, label: Subscriptions, symbol: "◉", href: "/?view=subscriptions" }
+  - { id: library, label: Library, symbol: "▤", href: "/?view=library" }
+  - { id: history, label: History, symbol: "↺", href: "/?view=history" }
+
+# Written by hand: there is no way to count the list below in a template.
+notificationCount: "3"
+notifications:
+  - { id: n1, text: "Hollow Oak Bench is live: sharpening chisels", age: 2 hours ago, href: /watch/night-bench-live/ }
+  - { id: n2, text: "Saltmarsh Kitchen uploaded: Overnight rye", age: 3 days ago, href: /watch/overnight-rye/ }
+  - { id: n3, text: "Cobalt Solder Club uploaded: a quiet bench supply", age: 4 days ago, href: /watch/bench-supply-build/ }

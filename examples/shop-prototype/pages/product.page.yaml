@@ -13,8 +13,10 @@ $head:
     description: ${product.description}
 
 $body:
-  - shell:
-      $slots:
-        main:
-          - productDetail:
-              product: ${product}
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - productDetail:
+                product: ${product}

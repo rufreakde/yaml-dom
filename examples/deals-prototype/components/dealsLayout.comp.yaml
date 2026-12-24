@@ -1,0 +1,13 @@
+$style: styles/dealsLayout.scss
+$root:
+  div:
+    class: dealsLayout
+    $content:
+      - aside:
+          ariaLabel: Filters
+          $content:
+            - $slot: filters
+      - section:
+          ariaLabel: Deals
+          $content:
+            - $slot: results

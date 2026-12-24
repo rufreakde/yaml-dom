@@ -1,0 +1,12 @@
+@use "base" as *;
+:scope { @include box; display: flex; gap: 0.4rem; flex: 0 1 24rem; }
+input {
+  flex: 1; min-width: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-line); border-radius: var(--radius);
+  background: var(--color-page); color: var(--color-ink); font: inherit;
+}
+button { @include button; }
+@media (max-width: 40rem) {
+  :scope { order: 5; flex-basis: 100%; }
+}

@@ -1,2 +1,3 @@
-s { opacity: .6; }
-.price__now { font-weight: 700; }
+:scope { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; }
+s { order: 2; color: var(--color-muted); font-size: 0.9rem; }
+.price__now { font-size: 1.15rem; font-weight: 700; }

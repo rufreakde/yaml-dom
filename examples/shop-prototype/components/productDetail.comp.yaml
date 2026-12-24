@@ -10,8 +10,17 @@ $root:
       - img:
           src: ${image}
           alt: ${name}
+          width: 560
+          height: 560
       - div:
-          - h1: ${name}
-          - $slot: price
-          - p: ${description}
-          - $slot: actions
+          class: productDetail__body
+          $content:
+            - a:
+                class: productDetail__back
+                href: /
+                $content:
+                  - Back to the collection
+            - h1: ${name}
+            - $slot: price
+            - p: ${description}
+            - $slot: actions

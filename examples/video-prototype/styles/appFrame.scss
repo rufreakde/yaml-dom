@@ -1,0 +1,37 @@
+@use "base" as *;
+:scope {
+  @include box;
+  min-height: 100vh;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+.appFrame__body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+.appFrame__side {
+  position: sticky;
+  top: var(--bar-height);
+  align-self: start;
+  height: calc(100vh - var(--bar-height));
+  overflow-y: auto;
+  background: var(--color-page);
+  border-right: 1px solid var(--color-line);
+}
+main { min-width: 0; padding: 1.25rem; }
+:scope[data-nav="closed"] .appFrame__body { grid-template-columns: minmax(0, 1fr); }
+:scope[data-nav="closed"] .appFrame__side { display: none; }
+@media (max-width: 60rem) {
+  .appFrame__body { grid-template-columns: minmax(0, 1fr); }
+  .appFrame__side {
+    display: none;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: auto;
+    width: min(17rem, 85vw);
+    z-index: 20;
+    box-shadow: 0 1rem 2rem rgb(35 31 46 / 0.25);
+  }
+  :scope[data-nav="open"] .appFrame__side { display: block; }
+  main { padding: 0.75rem; }
+}

@@ -1,0 +1,25 @@
+$import:
+  videos: data/videos.query.yaml
+  videoGrid: components/videoGrid.comp.yaml
+  videoCard: components/videoCard.comp.yaml
+$inputs:
+  onlyChannel: { type: string, optional: true }
+$content:
+  - videoGrid:
+      onlyChannel: ${onlyChannel}
+      $slots:
+        cards:
+          - $each: video in ${videos}
+            $key: video.slug
+            $content:
+              - videoCard:
+                  slug: ${video.slug}
+                  title: ${video.title}
+                  channel: ${video.channel}
+                  channelName: ${video.channelName}
+                  topic: ${video.topic}
+                  viewsLabel: ${video.viewsLabel}
+                  age: ${video.age}
+                  duration: ${video.duration}
+                  badge: ${video.badge}
+                  badgeKind: ${video.badgeKind}

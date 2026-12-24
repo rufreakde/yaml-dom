@@ -1,0 +1,20 @@
+$style: styles/chapterRow.scss
+$inputs:
+  number: string
+  name: string
+  href: string
+  language: string
+  group: string
+  uploader: string
+  age: string
+  views: string
+  comments: string
+$root:
+  li:
+    class: chapterRow
+    $content:
+      - a: { class: chapterRow__title, href: "${href}", $content: ["Ch. ${number} · ${name}"] }
+      - span: { class: chapterRow__language, title: Language, $content: ["${language}"] }
+      - span: { class: chapterRow__group, $content: ["${group} · ${uploader}"] }
+      - span: { class: chapterRow__age, $content: ["${age}"] }
+      - span: { class: chapterRow__views, $content: ["${views} views · ${comments} comments"] }

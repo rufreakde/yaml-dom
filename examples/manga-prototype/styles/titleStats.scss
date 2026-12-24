@@ -1,0 +1,4 @@
+@use "base" as *;
+:scope { @include box; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0 0 1rem; }
+dt { color: var(--color-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+dd { margin: 0; font-weight: 700; }

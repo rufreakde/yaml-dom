@@ -1,0 +1,9 @@
+$style: styles/pageTitle.scss
+$inputs:
+  title: string
+$root:
+  h1:
+    class: pageTitle
+    dataPageTitle: ""
+    $content:
+      - ${title}

@@ -1,0 +1,18 @@
+$style: styles/filterOption.scss
+$inputs:
+  group: string
+  value: string
+  label: string
+  kind: { enum: [checkbox, radio], default: checkbox }
+  checked: { type: boolean, default: false }
+$root:
+  label:
+    class: filterOption
+    $content:
+      - input:
+          type: ${kind}
+          name: ${group}
+          value: ${value}
+          checked: ${checked}
+          dataFilter: ${group}
+      - span: ${label}

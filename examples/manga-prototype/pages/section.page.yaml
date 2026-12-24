@@ -1,0 +1,18 @@
+# Placeholders, so that no navigation link leads nowhere.
+$import:
+  sections: data/sections.data.yaml
+  shell: features/shell.feature.yaml
+  notice: components/notice.comp.yaml
+$each: section in ${sections}
+$path: ${section.path}
+$head:
+  title: ${section.name} · ${state.brand}
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - notice:
+                heading: ${section.name}
+                text: ${section.text}

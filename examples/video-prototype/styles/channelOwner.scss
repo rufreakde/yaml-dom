@@ -1,0 +1,7 @@
+@use "base" as *;
+:scope { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+a { @include link; display: flex; align-items: center; gap: 0.6rem; }
+a:focus-visible { @include focus; }
+img { border-radius: var(--radius); }
+span { display: grid; }
+small { color: var(--color-muted); }

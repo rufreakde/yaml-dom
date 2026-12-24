@@ -1,0 +1,35 @@
+$style: styles/videoDescription.scss
+$inputs:
+  viewsLabel: string
+  published: string
+  dateLabel: string
+  tag1: string
+  tag2: { type: string, optional: true }
+  tag3: { type: string, optional: true }
+  text: string
+$root:
+  details:
+    class: videoDescription
+    $content:
+      - summary:
+          $content:
+            - strong: ${viewsLabel}
+            - " · "
+            - time:
+                datetime: ${published}
+                $content:
+                  - ${dateLabel}
+            - span:
+                class: videoDescription__hint
+                ariaHidden: "true"
+      - p: ${text}
+      - ul:
+          ariaLabel: Tags
+          $content:
+            - li: "#${tag1}"
+            - $if: ${tag2}
+              $content:
+                - li: "#${tag2}"
+            - $if: ${tag3}
+              $content:
+                - li: "#${tag3}"

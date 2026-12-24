@@ -366,6 +366,7 @@ $import:
 - Only Components the Document uses contribute styles and scripts.
 - Scoped styles are merged into one `dist/styles.css`. Each used Component's script is emitted as its own deferred module.
 - Files in `scripts/` and `styles/` are opaque: yamldom never parses them. Inline script text is written as a YAML block string.
+- A script may import its neighbours (`import "./helper.js"`). Because scripts are not parsed, every file in a used script's top folder that needs no preprocessing is copied to `dist/` with it. A script that several Components name is built and loaded once.
 - Other languages are handled by preprocessor hooks: the source names the real file (`styles/card.scss`), the config maps the extension to a command, and the compiler runs it and points the output at the result.
 
 ## 13. Configuration
@@ -396,7 +397,8 @@ Each Component root is emitted with:
 ```
 
 - `id` is the Component id. It is built from the path of the use (Document, enclosing Features, Component name) and ends in the loop `$key` value if there is one, otherwise the occurrence number. Parts are joined with hyphens. A Package's namespace is not part of it. The occurrence number is counted per Component name within the enclosing Feature (or the Document), regardless of which Slot the use sits in.
-- Two uses resolving to the same id is a build error, including two loop items with the same `$key` value.
+- Uses that share one loop item (two in the loop's body, or the items of an inner loop that has no `$key`) are numbered from the second: `card-pro`, `card-pro-2`.
+- Two items of one loop with the same `$key` value is a build error, as is any two uses that still resolve to the same id.
 - An author may set the id explicitly with `$id` on a use, which replaces the generated one. Anchors always use explicit ids; generated ids are not meant to be typed by hand. A Feature that needs to be linked to takes an Input and sets it as the `$id` of one of its Components.
 - An `id` written on a Component's root Element is kept as the Component id when the use sets no `$id`.
 - `data-yd` is the Component's name; `data-yd-in` is the Inputs it was given, in the order written, plus `"$id"` when the use set one.
@@ -442,7 +444,7 @@ The compiler is written in Go and ships as a single binary.
 | `yamldom init <url>` | Copies a Boilerplate as the starting point |
 | `yamldom build` | yamldom → html5 into `dist/`; adds missing Pins |
 | `yamldom build --release` | The same, without Round-trip metadata |
-| `yamldom watch [--port N]` | Builds, serves `dist/` at `http://localhost:8000`, and rebuilds on every change |
+| `yamldom watch [--port N] [dir ...]` | Builds, serves `dist/` at `http://localhost:8000`, and rebuilds on every change |
 | `yamldom import <file>` | html5 → yamldom |
 | `yamldom check` | Validates without building and never writes; fails on a missing Pin |
 
@@ -454,6 +456,7 @@ The compiler is written in Go and ships as a single binary.
 - It follows every file in the Project (except `dist/` and hidden folders) and the local Packages the Project imports. A change to any of them, including a stylesheet partial or a script helper that only another file imports, starts a build.
 - A build under watch is a normal build, so preprocessor hooks (SCSS, TypeScript, …) run exactly as in `yamldom build`. Their output is kept between builds and a hook runs again only when a file in its source folder changed.
 - After a successful build, every page open in a browser reloads. The script that does this is added by the server and never written to `dist/`.
+- Several Projects can be watched with one command. Name each folder; or name a folder that is not a Project, which stands for the Projects directly inside it (`yamldom watch examples`); or use the Go form `examples/...`, which stands for every Project at any depth below it. A Project matched twice is watched once. Each Project gets its own server, on ports counting up from `--port` in the order listed, because a Project's links assume it is served from the root of a site. Every output line starts with the Project's folder name.
 - A failed build is printed with its file and line, and the last good build keeps being served. `dist/` is replaced only when a whole build succeeds; this holds for `yamldom build` too.
 
 ## 16. Implementation status

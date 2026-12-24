@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -17,7 +18,10 @@ const usage = `usage:
   yamldom init [dir]                        write a new Project
   yamldom init <git-url[@version]> [dir]    copy a Boilerplate
   yamldom build [--release] [dir]           yamldom to html5, into dist/
-  yamldom watch [--port N] [dir]            serve dist/ and rebuild on every change
+  yamldom watch [--port N] [dir ...]        serve dist/ and rebuild on every change;
+                                            several Projects get one port each, counting
+                                            up from N. A folder stands for the Projects
+                                            directly inside it; dir/... for all below it
   yamldom check [dir]                       validate without writing anything
   yamldom import <file.html> [dir]          html5 to yamldom`
 
@@ -63,7 +67,30 @@ func main() {
 	case "watch":
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 		defer stop()
-		if err := watch.Run(ctx, arg(0, "."), watch.Options{Port: port, Out: os.Stdout}); err != nil {
+		if len(pos) == 0 {
+			pos = []string{"."}
+		}
+		var roots []string
+		listed := map[string]bool{}
+		for _, dir := range pos {
+			found, err := watch.Projects(dir)
+			if err != nil {
+				fail(1, "error: "+err.Error())
+			}
+			for _, r := range found { // a Project named twice is watched once
+				if abs, err := filepath.Abs(r); err == nil && !listed[abs] {
+					listed[abs] = true
+					roots = append(roots, r)
+				}
+			}
+		}
+		opt := watch.Options{Port: port, Out: os.Stdout}
+		if len(roots) == 1 {
+			err = watch.Run(ctx, roots[0], opt)
+		} else {
+			err = watch.RunAll(ctx, roots, opt)
+		}
+		if err != nil {
 			fail(1, "error: "+err.Error())
 		}
 		return

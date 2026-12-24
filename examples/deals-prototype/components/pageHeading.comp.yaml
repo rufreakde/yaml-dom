@@ -1,0 +1,12 @@
+$style: styles/pageHeading.scss
+$inputs:
+  title: string
+  text: { type: string, optional: true }
+$root:
+  div:
+    class: pageHeading
+    $content:
+      - h1: ${title}
+      - $if: ${text}
+        $content:
+          - p: ${text}

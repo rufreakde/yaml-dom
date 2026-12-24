@@ -1,0 +1,57 @@
+$style: styles/dealDetail.scss
+$script: scripts/addToCart.js
+$inputs:
+  slug: string
+  title: string
+  image: string
+  departmentLabel: string
+  price: string
+  was: string
+  discount: number
+  label: string
+  description: string
+$root:
+  article:
+    class: dealDetail
+    $content:
+      - img:
+          src: ${image}
+          alt: ""
+          width: 480
+          height: 480
+      - div:
+          class: dealDetail__body
+          $content:
+            - p:
+                class: dealDetail__kicker
+                $content:
+                  - ${departmentLabel}
+            - h1: ${title}
+            - p:
+                class: dealDetail__flags
+                $content:
+                  - span:
+                      class: dealDetail__discount
+                      $content:
+                        - "-${discount}%"
+                  - " "
+                  - ${label}
+            - p:
+                class: dealDetail__price
+                $content:
+                  - span:
+                      class: dealDetail__now
+                      $content:
+                        - "€${price}"
+                  - " "
+                  - s: "€${was}"
+            - p: ${description}
+            - button:
+                type: button
+                dataAddToCart: ${slug}
+                $content:
+                  - Add to cart
+            - a:
+                href: /
+                $content:
+                  - Back to all deals

@@ -1,0 +1,43 @@
+# Recently added titles.
+- slug: tin-crown-bakery
+  name: The Tin Crown Bakery
+  href: /title/tin-crown-bakery/
+  cover: /assets/covers/tin-crown-bakery.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '7.8'
+- slug: umbrella-registry
+  name: The Umbrella Registry
+  href: /title/umbrella-registry/
+  cover: /assets/covers/umbrella-registry.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.0'
+- slug: sprocket-takes-the-bus
+  name: Sprocket Takes the Bus
+  href: /title/sprocket-takes-the-bus/
+  cover: /assets/covers/sprocket-takes-the-bus.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.2'
+- slug: fox-at-the-ferry
+  name: The Fox at the Ferry
+  href: /title/fox-at-the-ferry/
+  cover: /assets/covers/fox-at-the-ferry.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.5'
+- slug: barrow-hill-choir
+  name: Barrow Hill Choir
+  href: /title/barrow-hill-choir/
+  cover: /assets/covers/barrow-hill-choir.svg
+  status: Ongoing
+  statusKey: ongoing
+  rating: '8.3'
+- slug: comet-gardeners
+  name: Comet Gardeners
+  href: /title/comet-gardeners/
+  cover: /assets/covers/comet-gardeners.svg
+  status: Completed
+  statusKey: completed
+  rating: '8.8'

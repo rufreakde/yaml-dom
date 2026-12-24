@@ -1,0 +1,7 @@
+@use "base" as *;
+:scope { @include box; }
+.chapterList__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+h2 { font-size: 1.35rem; }
+button { @include button; }
+button[aria-pressed="true"] { background: var(--color-brand); color: var(--color-on-brand); }
+ol { @include list; }

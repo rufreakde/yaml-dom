@@ -1,4 +1,5 @@
-@use "buttonBase" as *;
-:scope { @include buttonBase; text-decoration: none; }
-:scope.button--primary { background: var(--color-brand); color: white; }
-:scope.button--ghost { outline: 1px solid currentColor; }
+@use "base" as *;
+:scope { @include button; }
+:scope.button--primary { @include primary; }
+:scope.button--ghost { border-color: var(--color-brand); color: var(--color-brand); background: transparent; }
+:scope.button--ghost:hover { background: color-mix(in srgb, var(--color-brand) 10%, transparent); }

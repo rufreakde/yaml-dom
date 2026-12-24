@@ -1,0 +1,33 @@
+$style: styles/comment.scss
+$inputs:
+  author: string
+  avatar: string
+  age: string
+  body: string
+  likes: number
+$root:
+  li:
+    class: comment
+    $content:
+      - img:
+          src: /assets/avatars/${avatar}.svg
+          alt: ""
+          width: 36
+          height: 36
+          loading: lazy
+      - div:
+          $content:
+            - p:
+                $content:
+                  - strong: ${author}
+                  - " "
+                  - small: ${age}
+            - p: ${body}
+            - p:
+                class: comment__likes
+                $content:
+                  - span:
+                      ariaHidden: "true"
+                      $content:
+                        - "▲ "
+                  - "${likes} likes"

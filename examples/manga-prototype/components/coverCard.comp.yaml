@@ -1,0 +1,25 @@
+$style: styles/coverCard.scss
+$inputs:
+  slug: string
+  name: string
+  href: string
+  cover: string
+  status: string
+  statusKey: { enum: [ongoing, completed, hiatus] }
+  rating: string
+$root:
+  li:
+    class: coverCard
+    dataSearchText: ${name}
+    dataSlug: ${slug}
+    $content:
+      - a:
+          href: ${href}
+          $content:
+            - img: { src: "${cover}", alt: "", width: 300, height: 420, loading: lazy }
+            - span: { class: coverCard__name, $content: ["${name}"] }
+      - p:
+          $content:
+            - span: { class: "coverCard__status coverCard__status--${statusKey}", $content: ["${status}"] }
+            - " "
+            - span: { ariaLabel: "Rated ${rating} out of 10", role: img, $content: ["★ ${rating}"] }

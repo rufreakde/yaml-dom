@@ -1,0 +1,22 @@
+$style: styles/siteFooter.scss
+$inputs:
+  brand: string
+  year: string
+  note: string
+$root:
+  footer:
+    class: siteFooter
+    $content:
+      - a:
+          class: siteFooter__top
+          href: "#top"
+          $content:
+            - Back to top
+      - div:
+          class: siteFooter__columns
+          $content:
+            - $slot: columns
+      - p:
+          class: siteFooter__legal
+          $content:
+            - small: © ${year} ${brand}. ${note}

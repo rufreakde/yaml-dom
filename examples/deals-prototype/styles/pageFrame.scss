@@ -1,0 +1,18 @@
+@use "base" as *;
+:scope {
+  @include box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 86rem;
+  margin: 0 auto;
+  padding: var(--space);
+}

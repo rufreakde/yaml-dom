@@ -1,0 +1,19 @@
+$import:
+  catalogue: data/catalogue.data.yaml
+  libraryShelf: components/libraryShelf.comp.yaml
+  coverCard: components/coverCard.comp.yaml
+$content:
+  - libraryShelf:
+      $slots:
+        items:
+          - $each: item in ${catalogue}
+            $key: item.slug
+            $content:
+              - coverCard:
+                  slug: ${item.slug}
+                  name: ${item.name}
+                  href: ${item.href}
+                  cover: ${item.cover}
+                  status: ${item.status}
+                  statusKey: ${item.statusKey}
+                  rating: ${item.rating}

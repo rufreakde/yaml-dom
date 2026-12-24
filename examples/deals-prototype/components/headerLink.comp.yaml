@@ -1,0 +1,12 @@
+$style: styles/headerLink.scss
+$inputs:
+  top: string
+  label: string
+  href: string
+$root:
+  a:
+    class: headerLink
+    href: ${href}
+    $content:
+      - small: ${top}
+      - strong: ${label}

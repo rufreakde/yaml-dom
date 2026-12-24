@@ -1,0 +1,24 @@
+# One row per video with everything its watch page shows. yamldom cannot filter a
+# list, so the comments and tags of a video are pivoted into columns here.
+$db: data/site.sqlite
+$query: >-
+  SELECT v.slug, v.title, v.topic, v.channel, c.name AS channelName,
+         c.subscribers,
+         CASE WHEN c.subscribed THEN 'true' ELSE 'false' END AS subscribed,
+         CASE WHEN c.subscribed THEN 'Subscribed' ELSE 'Subscribe' END AS subscribeLabel,
+         CASE WHEN v.badge = 'Live' THEN v.views ELSE v.views || ' views' END AS viewsLabel,
+         v.age, v.published, v.date_label AS dateLabel, v.badge,
+         v.likes, printf('%,d', v.likes) AS likesLabel,
+         v.dislikes, printf('%,d', v.dislikes) AS dislikesLabel,
+         v.tag1, v.tag2, v.tag3, v.description,
+         (SELECT CASE COUNT(*) WHEN 1 THEN '1 comment' ELSE COUNT(*) || ' comments' END
+            FROM comments WHERE video = v.slug) AS commentsLabel,
+         a.author AS aAuthor, a.avatar AS aAvatar, a.age AS aAge, a.body AS aBody, a.likes AS aLikes,
+         b.author AS bAuthor, b.avatar AS bAvatar, b.age AS bAge, b.body AS bBody, b.likes AS bLikes,
+         d.author AS cAuthor, d.avatar AS cAvatar, d.age AS cAge, d.body AS cBody, d.likes AS cLikes
+  FROM videos v
+  JOIN channels c ON c.slug = v.channel
+  LEFT JOIN comments a ON a.video = v.slug AND a.position = 1
+  LEFT JOIN comments b ON b.video = v.slug AND b.position = 2
+  LEFT JOIN comments d ON d.video = v.slug AND d.position = 3
+  ORDER BY v.position

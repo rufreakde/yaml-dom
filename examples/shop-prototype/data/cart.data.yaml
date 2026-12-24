@@ -1,4 +1,4 @@
 total: "125.00"
 lines:
-  - { slug: wool-blanket, name: Wool blanket, image: /assets/wool-blanket.jpg, quantity: 1, price: "89.00" }
-  - { slug: stone-mug, name: Stoneware mug, image: /assets/stone-mug.jpg, quantity: 2, price: "36.00" }
+  - { slug: wool-blanket, name: Wool blanket, image: /assets/wool-blanket.svg, quantity: 1, price: "89.00" }
+  - { slug: stone-mug, name: Stoneware mug, image: /assets/stone-mug.svg, quantity: 2, price: "36.00" }

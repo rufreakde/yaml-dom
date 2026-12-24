@@ -1,0 +1,35 @@
+$import:
+  site: data/site.data.yaml
+  channels: data/channels.query.yaml
+  topics: data/topics.query.yaml
+  sideNav: components/sideNav.comp.yaml
+  navLink: components/navLink.comp.yaml
+  channelLink: components/channelLink.comp.yaml
+$content:
+  - sideNav:
+      $slots:
+        primary:
+          - $each: item in ${site.nav}
+            $key: item.id
+            $content:
+              - navLink:
+                  label: ${item.label}
+                  href: ${item.href}
+                  symbol: ${item.symbol}
+        channels:
+          - $each: channel in ${channels}
+            $key: channel.slug
+            $content:
+              - channelLink:
+                  slug: ${channel.slug}
+                  name: ${channel.name}
+                  subscribed: ${channel.subscribed}
+                  hidden: ${channel.hidden}
+        explore:
+          - $each: topic in ${topics}
+            $key: topic.slug
+            $content:
+              - navLink:
+                  label: ${topic.label}
+                  href: /?topic=${topic.slug}
+                  symbol: ${topic.symbol}

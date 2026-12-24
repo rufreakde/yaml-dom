@@ -1,0 +1,18 @@
+@use "base" as *;
+:scope {
+  @include box;
+  flex: 1;
+  display: flex;
+  min-width: 14rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+:scope:focus-within { outline: 3px solid var(--color-accent); }
+select, input, button { border: 0; font: inherit; padding: 0.55rem 0.7rem; }
+select { background: #e7e9e4; color: var(--color-ink); max-width: 8rem; }
+input { flex: 1; min-width: 0; outline: none; }
+button { background: var(--color-accent); color: var(--color-ink); font-weight: 600; cursor: pointer; }
+@media (max-width: 52rem) {
+  :scope { order: 3; flex-basis: 100%; }
+}

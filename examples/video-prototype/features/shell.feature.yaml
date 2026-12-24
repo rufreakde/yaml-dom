@@ -1,0 +1,15 @@
+# The page frame, written once. Each page fills "main".
+$import:
+  appFrame: components/appFrame.comp.yaml
+  header: features/header.feature.yaml
+  sidebar: features/sidebar.feature.yaml
+$content:
+  - appFrame:
+      $id: top
+      $slots:
+        header:
+          - header: {}
+        side:
+          - sidebar: {}
+        main:
+          - $slot: main

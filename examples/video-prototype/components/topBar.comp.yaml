@@ -1,0 +1,100 @@
+$style: styles/topBar.scss
+$inputs:
+  brand: string
+  notificationCount: string
+$root:
+  header:
+    class: topBar
+    $content:
+      - div:
+          class: topBar__start
+          $content:
+            - button:
+                type: button
+                class: topBar__icon
+                dataNavToggle: ""
+                ariaControls: side-nav
+                ariaExpanded: "true"
+                ariaLabel: Side navigation
+                $content:
+                  - "☰"
+            - a:
+                href: /
+                class: topBar__brand
+                $content:
+                  - span:
+                      class: topBar__mark
+                      ariaHidden: "true"
+                  - ${brand}
+      - form:
+          class: topBar__search
+          role: search
+          action: /
+          method: get
+          $content:
+            - input:
+                type: search
+                name: q
+                placeholder: Search videos
+                ariaLabel: Search videos by title
+                autocomplete: "off"
+                dataSearch: ""
+            - button:
+                type: submit
+                $content:
+                  - Search
+      - div:
+          class: topBar__account
+          $content:
+            - button:
+                type: button
+                class: topBar__icon
+                popovertarget: upload-panel
+                ariaLabel: Upload a video
+                $content:
+                  - "↥"
+            - button:
+                type: button
+                class: topBar__icon
+                popovertarget: notice-panel
+                ariaLabel: "Notifications, ${notificationCount} new"
+                $content:
+                  - "♢"
+                  - span:
+                      class: topBar__count
+                      ariaHidden: "true"
+                      $content:
+                        - ${notificationCount}
+            - button:
+                type: button
+                class: topBar__avatar
+                popovertarget: account-panel
+                ariaLabel: Your account
+                $content:
+                  - img:
+                      src: /assets/avatars/viewer.svg
+                      alt: ""
+                      width: 36
+                      height: 36
+      - div:
+          id: upload-panel
+          class: topBar__panel
+          popover: auto
+          $content:
+            - strong: Upload
+            - p: Uploading is not part of this prototype.
+      - div:
+          id: notice-panel
+          class: topBar__panel
+          popover: auto
+          $content:
+            - strong: Notifications
+            - ul:
+                - $slot: notices
+      - div:
+          id: account-panel
+          class: topBar__panel
+          popover: auto
+          $content:
+            - strong: Signed in as Guest
+            - p: Subscriptions, likes and history stay in this browser.

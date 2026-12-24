@@ -1,0 +1,24 @@
+$style: styles/commentList.scss
+$inputs:
+  countLabel: string
+$root:
+  section:
+    class: commentList
+    ariaLabel: Comments
+    $content:
+      - h2: ${countLabel}
+      - div:
+          class: commentList__add
+          $content:
+            - img:
+                src: /assets/avatars/viewer.svg
+                alt: ""
+                width: 36
+                height: 36
+            - input:
+                type: text
+                disabled: true
+                placeholder: Sign in to add a comment
+                ariaLabel: Add a comment
+      - ul:
+          - $slot: comments

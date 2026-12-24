@@ -1,0 +1,17 @@
+$style: styles/videoGrid.scss
+$script: scripts/videoGrid.js
+$inputs:
+  onlyChannel: { type: string, optional: true }
+$root:
+  div:
+    class: videoGrid
+    dataVideoGrid: ""
+    dataOnlyChannel: ${onlyChannel}
+    $content:
+      - $slot: cards
+      - p:
+          class: videoGrid__empty
+          role: status
+          hidden: true
+          $content:
+            - No results. Try another word or topic.

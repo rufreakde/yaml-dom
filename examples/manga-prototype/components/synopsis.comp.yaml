@@ -1,0 +1,9 @@
+$style: styles/synopsis.scss
+$inputs:
+  text: string
+$root:
+  section:
+    class: synopsis
+    $content:
+      - h2: Synopsis
+      - p: ${text}

@@ -1,0 +1,31 @@
+$style: styles/titleActions.scss
+$script: scripts/titleActions.js
+$inputs:
+  slug: string
+  startHref: string
+$root:
+  div:
+    class: titleActions
+    dataTitleSlug: ${slug}
+    $content:
+      - button: { type: button, class: titleActions__library, dataLibraryToggle: "", ariaPressed: "false", $content: [Add to library] }
+      - a: { class: titleActions__start, href: "${startHref}", $content: [Start reading] }
+      - label:
+          $content:
+            - "Your rating "
+            - select:
+                dataRating: ""
+                $content:
+                  - option: { value: "", $content: ["–"] }
+                  - option: { value: "10", $content: ["10"] }
+                  - option: { value: "9", $content: ["9"] }
+                  - option: { value: "8", $content: ["8"] }
+                  - option: { value: "7", $content: ["7"] }
+                  - option: { value: "6", $content: ["6"] }
+                  - option: { value: "5", $content: ["5"] }
+                  - option: { value: "4", $content: ["4"] }
+                  - option: { value: "3", $content: ["3"] }
+                  - option: { value: "2", $content: ["2"] }
+                  - option: { value: "1", $content: ["1"] }
+      - button: { type: button, dataShare: "", $content: [Share] }
+      - output: { dataShareStatus: "" }

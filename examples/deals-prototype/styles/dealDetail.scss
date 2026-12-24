@@ -1,0 +1,34 @@
+@use "base" as *;
+:scope {
+  @include box;
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) 1fr;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 1.5);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+img { width: 100%; height: auto; border-radius: var(--radius); background: var(--color-page); }
+.dealDetail__kicker { margin: 0; color: var(--color-muted); }
+h1 { margin: 0.25rem 0 0.75rem; font-size: 1.6rem; }
+.dealDetail__flags { margin: 0; color: var(--color-deal); font-weight: 600; }
+.dealDetail__discount { padding: 0.15rem 0.45rem; border-radius: 0.25rem; background: var(--color-deal); color: #fff; }
+.dealDetail__price { margin: 0.5rem 0; }
+.dealDetail__now { font-size: 1.8rem; font-weight: 700; }
+s { color: var(--color-muted); }
+button {
+  display: block;
+  margin: var(--space) 0;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+a { color: var(--color-brand); }
+@media (max-width: 52rem) {
+  :scope { grid-template-columns: 1fr; }
+}

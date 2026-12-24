@@ -1,0 +1,24 @@
+$style: styles/channelLink.scss
+$script: scripts/channelLink.js
+$inputs:
+  slug: string
+  name: string
+  subscribed: string
+  hidden: { type: string, optional: true }
+$root:
+  li:
+    class: channelLink
+    dataSideChannel: ${slug}
+    dataDefault: ${subscribed}
+    hidden: ${hidden}
+    $content:
+      - a:
+          href: /channel/${slug}/
+          dataNavLink: ""
+          $content:
+            - img:
+                src: /assets/avatars/${slug}.svg
+                alt: ""
+                width: 28
+                height: 28
+            - span: ${name}

@@ -1,0 +1,24 @@
+$style: styles/featuredBanner.scss
+$script: scripts/carousel.js
+$inputs:
+  heading: string
+$root:
+  section:
+    class: featuredBanner
+    dataCarousel: ""
+    ariaRoledescription: carousel
+    ariaLabel: ${heading}
+    $content:
+      - h2: ${heading}
+      - div:
+          class: featuredBanner__slides
+          $content:
+            - $slot: slides
+      - div:
+          class: featuredBanner__controls
+          dataCarouselControls: ""
+          hidden: true
+          $content:
+            - output: { dataCarouselPosition: "", ariaLive: polite }
+            - button: { type: button, dataCarouselPrev: "", ariaLabel: Previous title, $content: ["‹"] }
+            - button: { type: button, dataCarouselNext: "", ariaLabel: Next title, $content: ["›"] }

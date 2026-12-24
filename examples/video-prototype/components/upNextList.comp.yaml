@@ -1,0 +1,14 @@
+$style: styles/upNextList.scss
+$script: scripts/upNext.js
+$inputs:
+  current: string
+  topic: string
+$root:
+  div:
+    class: upNextList
+    dataUpNext: ${current}
+    dataTopic: ${topic}
+    $content:
+      - h2: Up next
+      - ul:
+          - $slot: items

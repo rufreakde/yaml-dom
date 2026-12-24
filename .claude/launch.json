@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "shop-prototype",
+      "name": "examples",
       "runtimeExecutable": "go",
-      "runtimeArgs": ["run", "./cmd/yamldom", "watch", "--port", "8765", "examples/shop-prototype"],
+      "runtimeArgs": ["run", "./cmd/yamldom", "watch", "--port", "8765", "./examples/..."],
       "port": 8765
     }
   ]

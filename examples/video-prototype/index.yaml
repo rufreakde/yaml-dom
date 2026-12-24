@@ -1,0 +1,41 @@
+$import:
+  shell: features/shell.feature.yaml
+  pageTitle: components/pageTitle.comp.yaml
+  topicChips: features/topicChips.feature.yaml
+  videoFeed: features/videoFeed.feature.yaml
+
+$state:
+  brand: Tidepane
+
+$head:
+  title: Tidepane
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: An invented video site, built as a yamldom reference project.
+  tokens:
+    colorInk: "#231f2e"
+    colorMuted: "#625c70"
+    colorPage: "#f6f3ee"
+    colorSurface: "#fffdf9"
+    colorLine: "#ddd6cc"
+    colorBrand: "#4a3aa7"
+    colorBrandSoft: "#e9e5f8"
+    colorAccent: "#b34b12"
+    colorLive: "#a81d3b"
+    radius: 0.9rem 0.25rem
+    barHeight: 3.75rem
+    fontBody: system-ui, -apple-system, "Segoe UI", sans-serif
+
+# There are no global styles, so the one page-wide reset sits on <body> itself.
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - pageTitle:
+                title: Home
+            - topicChips: {}
+            - videoFeed: {}

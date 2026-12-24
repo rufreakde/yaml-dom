@@ -1,0 +1,18 @@
+$style: styles/watchLayout.scss
+$root:
+  div:
+    class: watchLayout
+    $content:
+      - article:
+          $content:
+            - $slot: player
+            - div:
+                class: watchLayout__bar
+                $content:
+                  - $slot: owner
+                  - $slot: actions
+            - $slot: details
+      - aside:
+          ariaLabel: Up next
+          $content:
+            - $slot: upNext

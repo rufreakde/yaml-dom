@@ -1,1 +1,18 @@
-:scope { display: grid; gap: var(--space); max-width: 72rem; margin: 0 auto; }
+@use "base" as *;
+:scope {
+  @include box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 1rem/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 1.5) var(--space) calc(var(--space) * 3);
+}

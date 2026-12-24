@@ -1,0 +1,49 @@
+# The popular-new-titles banner. A hand-picked copy of fields from titles.data.yaml.
+- slug: moss-and-mainspring
+  name: Moss and Mainspring
+  href: /title/moss-and-mainspring/
+  cover: /assets/covers/moss-and-mainspring.svg
+  banner: /assets/banners/moss-and-mainspring.svg
+  author: Tobin Ashgrove
+  synopsis: A clockmender finds that every watch buried in the bog is still ticking, and each one is counting down to something different.
+  tags:
+  - Fantasy
+  - Mystery
+  - Craft
+  rank: No. 1
+- slug: salt-road-apothecary
+  name: Salt Road Apothecary
+  href: /title/salt-road-apothecary/
+  cover: /assets/covers/salt-road-apothecary.svg
+  banner: /assets/banners/salt-road-apothecary.svg
+  author: Nadira Quell
+  synopsis: An apothecary with a handcart trades cures for stories along a road that moves a little every night.
+  tags:
+  - Adventure
+  - Medicine
+  - Fantasy
+  rank: No. 2
+- slug: the-lighthouse-postman
+  name: The Lighthouse Postman
+  href: /title/the-lighthouse-postman/
+  cover: /assets/covers/the-lighthouse-postman.svg
+  banner: /assets/banners/the-lighthouse-postman.svg
+  author: Edda Varnholt
+  synopsis: A postman rows between lighthouses delivering letters that keepers have been too shy to send. One envelope has no address and keeps coming back.
+  tags:
+  - Slice of life
+  - Drama
+  - Seaside
+  rank: No. 3
+- slug: glass-orchard
+  name: Glass Orchard
+  href: /title/glass-orchard/
+  cover: /assets/covers/glass-orchard.svg
+  banner: /assets/banners/glass-orchard.svg
+  author: Severin Oakes
+  synopsis: Three siblings inherit an orchard of glass fruit and must decide whether to harvest it before the first hard storm.
+  tags:
+  - Fantasy
+  - Family
+  - Drama
+  rank: No. 4

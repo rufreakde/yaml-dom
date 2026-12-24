@@ -1,0 +1,5 @@
+$style: styles/tagItem.scss
+$inputs:
+  label: string
+$root:
+  li: ${label}

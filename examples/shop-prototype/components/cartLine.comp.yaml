@@ -1,3 +1,4 @@
+$style: styles/cartLine.scss
 $inputs:
   name: string
   image: string
@@ -9,6 +10,14 @@ $root:
       - img:
           src: ${image}
           alt: ""
-      - span: ${name}
-      - span: × ${quantity}
+          width: 72
+          height: 72
+      - span:
+          class: cartLine__name
+          $content:
+            - ${name}
+      - span:
+          class: cartLine__quantity
+          $content:
+            - × ${quantity}
       - $slot: price

@@ -1,0 +1,37 @@
+$style: styles/siteHeader.scss
+$inputs:
+  brand: string
+  location: string
+  homeHref: { type: string, default: / }
+$root:
+  header:
+    class: siteHeader
+    $content:
+      - div:
+          class: siteHeader__bar
+          $content:
+            - a:
+                href: ${homeHref}
+                class: siteHeader__brand
+                $content:
+                  - span:
+                      class: siteHeader__mark
+                      ariaHidden: "true"
+                      $content:
+                        - k
+                  - ${brand}
+            - div:
+                class: siteHeader__location
+                $content:
+                  - small: Deliver to
+                  - strong: ${location}
+            - $slot: search
+            - div:
+                class: siteHeader__tools
+                $content:
+                  - $slot: tools
+      - nav:
+          class: siteHeader__strip
+          ariaLabel: Shop sections
+          $content:
+            - $slot: strip

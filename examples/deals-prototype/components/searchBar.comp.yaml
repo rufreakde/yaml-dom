@@ -1,0 +1,30 @@
+$style: styles/searchBar.scss
+$inputs:
+  action: string
+  placeholder: string
+$root:
+  form:
+    class: searchBar
+    role: search
+    action: ${action}
+    method: get
+    $content:
+      - select:
+          name: department
+          ariaLabel: Search in
+          $content:
+            - option:
+                value: ""
+                $content:
+                  - All
+            - $slot: options
+      - input:
+          type: search
+          name: q
+          placeholder: ${placeholder}
+          ariaLabel: Search deals
+          dataDealSearch: ""
+      - button:
+          type: submit
+          $content:
+            - Search

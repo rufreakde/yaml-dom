@@ -1,0 +1,16 @@
+$style: styles/chapterList.scss
+$script: scripts/chapterOrder.js
+$root:
+  section:
+    class: chapterList
+    dataChapterList: ""
+    $content:
+      - div:
+          class: chapterList__head
+          $content:
+            - h2: Chapters
+            - button: { type: button, dataReverse: "", ariaPressed: "false", $content: [Oldest first] }
+      - ol:
+          dataOrder: ""
+          $content:
+            - $slot: volumes

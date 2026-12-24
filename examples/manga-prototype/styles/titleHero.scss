@@ -1,0 +1,23 @@
+@use "base" as *;
+:scope {
+  @include box;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-rows: 7rem auto auto;
+  column-gap: 1.25rem;
+}
+.titleHero__banner { grid-column: 1 / -1; grid-row: 1 / 3; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--radius); contain: size; }
+.titleHero__cover { grid-column: 1; grid-row: 2 / 4; position: relative; width: calc(100% - 1rem); height: auto; margin-left: 1rem; border-radius: var(--radius); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35); }
+.titleHero__text { grid-column: 2; grid-row: 2; position: relative; align-self: end; min-height: 8rem; margin: 0 1rem 0 0; padding: 0.75rem 1rem; border-radius: var(--radius) var(--radius) 0 0; background: var(--color-page); }
+h1 { margin: 0; font-size: 2rem; line-height: 1.15; }
+p { margin: 0.25rem 0 0; }
+.titleHero__alt { color: var(--color-muted); font-size: 1.05rem; }
+.titleHero__status { font-weight: 600; }
+.titleHero__actions { grid-column: 2; grid-row: 3; padding: 0.5rem 1rem; }
+@media (max-width: 40rem) {
+  :scope { grid-template-columns: 7rem minmax(0, 1fr); column-gap: 0.75rem; }
+  h1 { font-size: 1.35rem; }
+  .titleHero__cover { width: 100%; margin-left: 0; align-self: start; }
+  .titleHero__text { margin-right: 0; padding: 0.5rem; }
+  .titleHero__actions { grid-column: 1 / -1; grid-row: 4; padding: 0.5rem 0; }
+}

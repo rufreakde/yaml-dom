@@ -1,0 +1,13 @@
+$style: styles/sideNav.scss
+$script: scripts/nav.js
+$root:
+  nav:
+    class: sideNav
+    ariaLabel: Main
+    $content:
+      - a: { class: sideNav__home, href: /, $content: [Home] }
+      - $slot: groups
+      - ul:
+          class: sideNav__foot
+          $content:
+            - $slot: foot

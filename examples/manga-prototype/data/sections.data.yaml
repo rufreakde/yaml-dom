@@ -1,0 +1,22 @@
+# Sections that exist only as placeholders.
+- path: titles/search
+  name: Advanced search
+  text: Filtering by tag, status and year is not part of this prototype. The search box in the top bar filters by name.
+- path: community/groups
+  name: Groups
+  text: Lamplighter Scans, Teacup Circle, Night Ferry, Paper Heron, Sixth Bell are the invented groups behind these chapters.
+- path: community/users
+  name: Users
+  text: User profiles are not part of this prototype.
+- path: sign-in
+  name: Sign in
+  text: There are no accounts here. Your library, rating and theme are kept in this browser only.
+- path: about
+  name: About
+  text: Quirefold is an invented comics shelf built to test the yamldom format.
+- path: rules
+  name: House rules
+  text: Be kind, credit the people who made the work, and keep it suitable for everyone.
+- path: contact
+  name: Contact
+  text: This is a sample project, so there is nobody to write to.

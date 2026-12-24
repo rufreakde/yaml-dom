@@ -1,0 +1,1207 @@
+# One row per chapter for the reader, with its neighbours and pages. Repeats what titles.data.yaml says about chapters.
+- id: the-lighthouse-postman-1
+  number: '1'
+  name: Half a Map
+  title: The Lighthouse Postman
+  titleHref: /title/the-lighthouse-postman/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-04.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-02.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  - number: '5'
+    src: /assets/pages/page-10.svg
+  - number: '6'
+    src: /assets/pages/page-05.svg
+  nextHref: /chapter/the-lighthouse-postman-2/
+- id: the-lighthouse-postman-2
+  number: '2'
+  name: Open Door
+  title: The Lighthouse Postman
+  titleHref: /title/the-lighthouse-postman/
+  group: Lamplighter Scans
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-10.svg
+  - number: '2'
+    src: /assets/pages/page-04.svg
+  - number: '3'
+    src: /assets/pages/page-08.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  prevHref: /chapter/the-lighthouse-postman-1/
+  nextHref: /chapter/the-lighthouse-postman-3/
+- id: the-lighthouse-postman-3
+  number: '3'
+  name: What the Ferry Carried
+  title: The Lighthouse Postman
+  titleHref: /title/the-lighthouse-postman/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-06.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-10.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  - number: '5'
+    src: /assets/pages/page-12.svg
+  prevHref: /chapter/the-lighthouse-postman-2/
+  nextHref: /chapter/the-lighthouse-postman-4/
+- id: the-lighthouse-postman-4
+  number: '4'
+  name: Second Kettle
+  title: The Lighthouse Postman
+  titleHref: /title/the-lighthouse-postman/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-04.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  - number: '5'
+    src: /assets/pages/page-05.svg
+  prevHref: /chapter/the-lighthouse-postman-3/
+  nextHref: /chapter/the-lighthouse-postman-5/
+- id: the-lighthouse-postman-5
+  number: '5'
+  name: Tally Marks
+  title: The Lighthouse Postman
+  titleHref: /title/the-lighthouse-postman/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  - number: '5'
+    src: /assets/pages/page-02.svg
+  - number: '6'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/the-lighthouse-postman-4/
+  nextHref: /chapter/the-lighthouse-postman-6/
+- id: the-lighthouse-postman-6
+  number: '6'
+  name: Warm Stones
+  title: The Lighthouse Postman
+  titleHref: /title/the-lighthouse-postman/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-07.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-06.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  - number: '5'
+    src: /assets/pages/page-08.svg
+  - number: '6'
+    src: /assets/pages/page-04.svg
+  prevHref: /chapter/the-lighthouse-postman-5/
+- id: moss-and-mainspring-1
+  number: '1'
+  name: Paper Weather
+  title: Moss and Mainspring
+  titleHref: /title/moss-and-mainspring/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-09.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  nextHref: /chapter/moss-and-mainspring-2/
+- id: moss-and-mainspring-2
+  number: '2'
+  name: Small Repairs
+  title: Moss and Mainspring
+  titleHref: /title/moss-and-mainspring/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-07.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-05.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  prevHref: /chapter/moss-and-mainspring-1/
+  nextHref: /chapter/moss-and-mainspring-3/
+- id: moss-and-mainspring-3
+  number: '3'
+  name: Fog Bell
+  title: Moss and Mainspring
+  titleHref: /title/moss-and-mainspring/
+  group: Teacup Circle
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-11.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-04.svg
+  - number: '4'
+    src: /assets/pages/page-03.svg
+  - number: '5'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/moss-and-mainspring-2/
+  nextHref: /chapter/moss-and-mainspring-4/
+- id: moss-and-mainspring-4
+  number: '4'
+  name: Open Door
+  title: Moss and Mainspring
+  titleHref: /title/moss-and-mainspring/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-03.svg
+  - number: '2'
+    src: /assets/pages/page-04.svg
+  - number: '3'
+    src: /assets/pages/page-11.svg
+  - number: '4'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/moss-and-mainspring-3/
+  nextHref: /chapter/moss-and-mainspring-5/
+- id: moss-and-mainspring-5
+  number: '5'
+  name: Crossing
+  title: Moss and Mainspring
+  titleHref: /title/moss-and-mainspring/
+  group: Teacup Circle
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-10.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-05.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  - number: '5'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/moss-and-mainspring-4/
+  nextHref: /chapter/moss-and-mainspring-6/
+- id: moss-and-mainspring-6
+  number: '6'
+  name: The Long Way Round
+  title: Moss and Mainspring
+  titleHref: /title/moss-and-mainspring/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-07.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-06.svg
+  - number: '4'
+    src: /assets/pages/page-10.svg
+  prevHref: /chapter/moss-and-mainspring-5/
+- id: noodle-stand-at-the-end-of-line-nine-1
+  number: '1'
+  name: Warm Stones
+  title: Noodle Stand at the End of Line Nine
+  titleHref: /title/noodle-stand-at-the-end-of-line-nine/
+  group: Sixth Bell
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-10.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-08.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  - number: '5'
+    src: /assets/pages/page-09.svg
+  nextHref: /chapter/noodle-stand-at-the-end-of-line-nine-2/
+- id: noodle-stand-at-the-end-of-line-nine-2
+  number: '2'
+  name: Fog Bell
+  title: Noodle Stand at the End of Line Nine
+  titleHref: /title/noodle-stand-at-the-end-of-line-nine/
+  group: Night Ferry
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-12.svg
+  - number: '3'
+    src: /assets/pages/page-11.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  - number: '5'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/noodle-stand-at-the-end-of-line-nine-1/
+  nextHref: /chapter/noodle-stand-at-the-end-of-line-nine-3/
+- id: noodle-stand-at-the-end-of-line-nine-3
+  number: '3'
+  name: Paper Weather
+  title: Noodle Stand at the End of Line Nine
+  titleHref: /title/noodle-stand-at-the-end-of-line-nine/
+  group: Night Ferry
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-02.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-05.svg
+  - number: '4'
+    src: /assets/pages/page-08.svg
+  prevHref: /chapter/noodle-stand-at-the-end-of-line-nine-2/
+  nextHref: /chapter/noodle-stand-at-the-end-of-line-nine-4/
+- id: noodle-stand-at-the-end-of-line-nine-4
+  number: '4'
+  name: The Reply
+  title: Noodle Stand at the End of Line Nine
+  titleHref: /title/noodle-stand-at-the-end-of-line-nine/
+  group: Night Ferry
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-03.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-04.svg
+  - number: '5'
+    src: /assets/pages/page-06.svg
+  - number: '6'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/noodle-stand-at-the-end-of-line-nine-3/
+  nextHref: /chapter/noodle-stand-at-the-end-of-line-nine-5/
+- id: noodle-stand-at-the-end-of-line-nine-5
+  number: '5'
+  name: Uninvited
+  title: Noodle Stand at the End of Line Nine
+  titleHref: /title/noodle-stand-at-the-end-of-line-nine/
+  group: Night Ferry
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-09.svg
+  - number: '2'
+    src: /assets/pages/page-01.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  - number: '5'
+    src: /assets/pages/page-02.svg
+  - number: '6'
+    src: /assets/pages/page-06.svg
+  prevHref: /chapter/noodle-stand-at-the-end-of-line-nine-4/
+- id: glass-orchard-1
+  number: '1'
+  name: The Long Way Round
+  title: Glass Orchard
+  titleHref: /title/glass-orchard/
+  group: Sixth Bell
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-04.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-10.svg
+  - number: '4'
+    src: /assets/pages/page-01.svg
+  - number: '5'
+    src: /assets/pages/page-11.svg
+  nextHref: /chapter/glass-orchard-2/
+- id: glass-orchard-2
+  number: '2'
+  name: Small Repairs
+  title: Glass Orchard
+  titleHref: /title/glass-orchard/
+  group: Paper Heron
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-06.svg
+  - number: '2'
+    src: /assets/pages/page-11.svg
+  - number: '3'
+    src: /assets/pages/page-02.svg
+  - number: '4'
+    src: /assets/pages/page-10.svg
+  - number: '5'
+    src: /assets/pages/page-07.svg
+  - number: '6'
+    src: /assets/pages/page-08.svg
+  prevHref: /chapter/glass-orchard-1/
+  nextHref: /chapter/glass-orchard-3/
+- id: glass-orchard-3
+  number: '3'
+  name: Second Kettle
+  title: Glass Orchard
+  titleHref: /title/glass-orchard/
+  group: Paper Heron
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-04.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-03.svg
+  - number: '4'
+    src: /assets/pages/page-07.svg
+  - number: '5'
+    src: /assets/pages/page-06.svg
+  - number: '6'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/glass-orchard-2/
+  nextHref: /chapter/glass-orchard-4/
+- id: glass-orchard-4
+  number: '4'
+  name: Crossing
+  title: Glass Orchard
+  titleHref: /title/glass-orchard/
+  group: Paper Heron
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-07.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  - number: '5'
+    src: /assets/pages/page-03.svg
+  - number: '6'
+    src: /assets/pages/page-09.svg
+  prevHref: /chapter/glass-orchard-3/
+  nextHref: /chapter/glass-orchard-5/
+- id: glass-orchard-5
+  number: '5'
+  name: Lanterns
+  title: Glass Orchard
+  titleHref: /title/glass-orchard/
+  group: Paper Heron
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-10.svg
+  - number: '4'
+    src: /assets/pages/page-08.svg
+  prevHref: /chapter/glass-orchard-4/
+- id: sprocket-takes-the-bus-1
+  number: '1'
+  name: Uninvited
+  title: Sprocket Takes the Bus
+  titleHref: /title/sprocket-takes-the-bus/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-12.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-08.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  nextHref: /chapter/sprocket-takes-the-bus-2/
+- id: sprocket-takes-the-bus-2
+  number: '2'
+  name: Half a Map
+  title: Sprocket Takes the Bus
+  titleHref: /title/sprocket-takes-the-bus/
+  group: Sixth Bell
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-09.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  - number: '5'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/sprocket-takes-the-bus-1/
+  nextHref: /chapter/sprocket-takes-the-bus-3/
+- id: sprocket-takes-the-bus-3
+  number: '3'
+  name: An Honest Trade
+  title: Sprocket Takes the Bus
+  titleHref: /title/sprocket-takes-the-bus/
+  group: Sixth Bell
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-03.svg
+  - number: '2'
+    src: /assets/pages/page-10.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  - number: '5'
+    src: /assets/pages/page-09.svg
+  prevHref: /chapter/sprocket-takes-the-bus-2/
+  nextHref: /chapter/sprocket-takes-the-bus-4/
+- id: sprocket-takes-the-bus-4
+  number: '4'
+  name: Paper Weather
+  title: Sprocket Takes the Bus
+  titleHref: /title/sprocket-takes-the-bus/
+  group: Sixth Bell
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-10.svg
+  - number: '3'
+    src: /assets/pages/page-02.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  prevHref: /chapter/sprocket-takes-the-bus-3/
+- id: the-cartographers-second-map-1
+  number: '1'
+  name: Warm Stones
+  title: The Cartographer's Second Map
+  titleHref: /title/the-cartographers-second-map/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-11.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  - number: '5'
+    src: /assets/pages/page-04.svg
+  nextHref: /chapter/the-cartographers-second-map-2/
+- id: the-cartographers-second-map-2
+  number: '2'
+  name: Before the Rain
+  title: The Cartographer's Second Map
+  titleHref: /title/the-cartographers-second-map/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-09.svg
+  - number: '2'
+    src: /assets/pages/page-05.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-04.svg
+  - number: '5'
+    src: /assets/pages/page-08.svg
+  - number: '6'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/the-cartographers-second-map-1/
+  nextHref: /chapter/the-cartographers-second-map-3/
+- id: the-cartographers-second-map-3
+  number: '3'
+  name: Lanterns
+  title: The Cartographer's Second Map
+  titleHref: /title/the-cartographers-second-map/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-02.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-08.svg
+  - number: '4'
+    src: /assets/pages/page-06.svg
+  - number: '5'
+    src: /assets/pages/page-12.svg
+  prevHref: /chapter/the-cartographers-second-map-2/
+  nextHref: /chapter/the-cartographers-second-map-4/
+- id: the-cartographers-second-map-4
+  number: '4'
+  name: Counting Gulls
+  title: The Cartographer's Second Map
+  titleHref: /title/the-cartographers-second-map/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-04.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-02.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  - number: '5'
+    src: /assets/pages/page-05.svg
+  - number: '6'
+    src: /assets/pages/page-11.svg
+  prevHref: /chapter/the-cartographers-second-map-3/
+- id: kite-season-1
+  number: '1'
+  name: Fog Bell
+  title: Kite Season
+  titleHref: /title/kite-season/
+  group: Teacup Circle
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-02.svg
+  - number: '2'
+    src: /assets/pages/page-12.svg
+  - number: '3'
+    src: /assets/pages/page-04.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  - number: '5'
+    src: /assets/pages/page-09.svg
+  - number: '6'
+    src: /assets/pages/page-03.svg
+  nextHref: /chapter/kite-season-2/
+- id: kite-season-2
+  number: '2'
+  name: Loose Thread
+  title: Kite Season
+  titleHref: /title/kite-season/
+  group: Teacup Circle
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-05.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  - number: '5'
+    src: /assets/pages/page-07.svg
+  prevHref: /chapter/kite-season-1/
+  nextHref: /chapter/kite-season-3/
+- id: kite-season-3
+  number: '3'
+  name: Before the Rain
+  title: Kite Season
+  titleHref: /title/kite-season/
+  group: Teacup Circle
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-05.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-03.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  - number: '5'
+    src: /assets/pages/page-08.svg
+  - number: '6'
+    src: /assets/pages/page-06.svg
+  prevHref: /chapter/kite-season-2/
+  nextHref: /chapter/kite-season-4/
+- id: kite-season-4
+  number: '4'
+  name: Warm Stones
+  title: Kite Season
+  titleHref: /title/kite-season/
+  group: Teacup Circle
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-02.svg
+  - number: '2'
+    src: /assets/pages/page-05.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-03.svg
+  - number: '5'
+    src: /assets/pages/page-07.svg
+  prevHref: /chapter/kite-season-3/
+  nextHref: /chapter/kite-season-5/
+- id: kite-season-5
+  number: '5'
+  name: The Quiet Part
+  title: Kite Season
+  titleHref: /title/kite-season/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-05.svg
+  - number: '2'
+    src: /assets/pages/page-01.svg
+  - number: '3'
+    src: /assets/pages/page-02.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  prevHref: /chapter/kite-season-4/
+- id: barrow-hill-choir-1
+  number: '1'
+  name: The Quiet Part
+  title: Barrow Hill Choir
+  titleHref: /title/barrow-hill-choir/
+  group: Night Ferry
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-05.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-12.svg
+  nextHref: /chapter/barrow-hill-choir-2/
+- id: barrow-hill-choir-2
+  number: '2'
+  name: Spare Room
+  title: Barrow Hill Choir
+  titleHref: /title/barrow-hill-choir/
+  group: Night Ferry
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-12.svg
+  - number: '3'
+    src: /assets/pages/page-09.svg
+  - number: '4'
+    src: /assets/pages/page-10.svg
+  prevHref: /chapter/barrow-hill-choir-1/
+  nextHref: /chapter/barrow-hill-choir-3/
+- id: barrow-hill-choir-3
+  number: '3'
+  name: Before the Rain
+  title: Barrow Hill Choir
+  titleHref: /title/barrow-hill-choir/
+  group: Night Ferry
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-09.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-04.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  prevHref: /chapter/barrow-hill-choir-2/
+  nextHref: /chapter/barrow-hill-choir-4/
+- id: barrow-hill-choir-4
+  number: '4'
+  name: Open Door
+  title: Barrow Hill Choir
+  titleHref: /title/barrow-hill-choir/
+  group: Night Ferry
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-11.svg
+  - number: '2'
+    src: /assets/pages/page-12.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-08.svg
+  prevHref: /chapter/barrow-hill-choir-3/
+- id: salt-road-apothecary-1
+  number: '1'
+  name: Spare Room
+  title: Salt Road Apothecary
+  titleHref: /title/salt-road-apothecary/
+  group: Paper Heron
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-06.svg
+  - number: '2'
+    src: /assets/pages/page-04.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  - number: '5'
+    src: /assets/pages/page-11.svg
+  - number: '6'
+    src: /assets/pages/page-03.svg
+  nextHref: /chapter/salt-road-apothecary-2/
+- id: salt-road-apothecary-2
+  number: '2'
+  name: Low Tide
+  title: Salt Road Apothecary
+  titleHref: /title/salt-road-apothecary/
+  group: Night Ferry
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-06.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/salt-road-apothecary-1/
+  nextHref: /chapter/salt-road-apothecary-3/
+- id: salt-road-apothecary-3
+  number: '3'
+  name: Uninvited
+  title: Salt Road Apothecary
+  titleHref: /title/salt-road-apothecary/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-05.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-04.svg
+  - number: '4'
+    src: /assets/pages/page-10.svg
+  - number: '5'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/salt-road-apothecary-2/
+  nextHref: /chapter/salt-road-apothecary-4/
+- id: salt-road-apothecary-4
+  number: '4'
+  name: North Window
+  title: Salt Road Apothecary
+  titleHref: /title/salt-road-apothecary/
+  group: Paper Heron
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-05.svg
+  - number: '2'
+    src: /assets/pages/page-02.svg
+  - number: '3'
+    src: /assets/pages/page-03.svg
+  - number: '4'
+    src: /assets/pages/page-07.svg
+  prevHref: /chapter/salt-road-apothecary-3/
+  nextHref: /chapter/salt-road-apothecary-5/
+- id: salt-road-apothecary-5
+  number: '5'
+  name: Loose Thread
+  title: Salt Road Apothecary
+  titleHref: /title/salt-road-apothecary/
+  group: Paper Heron
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  - number: '5'
+    src: /assets/pages/page-09.svg
+  - number: '6'
+    src: /assets/pages/page-06.svg
+  prevHref: /chapter/salt-road-apothecary-4/
+- id: umbrella-registry-1
+  number: '1'
+  name: Paper Weather
+  title: The Umbrella Registry
+  titleHref: /title/umbrella-registry/
+  group: Sixth Bell
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-11.svg
+  - number: '2'
+    src: /assets/pages/page-10.svg
+  - number: '3'
+    src: /assets/pages/page-04.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  nextHref: /chapter/umbrella-registry-2/
+- id: umbrella-registry-2
+  number: '2'
+  name: Before the Rain
+  title: The Umbrella Registry
+  titleHref: /title/umbrella-registry/
+  group: Sixth Bell
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-06.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/umbrella-registry-1/
+  nextHref: /chapter/umbrella-registry-3/
+- id: umbrella-registry-3
+  number: '3'
+  name: Tally Marks
+  title: The Umbrella Registry
+  titleHref: /title/umbrella-registry/
+  group: Sixth Bell
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-10.svg
+  - number: '5'
+    src: /assets/pages/page-04.svg
+  prevHref: /chapter/umbrella-registry-2/
+- id: comet-gardeners-1
+  number: '1'
+  name: Crossing
+  title: Comet Gardeners
+  titleHref: /title/comet-gardeners/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-11.svg
+  - number: '2'
+    src: /assets/pages/page-12.svg
+  - number: '3'
+    src: /assets/pages/page-04.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  - number: '5'
+    src: /assets/pages/page-03.svg
+  - number: '6'
+    src: /assets/pages/page-08.svg
+  nextHref: /chapter/comet-gardeners-2/
+- id: comet-gardeners-2
+  number: '2'
+  name: Open Door
+  title: Comet Gardeners
+  titleHref: /title/comet-gardeners/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-11.svg
+  - number: '2'
+    src: /assets/pages/page-05.svg
+  - number: '3'
+    src: /assets/pages/page-10.svg
+  - number: '4'
+    src: /assets/pages/page-03.svg
+  - number: '5'
+    src: /assets/pages/page-01.svg
+  prevHref: /chapter/comet-gardeners-1/
+  nextHref: /chapter/comet-gardeners-3/
+- id: comet-gardeners-3
+  number: '3'
+  name: The Quiet Part
+  title: Comet Gardeners
+  titleHref: /title/comet-gardeners/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-05.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  - number: '5'
+    src: /assets/pages/page-04.svg
+  prevHref: /chapter/comet-gardeners-2/
+  nextHref: /chapter/comet-gardeners-4/
+- id: comet-gardeners-4
+  number: '4'
+  name: A Borrowed Key
+  title: Comet Gardeners
+  titleHref: /title/comet-gardeners/
+  group: Lamplighter Scans
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-05.svg
+  - number: '3'
+    src: /assets/pages/page-09.svg
+  - number: '4'
+    src: /assets/pages/page-11.svg
+  - number: '5'
+    src: /assets/pages/page-12.svg
+  - number: '6'
+    src: /assets/pages/page-04.svg
+  prevHref: /chapter/comet-gardeners-3/
+- id: fox-at-the-ferry-1
+  number: '1'
+  name: Second Kettle
+  title: The Fox at the Ferry
+  titleHref: /title/fox-at-the-ferry/
+  group: Teacup Circle
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-01.svg
+  - number: '4'
+    src: /assets/pages/page-03.svg
+  - number: '5'
+    src: /assets/pages/page-10.svg
+  nextHref: /chapter/fox-at-the-ferry-2/
+- id: fox-at-the-ferry-2
+  number: '2'
+  name: Counting Gulls
+  title: The Fox at the Ferry
+  titleHref: /title/fox-at-the-ferry/
+  group: Lamplighter Scans
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-11.svg
+  - number: '2'
+    src: /assets/pages/page-08.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  - number: '5'
+    src: /assets/pages/page-03.svg
+  prevHref: /chapter/fox-at-the-ferry-1/
+  nextHref: /chapter/fox-at-the-ferry-3/
+- id: fox-at-the-ferry-3
+  number: '3'
+  name: North Window
+  title: The Fox at the Ferry
+  titleHref: /title/fox-at-the-ferry/
+  group: Paper Heron
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-06.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  - number: '5'
+    src: /assets/pages/page-10.svg
+  prevHref: /chapter/fox-at-the-ferry-2/
+  nextHref: /chapter/fox-at-the-ferry-4/
+- id: fox-at-the-ferry-4
+  number: '4'
+  name: Small Repairs
+  title: The Fox at the Ferry
+  titleHref: /title/fox-at-the-ferry/
+  group: Teacup Circle
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-06.svg
+  - number: '2'
+    src: /assets/pages/page-12.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-02.svg
+  prevHref: /chapter/fox-at-the-ferry-3/
+- id: night-shift-at-the-aquarium-1
+  number: '1'
+  name: The Reply
+  title: Night Shift at the Aquarium
+  titleHref: /title/night-shift-at-the-aquarium/
+  group: Teacup Circle
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-07.svg
+  - number: '2'
+    src: /assets/pages/page-09.svg
+  - number: '3'
+    src: /assets/pages/page-06.svg
+  - number: '4'
+    src: /assets/pages/page-04.svg
+  - number: '5'
+    src: /assets/pages/page-10.svg
+  nextHref: /chapter/night-shift-at-the-aquarium-2/
+- id: night-shift-at-the-aquarium-2
+  number: '2'
+  name: Paper Weather
+  title: Night Shift at the Aquarium
+  titleHref: /title/night-shift-at-the-aquarium/
+  group: Night Ferry
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-01.svg
+  - number: '2'
+    src: /assets/pages/page-11.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  - number: '5'
+    src: /assets/pages/page-04.svg
+  prevHref: /chapter/night-shift-at-the-aquarium-1/
+  nextHref: /chapter/night-shift-at-the-aquarium-3/
+- id: night-shift-at-the-aquarium-3
+  number: '3'
+  name: Small Repairs
+  title: Night Shift at the Aquarium
+  titleHref: /title/night-shift-at-the-aquarium/
+  group: Night Ferry
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-02.svg
+  - number: '2'
+    src: /assets/pages/page-01.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-08.svg
+  - number: '5'
+    src: /assets/pages/page-03.svg
+  - number: '6'
+    src: /assets/pages/page-06.svg
+  prevHref: /chapter/night-shift-at-the-aquarium-2/
+- id: tin-crown-bakery-1
+  number: '1'
+  name: Crossing
+  title: The Tin Crown Bakery
+  titleHref: /title/tin-crown-bakery/
+  group: Paper Heron
+  pageCount: '5'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-08.svg
+  - number: '2'
+    src: /assets/pages/page-07.svg
+  - number: '3'
+    src: /assets/pages/page-03.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  - number: '5'
+    src: /assets/pages/page-04.svg
+  nextHref: /chapter/tin-crown-bakery-2/
+- id: tin-crown-bakery-2
+  number: '2'
+  name: Half a Map
+  title: The Tin Crown Bakery
+  titleHref: /title/tin-crown-bakery/
+  group: Paper Heron
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-02.svg
+  - number: '2'
+    src: /assets/pages/page-03.svg
+  - number: '3'
+    src: /assets/pages/page-06.svg
+  - number: '4'
+    src: /assets/pages/page-09.svg
+  prevHref: /chapter/tin-crown-bakery-1/
+  nextHref: /chapter/tin-crown-bakery-3/
+- id: tin-crown-bakery-3
+  number: '3'
+  name: Small Repairs
+  title: The Tin Crown Bakery
+  titleHref: /title/tin-crown-bakery/
+  group: Paper Heron
+  pageCount: '4'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-06.svg
+  - number: '2'
+    src: /assets/pages/page-04.svg
+  - number: '3'
+    src: /assets/pages/page-12.svg
+  - number: '4'
+    src: /assets/pages/page-05.svg
+  prevHref: /chapter/tin-crown-bakery-2/
+  nextHref: /chapter/tin-crown-bakery-4/
+- id: tin-crown-bakery-4
+  number: '4'
+  name: Spare Room
+  title: The Tin Crown Bakery
+  titleHref: /title/tin-crown-bakery/
+  group: Paper Heron
+  pageCount: '6'
+  pages:
+  - number: '1'
+    src: /assets/pages/page-04.svg
+  - number: '2'
+    src: /assets/pages/page-01.svg
+  - number: '3'
+    src: /assets/pages/page-07.svg
+  - number: '4'
+    src: /assets/pages/page-10.svg
+  - number: '5'
+    src: /assets/pages/page-09.svg
+  - number: '6'
+    src: /assets/pages/page-06.svg
+  prevHref: /chapter/tin-crown-bakery-3/

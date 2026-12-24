@@ -1,0 +1,10 @@
+$style: styles/chipBar.scss
+$inputs:
+  label: string
+$root:
+  div:
+    class: chipBar
+    role: group
+    ariaLabel: ${label}
+    $content:
+      - $slot: chips

@@ -235,3 +235,112 @@ func TestWatchRunsPreprocessorHooks(t *testing.T) {
 	h.write("scripts/helper.ts", "export const b = 3\n")
 	h.waitReload()
 }
+
+func TestRunAllWatchesSeveralProjects(t *testing.T) {
+	parent := t.TempDir()
+	for _, name := range []string{"alpha", "beta"} {
+		for rel, content := range map[string]string{"index.yaml": page(name), "components/c.comp.yaml": comp} {
+			full := filepath.Join(parent, name, filepath.FromSlash(rel))
+			os.MkdirAll(filepath.Dir(full), 0o755)
+			os.WriteFile(full, []byte(content), 0o644)
+		}
+	}
+	os.MkdirAll(filepath.Join(parent, "notes"), 0o755) // not a Project: ignored
+
+	roots, err := Projects(parent)
+	if err != nil || len(roots) != 2 || filepath.Base(roots[0]) != "alpha" || filepath.Base(roots[1]) != "beta" {
+		t.Fatalf("Projects(parent) = %v, %v", roots, err)
+	}
+	if one, _ := Projects(roots[0]); len(one) != 1 || one[0] != roots[0] {
+		t.Fatalf("a Project stands for itself, got %v", one)
+	}
+	if _, err := Projects(filepath.Join(parent, "notes")); err == nil {
+		t.Fatal("a folder with no Project should be an error")
+	}
+
+	out := &syncBuffer{}
+	ctx, cancel := context.WithCancel(context.Background())
+	urls := make(chan string, 2)
+	done := make(chan error, 1)
+	go func() {
+		done <- RunAll(ctx, roots, Options{Out: out, Interval: 40 * time.Millisecond, OnReady: func(u string) { urls <- u }})
+	}()
+	defer func() {
+		cancel()
+		<-done
+	}()
+	seen := map[string]bool{}
+	for range roots {
+		select {
+		case u := <-urls:
+			resp, err := http.Get(u + "/")
+			if err != nil {
+				t.Fatal(err)
+			}
+			body, _ := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			for _, name := range []string{"alpha", "beta"} {
+				if strings.Contains(string(body), "<h1>"+name+"</h1>") {
+					seen[name] = true
+				}
+			}
+		case <-time.After(20 * time.Second):
+			t.Fatalf("not every Project started\n%s", out.String())
+		}
+	}
+	if !seen["alpha"] || !seen["beta"] {
+		t.Fatalf("each Project should be served on its own address, saw %v", seen)
+	}
+	for _, want := range []string{"[alpha] serving", "[beta] serving", "[alpha] [", "[beta] ["} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("output is missing %q\n%s", want, out.String())
+		}
+	}
+}
+
+func TestProjectsGoStylePattern(t *testing.T) {
+	root := t.TempDir()
+	mk := func(rel string) {
+		full := filepath.Join(root, filepath.FromSlash(rel))
+		os.MkdirAll(filepath.Dir(full), 0o755)
+		os.WriteFile(full, []byte("x"), 0o644)
+	}
+	mk("sites/a/index.yaml")
+	mk("sites/group/b/index.yaml")
+	mk("sites/group/deeper/still/c/index.yaml")
+	mk("sites/a/pages/sub/other.txt")
+	mk("sites/a/dist/index.yaml")   // output: never a Project
+	mk("sites/.cache/x/index.yaml") // hidden: skipped
+	mk("sites/node_modules/y/index.yaml")
+
+	rel := func(paths []string) string {
+		var out []string
+		for _, p := range paths {
+			r, _ := filepath.Rel(root, p)
+			out = append(out, filepath.ToSlash(r))
+		}
+		return strings.Join(out, " ")
+	}
+	sites := filepath.Join(root, "sites")
+
+	// Plain folder: Projects directly inside only.
+	direct, err := Projects(sites)
+	if err != nil || rel(direct) != "sites/a" {
+		t.Errorf("Projects(sites) = %q, %v", rel(direct), err)
+	}
+	// Go form: every Project at any depth.
+	for _, pattern := range []string{sites + "/...", sites + `\...`} {
+		all, err := Projects(pattern)
+		if err != nil || rel(all) != "sites/a sites/group/b sites/group/deeper/still/c" {
+			t.Errorf("Projects(%q) = %q, %v", pattern, rel(all), err)
+		}
+	}
+	// On a Project itself, the pattern is that Project.
+	one, err := Projects(filepath.Join(sites, "a") + "/...")
+	if err != nil || rel(one) != "sites/a" {
+		t.Errorf("pattern on a Project = %q, %v", rel(one), err)
+	}
+	if _, err := Projects(filepath.Join(root, "sites", "a", "pages") + "/..."); err == nil {
+		t.Error("a pattern that matches no Project should be an error")
+	}
+}

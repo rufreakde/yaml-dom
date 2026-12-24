@@ -1,0 +1,22 @@
+# Previous and next chapter. A missing neighbour is shown as inactive text.
+$style: styles/chapterSwitch.scss
+$inputs:
+  prevHref: { type: string, optional: true }
+  nextHref: { type: string, optional: true }
+  titleHref: string
+$root:
+  nav:
+    class: chapterSwitch
+    ariaLabel: Chapters
+    $content:
+      - $if: ${prevHref}
+        $content:
+          - a: { href: "${prevHref}", rel: prev, dataPrevChapter: "", $content: ["← Previous"] }
+        $else:
+          - span: { ariaDisabled: "true", $content: [First chapter] }
+      - a: { href: "${titleHref}", $content: [All chapters] }
+      - $if: ${nextHref}
+        $content:
+          - a: { href: "${nextHref}", rel: next, dataNextChapter: "", $content: ["Next →"] }
+        $else:
+          - span: { ariaDisabled: "true", $content: [Latest chapter] }

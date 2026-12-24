@@ -1,0 +1,10 @@
+$style: styles/footerColumn.scss
+$inputs:
+  heading: string
+$root:
+  div:
+    class: footerColumn
+    $content:
+      - h2: ${heading}
+      - ul:
+          - $slot: links

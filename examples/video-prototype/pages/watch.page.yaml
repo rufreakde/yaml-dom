@@ -1,0 +1,22 @@
+# One Document per video → dist/watch/<slug>/index.html
+$import:
+  videos: data/watch.query.yaml
+  shell: features/shell.feature.yaml
+  watchView: features/watchView.feature.yaml
+
+$each: video in ${videos}
+$path: watch/${video.slug}
+
+$head:
+  title: ${video.title} · ${state.brand}
+  meta:
+    description: ${video.description}
+
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - watchView:
+                video: ${video}

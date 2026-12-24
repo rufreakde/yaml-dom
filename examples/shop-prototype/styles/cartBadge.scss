@@ -1,1 +1,23 @@
-.cartBadge__count { background: var(--color-brand); color: white; border-radius: 1rem; padding: 0 .5rem; }
+@use "base" as *;
+:scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  border: 1.5px solid var(--color-brand);
+  border-radius: 999px;
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+:scope:hover { background: var(--color-brand); color: #fff; }
+.cartBadge__count {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  text-align: center;
+}

@@ -1,0 +1,19 @@
+$style: styles/appFrame.scss
+$script: scripts/appFrame.js
+$root:
+  div:
+    class: appFrame
+    dataFrame: ""
+    $content:
+      - $slot: header
+      - div:
+          class: appFrame__body
+          $content:
+            - div:
+                class: appFrame__side
+                id: side-nav
+                $content:
+                  - $slot: side
+            - main:
+                $content:
+                  - $slot: main

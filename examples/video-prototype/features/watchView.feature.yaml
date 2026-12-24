@@ -1,0 +1,53 @@
+$import:
+  watchLayout: components/watchLayout.comp.yaml
+  videoPlayer: components/videoPlayer.comp.yaml
+  channelOwner: components/channelOwner.comp.yaml
+  subscribeButton: components/subscribeButton.comp.yaml
+  videoActions: components/videoActions.comp.yaml
+  videoDescription: components/videoDescription.comp.yaml
+  comments: features/comments.feature.yaml
+  upNext: features/upNext.feature.yaml
+$inputs:
+  video: map
+$content:
+  - watchLayout:
+      $slots:
+        player:
+          - videoPlayer:
+              slug: ${video.slug}
+              title: ${video.title}
+              badge: ${video.badge}
+        owner:
+          - channelOwner:
+              slug: ${video.channel}
+              name: ${video.channelName}
+              subscribers: ${video.subscribers}
+              $slots:
+                action:
+                  - subscribeButton:
+                      channel: ${video.channel}
+                      name: ${video.channelName}
+                      pressed: ${video.subscribed}
+                      label: ${video.subscribeLabel}
+        actions:
+          - videoActions:
+              slug: ${video.slug}
+              likes: ${video.likes}
+              likesLabel: ${video.likesLabel}
+              dislikes: ${video.dislikes}
+              dislikesLabel: ${video.dislikesLabel}
+        details:
+          - videoDescription:
+              viewsLabel: ${video.viewsLabel}
+              published: ${video.published}
+              dateLabel: ${video.dateLabel}
+              tag1: ${video.tag1}
+              tag2: ${video.tag2}
+              tag3: ${video.tag3}
+              text: ${video.description}
+          - comments:
+              video: ${video}
+        upNext:
+          - upNext:
+              current: ${video.slug}
+              topic: ${video.topic}

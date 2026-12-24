@@ -1,0 +1,4 @@
+@use "base" as *;
+:scope { @include box; margin: 0; scroll-margin-top: 0.5rem; }
+:scope[hidden] { display: none; }
+img { display: block; width: 100%; height: auto; }

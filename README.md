@@ -1,0 +1,188 @@
+# yamldom
+
+**Write web pages as YAML. Get plain HTML5.**
+
+yamldom is an authoring format and a compiler. You describe a site as small YAML files with one job each; `yamldom build` turns them into static HTML, one scoped stylesheet and your scripts. Nothing of yamldom runs in the browser.
+
+```yaml
+# index.yaml
+$import:
+  hero: components/hero.comp.yaml
+  productGrid: features/productGrid.feature.yaml
+  products: data/products.query.yaml
+
+$head:
+  title: Fjord Goods
+  lang: en
+
+$body:
+  - hero:
+      title: Simple things for the home
+  - productGrid:
+      products: ${products}
+```
+
+```yaml
+# components/hero.comp.yaml
+$style: styles/hero.scss
+$inputs:
+  title: string
+$root:
+  section:
+    class: hero
+    $content:
+      - h1: ${title}
+      - $slot: actions
+```
+
+> **Status: early.** The format and the compiler work and are tested, and four example sites build with them, but nothing has been released, the format can still change, and SVG and MathML are not supported yet. See [What is not there yet](#what-is-not-there-yet).
+
+## Why
+
+- **Readable.** A page file is an outline of the page: which parts, in which order, with which data. The markup lives one layer down.
+- **Strict layers.** Elements only in Components. Components never use other Components; they leave named Slots. Features compose Components. The Index and Pages compose both. A shortcut across layers is a build error, so a project stays navigable as it grows.
+- **Checked HTML.** Every element, attribute, value and nesting is checked against a Spec. A misspelled attribute or a `div` inside a `p` fails the build with a file and a line, where a browser would stay silent.
+- **No global styles.** Each Component owns one stylesheet, scoped to it by the compiler, so `img { … }` in one Component can never reach another. Design tokens are the only document-wide styling.
+- **Build-time only.** Inputs, loops, conditions and shared state are resolved when you build. The output is static HTML you can host anywhere.
+- **Round trip.** HTML built by yamldom can be turned back into its source outline, and plain HTML can be imported as a starting point.
+
+## Install
+
+You need [Go](https://go.dev/dl/) 1.26 or newer. From a clone of this repository:
+
+```
+go install ./cmd/yamldom
+```
+
+That puts `yamldom` in your Go bin folder (`go env GOPATH`/bin), which must be on your `PATH`.
+
+Optional tools, used only if a project asks for them: `sass` for `.scss` stylesheets, `esbuild` for `.ts` scripts, `git` for remote Packages.
+
+## Quick start
+
+```
+yamldom init my-site
+cd my-site
+yamldom watch
+```
+
+Open `http://localhost:8000`. Edit `index.yaml` or `components/hello.comp.yaml` and the page reloads. A mistake is printed with its file and line, and the last good build stays up.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `yamldom init [dir]` | Writes a new Project with every default spelled out |
+| `yamldom init <git-url[@version]> [dir]` | Copies an existing Project as a starting point |
+| `yamldom build [--release] [dir]` | Compiles into `dist/`. `--release` leaves out the metadata used for the round trip |
+| `yamldom watch [--port N] [dir ...]` | Serves `dist/`, rebuilds on every change and reloads the browser. Give several Projects to watch them all, one port each: a folder stands for the Projects directly inside it, and `dir/...` for every Project below it |
+| `yamldom check [dir]` | Validates everything and writes nothing |
+| `yamldom import <file.html> [dir]` | Turns HTML into yamldom |
+
+## How a project is laid out
+
+```
+index.yaml              the home page, plus what every page shares
+yamldom.config.yaml     depth limit, name mapping, preprocessor commands
+components/             *.comp.yaml     Elements and Slots
+features/               *.feature.yaml  Components and Features
+pages/                  *.page.yaml     further pages; one file can produce many
+data/                   *.data.yaml     plain values
+                        *.query.yaml    rows from a local SQLite database
+specs/                  *.spec.yaml     definitions of custom elements
+styles/  scripts/       one stylesheet per Component; CSS, SCSS, JS, TS
+assets/                 copied to dist/ as they are
+```
+
+The suffix says what a file is and the folder says where to find it; the compiler enforces both.
+
+A few things you will meet in the first hour:
+
+- **Reserved keywords start with `$`** (`$import`, `$inputs`, `$root`, `$content`, `$slot`, `$slots`, `$if`, `$each`, `$state`, `$head`, `$body`). Everything else is yours.
+- **`${name}`** inserts an Input, a loop item, imported data, or `${state.name}`. A value that is exactly one `${…}` keeps its type, so lists and numbers pass through.
+- **`$if` tests only whether a value is present.** There are no comparisons, operators or formatting. Anything that needs one comes from the data, ready made.
+- **Missing is a value.** An optional Input that is not passed, a field a data row does not have, or a SQL `NULL` simply skips the attribute or the `$if` branch that uses it.
+- **Packages** are folders with an `exports.yaml`, imported as `ui: ../uikit` or `ui: https://…/uikit@v1.2.0` and used as `ui.button`. A remote import is pinned by a hash that `build` writes onto the import line. There is no lock file.
+
+The full format is in [SPEC.md](SPEC.md). The vocabulary is in [GLOSSARY.md](GLOSSARY.md), and the reasoning behind the less obvious decisions in [docs/adr/](docs/adr/).
+
+## Examples
+
+Each example is a complete site with invented content and a README that records what the format handled well and where it struggled.
+
+| Example | What it shows |
+|---|---|
+| [shop-prototype](examples/shop-prototype/) | A small shop: pages, a looped product page, data from SQLite, SCSS |
+| [deals-prototype](examples/deals-prototype/) | A busy deals page: filter sidebar, live search, countdowns, 16 generated pages |
+| [video-prototype](examples/video-prototype/) | A video site: home grid and a watch page per video |
+| [manga-prototype](examples/manga-prototype/) | A reading site: home, a page per title, a chapter reader |
+
+Watch them all at once, either way:
+
+```
+yamldom watch examples
+yamldom watch ./examples/...
+```
+
+## Previews
+
+The home page of each example, exactly as `yamldom build` produces it. Click a name to open its picture.
+
+<details open>
+<summary><strong>shop-prototype</strong> · a small shop</summary>
+
+[![The shop example's home page](examples/shop-prototype/assets/preview.png)](examples/shop-prototype/)
+
+</details>
+
+<details>
+<summary><strong>deals-prototype</strong> · a deals page with filters</summary>
+
+[![The deals example's home page](examples/deals-prototype/assets/preview.png)](examples/deals-prototype/)
+
+</details>
+
+<details>
+<summary><strong>video-prototype</strong> · a video site</summary>
+
+[![The video example's home page](examples/video-prototype/assets/preview.png)](examples/video-prototype/)
+
+</details>
+
+<details>
+<summary><strong>manga-prototype</strong> · a reading site</summary>
+
+[![The manga example's home page](examples/manga-prototype/assets/preview.png)](examples/manga-prototype/)
+
+</details>
+
+## What is not there yet
+
+- **SVG and MathML.** Inline SVG breaks on attributes such as `viewBox`. Use `.svg` files through `img` for now.
+- **A release.** There are no binaries and no version tags; install from source.
+- **Verified element Specs.** The 112 HTML5 Specs in [internal/stdlib/html5/specs/](internal/stdlib/html5/specs/) were written from knowledge of the standard and have not been checked against it line by line. Expect a missing or wrong attribute here and there; each is a one-line fix in a YAML file.
+- **Things left out on purpose:** comparisons and operators in `$if`, value formatting, raw HTML injection, global stylesheets, and state that changes in the browser.
+
+## Contributing
+
+Issues and pull requests are welcome. Good first contributions:
+
+- Correct a Spec in `internal/stdlib/html5/specs/`. These are plain YAML and need no Go.
+- Report markup the compiler wrongly rejects or wrongly accepts, with the smallest example that shows it.
+- Add an example site and write down where the format got in your way.
+
+Before you send a change:
+
+```
+gofmt -l internal cmd
+go vet ./...
+go test ./...
+```
+
+A change to the format belongs in `SPEC.md` in the same pull request, and a decision that is hard to reverse, surprising, and the result of a real trade-off gets a short record in `docs/adr/`.
+
+The code is in four packages: `internal/compiler` (loading, expansion, checks, output), `internal/importer` (HTML to yamldom), `internal/watch` (the development server) and `internal/stdlib` (the embedded Specs). The tests in each are the best description of the behaviour: every one writes a tiny project and states what must come out.
+
+## Licence
+
+[MIT](LICENSE).

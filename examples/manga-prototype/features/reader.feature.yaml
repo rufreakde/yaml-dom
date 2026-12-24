@@ -1,0 +1,39 @@
+$import:
+  readerFrame: components/readerFrame.comp.yaml
+  readerHeader: components/readerHeader.comp.yaml
+  chapterSwitch: components/chapterSwitch.comp.yaml
+  readerPages: components/readerPages.comp.yaml
+  readerPage: components/readerPage.comp.yaml
+$inputs:
+  chapter: map
+$content:
+  - readerFrame:
+      $slots:
+        header:
+          - readerHeader:
+              title: ${chapter.title}
+              titleHref: ${chapter.titleHref}
+              number: ${chapter.number}
+              name: ${chapter.name}
+              group: ${chapter.group}
+              $slots:
+                nav:
+                  - chapterSwitch:
+                      prevHref: ${chapter.prevHref}
+                      nextHref: ${chapter.nextHref}
+                      titleHref: ${chapter.titleHref}
+        main:
+          - readerPages:
+              pageCount: ${chapter.pageCount}
+              $slots:
+                pages:
+                  - $each: page in ${chapter.pages}
+                    $key: page.number
+                    $content:
+                      - readerPage:
+                          src: ${page.src}
+                          number: ${page.number}
+          - chapterSwitch:
+              prevHref: ${chapter.prevHref}
+              nextHref: ${chapter.nextHref}
+              titleHref: ${chapter.titleHref}

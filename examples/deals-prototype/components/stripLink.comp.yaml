@@ -1,0 +1,12 @@
+$style: styles/stripLink.scss
+$inputs:
+  label: string
+  href: string
+  current: { type: string, optional: true }
+$root:
+  a:
+    class: stripLink
+    href: ${href}
+    ariaCurrent: ${current}
+    $content:
+      - ${label}

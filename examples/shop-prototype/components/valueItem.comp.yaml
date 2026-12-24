@@ -1,0 +1,10 @@
+$style: styles/valueItem.scss
+$inputs:
+  title: string
+  text: string
+$root:
+  li:
+    class: valueItem
+    $content:
+      - strong: ${title}
+      - span: ${text}

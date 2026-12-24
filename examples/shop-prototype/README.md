@@ -1,8 +1,14 @@
-# PROTOTYPE: sample online shop
+# Sample online shop
 
-Throwaway. It exists to answer one question: **how does the yamldom format in [SPEC.md](../../SPEC.md) hold up on something larger than a snippet?** There is no compiler; nothing here runs. Every `.yaml` file parses as plain YAML.
+![The home page of this example](assets/preview.png)
 
-This is the third version. The first exposed ten gaps in the spec and the second six more; all are now settled in the spec.
+A small shop, "Fjord Goods", and the first project written in yamldom. It began as a paper exercise to test the format in [SPEC.md](../../SPEC.md) before a compiler existed, and its findings shaped the spec; the history is below. It now builds and runs:
+
+```
+yamldom watch examples/shop-prototype
+```
+
+Everything in it is invented, including the pictures, which are drawn as SVG.
 
 ## What is here
 
@@ -12,15 +18,19 @@ pages/cart.page.yaml       the cart
 pages/product.page.yaml    one Document per product, looped over the catalogue
 data/                      the catalogue (a SQLite database read through products.query.yaml,
                            rebuilt from shop.seed.sql) and a sample cart (plain YAML)
-components/                15 Components
+components/                18 Components
 features/                  6 Features, including the page frame (shell)
 styles/  scripts/          one stylesheet per Component; three scripts
-dist.expected.html         hand-written: what `yamldom build` should emit for index.yaml
+assets/                    the hero and product pictures
 ```
 
-Read in this order: `index.yaml`, `pages/product.page.yaml`, `features/shell.feature.yaml`, `features/productGrid.feature.yaml`, `components/productCard.comp.yaml`, then `dist.expected.html`.
+Read in this order: `index.yaml`, `pages/product.page.yaml`, `features/shell.feature.yaml`, `features/productGrid.feature.yaml`, `components/productCard.comp.yaml`.
 
-## What the rebuild confirmed
+The three scripts are TypeScript and need `esbuild` on the PATH; without it the build skips them with a warning and the page still works, minus the cart counter.
+
+## History: what the first rebuilds settled
+
+### What the first rebuild confirmed
 
 | Gap in version 1 | Now |
 |---|---|
@@ -33,7 +43,7 @@ Read in this order: `index.yaml`, `pages/product.page.yaml`, `features/shell.fea
 | One stylesheet shared by two Components | One file each, sharing a mixin through the preprocessor. |
 | Inputs passed down just to reach a Component | Features read `${state.…}` directly; `topBar` and `pageFooter` lost most of their Inputs. |
 
-## Settled by the second rebuild
+### Settled by the second rebuild
 
 | Gap in version 2 | Now |
 |---|---|
@@ -43,7 +53,7 @@ Read in this order: `index.yaml`, `pages/product.page.yaml`, `features/shell.fea
 | Passing on a missing value | A field absent from the data passes as a missing Input. |
 | Unused-file warning on Sass partials | The warning covers only `.yaml` files. |
 
-## Accepted costs
+### Accepted costs
 
 - Marking the current page takes one optional Input per link (`shopCurrent`, `cartCurrent`), because nothing compares a link with the page being built.
 - Nesting is deep in `productGrid.feature.yaml`. This is the layer split working as designed.

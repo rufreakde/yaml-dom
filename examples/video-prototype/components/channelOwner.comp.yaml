@@ -1,0 +1,22 @@
+$style: styles/channelOwner.scss
+$inputs:
+  slug: string
+  name: string
+  subscribers: string
+$root:
+  div:
+    class: channelOwner
+    $content:
+      - a:
+          href: /channel/${slug}/
+          $content:
+            - img:
+                src: /assets/avatars/${slug}.svg
+                alt: ""
+                width: 44
+                height: 44
+            - span:
+                $content:
+                  - strong: ${name}
+                  - small: ${subscribers} subscribers
+      - $slot: action

@@ -1,0 +1,87 @@
+$style: styles/dealCard.scss
+$script: scripts/countdown.js
+$inputs:
+  title: string
+  href: string
+  image: string
+  department: string
+  price: string
+  was: string
+  priceValue: number
+  discount: number
+  rating: number
+  reviews: number
+  claimed: number
+  hoursLeft: number
+  label: string
+$root:
+  article:
+    class: dealCard
+    dataDepartment: ${department}
+    dataDiscount: ${discount}
+    dataPrice: ${priceValue}
+    dataRating: ${rating}
+    dataTitle: ${title}
+    $content:
+      - a:
+          class: dealCard__media
+          href: ${href}
+          tabindex: -1
+          ariaHidden: "true"
+          $content:
+            - img:
+                src: ${image}
+                alt: ""
+                width: 240
+                height: 240
+                loading: lazy
+      - div:
+          class: dealCard__flags
+          $content:
+            - span:
+                class: dealCard__discount
+                $content:
+                  - "-${discount}%"
+            - span:
+                class: dealCard__label
+                $content:
+                  - ${label}
+      - p:
+          class: dealCard__price
+          $content:
+            - span:
+                class: dealCard__now
+                $content:
+                  - "€${price}"
+            - " "
+            - s: "€${was}"
+      - h2:
+          - a:
+              href: ${href}
+              $content:
+                - ${title}
+      - div:
+          class: dealCard__rating
+          $content:
+            - span:
+                class: dealCard__stars
+                role: img
+                ariaLabel: "${rating} out of 5 stars"
+                style: "--rating: ${rating}"
+            - span: "(${reviews})"
+      - div:
+          class: dealCard__claimed
+          $content:
+            - progress:
+                value: ${claimed}
+                max: 100
+                ariaLabel: Share of this deal already claimed
+            - span: "${claimed}% claimed"
+      - p:
+          class: dealCard__timer
+          $content:
+            - "Ends in "
+            - time:
+                dataHoursLeft: ${hoursLeft}
+                $content:
+                  - "${hoursLeft} h"

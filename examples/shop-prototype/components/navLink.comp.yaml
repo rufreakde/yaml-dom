@@ -1,3 +1,4 @@
+$style: styles/navLink.scss
 $inputs:
   label: string
   href: string

@@ -1,0 +1,27 @@
+$style: styles/videoPlayer.scss
+$script: scripts/videoPlayer.js
+$inputs:
+  slug: string
+  title: string
+  badge: { type: string, optional: true }
+$root:
+  div:
+    class: videoPlayer
+    dataWatching: ${slug}
+    $content:
+      - video:
+          controls: true
+          preload: none
+          poster: /assets/thumbs/${slug}.svg
+          width: 1280
+          height: 720
+          ariaLabel: ${title}
+          $content:
+            - This prototype has no video files.
+      - h1:
+          $content:
+            - ${title}
+            - $if: ${badge}
+              $content:
+                - " "
+                - span: ${badge}

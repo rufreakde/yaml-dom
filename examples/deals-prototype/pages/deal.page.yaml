@@ -1,0 +1,30 @@
+# One Document per deal → dist/deals/<slug>/index.html
+$import:
+  deals: data/deals.query.yaml
+  shell: features/shell.feature.yaml
+  dealDetail: components/dealDetail.comp.yaml
+
+$each: deal in ${deals}
+$path: deals/${deal.slug}
+
+$head:
+  title: ${deal.title} · ${state.brand}
+  meta:
+    description: ${deal.description}
+
+$body:
+  style: "margin: 0"
+  $content:
+    - shell:
+        $slots:
+          main:
+            - dealDetail:
+                slug: ${deal.slug}
+                title: ${deal.title}
+                image: /assets/products/${deal.slug}.svg
+                departmentLabel: ${deal.departmentLabel}
+                price: ${deal.price}
+                was: ${deal.was}
+                discount: ${deal.discount}
+                label: ${deal.label}
+                description: ${deal.description}

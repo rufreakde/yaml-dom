@@ -1,0 +1,7 @@
+$style: styles/tagList.scss
+$root:
+  ul:
+    class: tagList
+    ariaLabel: Tags
+    $content:
+      - $slot: tags

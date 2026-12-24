@@ -1,0 +1,9 @@
+@use "base" as *;
+:scope {
+  @include link;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+:scope[aria-current] { background: rgb(255 255 255 / 0.18); font-weight: 600; }

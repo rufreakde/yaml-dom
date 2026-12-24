@@ -1,0 +1,10 @@
+$style: styles/readerFrame.scss
+$script: scripts/theme.js
+$root:
+  div:
+    class: readerFrame
+    dataThemeRoot: ""
+    $content:
+      - $slot: header
+      - main:
+          - $slot: main

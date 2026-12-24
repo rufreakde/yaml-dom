@@ -1,0 +1,13 @@
+# One Document per chapter → dist/chapter/<id>/index.html
+$import:
+  chapters: data/chapters.data.yaml
+  reader: features/reader.feature.yaml
+$each: chapter in ${chapters}
+$path: chapter/${chapter.id}
+$head:
+  title: ${chapter.title}, Ch. ${chapter.number} · ${state.brand}
+$body:
+  style: "margin: 0"
+  $content:
+    - reader:
+        chapter: ${chapter}
