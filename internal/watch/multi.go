@@ -41,7 +41,7 @@ func Projects(dir string) ([]string, error) {
 	return out, nil
 }
 
-// cutDots recognises "dir/...", "dir\..." and a bare "...".
+// cutDots recognises "dir/...", a bare "..." and, on Windows, "dir\...".
 func cutDots(arg string) (string, bool) {
 	slashed := filepath.ToSlash(arg)
 	if slashed == "..." {

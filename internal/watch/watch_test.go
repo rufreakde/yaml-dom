@@ -329,7 +329,12 @@ func TestProjectsGoStylePattern(t *testing.T) {
 		t.Errorf("Projects(sites) = %q, %v", rel(direct), err)
 	}
 	// Go form: every Project at any depth.
-	for _, pattern := range []string{sites + "/...", sites + `\...`} {
+	patterns := []string{sites + "/..."}
+	if filepath.Separator == '\\' {
+		// Only Windows separates with a backslash; elsewhere it is part of a name.
+		patterns = append(patterns, sites+`\...`)
+	}
+	for _, pattern := range patterns {
 		all, err := Projects(pattern)
 		if err != nil || rel(all) != "sites/a sites/group/b sites/group/deeper/still/c" {
 			t.Errorf("Projects(%q) = %q, %v", pattern, rel(all), err)
