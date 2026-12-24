@@ -1,9 +1,6 @@
-// Package compiler turns a yamldom Project into HTML.
-//
-// First slice. Implemented: local imports, Data files, Inputs, State, Slots,
-// $if, $each, Component ids, Round-trip metadata, $head, Pages, scoped styles,
-// scripts and preprocessor hooks. Not yet: Specs and the Standard library,
-// Packages, remote imports and Pins, fonts, the folder check, init/import/check.
+// Package compiler turns a yamldom Project into HTML: it loads the Project and
+// what it imports, expands Components and Features into Elements checked
+// against their Specs, and writes the Documents, styles and scripts to dist.
 package compiler
 
 import (
@@ -237,7 +234,7 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 		}
 		return attrs
 	}
-	var tokens []string
+	var tokens, fontFaces []string
 
 	apply := func(n *yaml.Node, f *File, sc *Scope) error {
 		if n == nil {
@@ -280,7 +277,16 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 					tokens = append(tokens, "--"+b.p.htmlName(v.Content[j].Value)+":"+v.Content[j+1].Value)
 				}
 			case "fonts":
-				return errAt(f, k, "fonts are not implemented yet")
+				if f.Kind != KindIndex {
+					return errAt(f, k, "fonts are declared only in the Index")
+				}
+				for _, item := range v.Content {
+					face, err := b.fontFace(f, item, prefix)
+					if err != nil {
+						return err
+					}
+					fontFaces = append(fontFaces, face)
+				}
 			default:
 				return errAt(f, k, "%q is not a $head key", k.Value)
 			}
@@ -335,6 +341,9 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 	if err := items(links, "link"); err != nil {
 		return nil, nil, err
 	}
+	if len(fontFaces) > 0 {
+		add(&Element{Tag: "style", Attrs: gen(), Children: []Node{Text(strings.Join(fontFaces, ""))}})
+	}
 	if len(tokens) > 0 {
 		add(&Element{Tag: "style", Attrs: gen(), Children: []Node{Text(":root{" + strings.Join(tokens, ";") + "}")}})
 	}
@@ -364,6 +373,57 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 		}
 	}
 	return lines, htmlAttrs, nil
+}
+
+var fontFormats = map[string]string{".woff2": "woff2", ".woff": "woff", ".ttf": "truetype", ".otf": "opentype"}
+
+// fontFace writes one fonts entry as an @font-face rule. Its keys are the CSS
+// descriptors in camelCase. src is a font file, or a list of them: a local one
+// must be under assets/, which is what gets copied to dist.
+func (b *builder) fontFace(f *File, item *yaml.Node, prefix string) (string, error) {
+	if item.Kind != yaml.MappingNode {
+		return "", errAt(f, item, "a fonts entry is a map of @font-face descriptors")
+	}
+	var decls []string
+	has := map[string]bool{}
+	for i := 0; i+1 < len(item.Content); i += 2 {
+		k, v := item.Content[i], item.Content[i+1]
+		has[k.Value] = true
+		switch k.Value {
+		case "fontFamily":
+			decls = append(decls, `font-family:"`+v.Value+`"`)
+		case "src":
+			files := []*yaml.Node{v}
+			if v.Kind == yaml.SequenceNode {
+				files = v.Content
+			}
+			var srcs []string
+			for _, n := range files {
+				url := n.Value
+				if !strings.Contains(url, "://") && !strings.HasPrefix(url, "/") {
+					if !strings.HasPrefix(path.Clean(url), "assets/") {
+						return "", errAt(f, n, "font file %q must be under assets/", url)
+					}
+					if _, err := os.Stat(filepath.Join(b.p.Root, filepath.FromSlash(url))); err != nil {
+						return "", errAt(f, n, "font file %q does not exist", url)
+					}
+					url = prefix + url
+				}
+				src := `url("` + url + `")`
+				if format := fontFormats[strings.ToLower(path.Ext(n.Value))]; format != "" {
+					src += ` format("` + format + `")`
+				}
+				srcs = append(srcs, src)
+			}
+			decls = append(decls, "src:"+strings.Join(srcs, ","))
+		default:
+			decls = append(decls, b.p.htmlName(k.Value)+":"+v.Value)
+		}
+	}
+	if !has["fontFamily"] || !has["src"] {
+		return "", errAt(f, item, "a fonts entry needs fontFamily and src")
+	}
+	return "@font-face{" + strings.Join(decls, ";") + "}", nil
 }
 
 // process turns a project file into outPath, through the preprocessor hook for

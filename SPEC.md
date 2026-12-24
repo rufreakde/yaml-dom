@@ -243,7 +243,21 @@ $body:
 
 - `$head` and `$body` are allowed only here and in Pages.
 - `$head` accepts a closed set of keys: `title`, `lang` and other `<html>` attributes, `charset`, `meta`, `link`, `script`, `base`, `tokens` and `fonts`.
-- `tokens` is a map of Design tokens. Names are camelCase and become CSS custom properties: `colorBrand` → `--color-brand`. `fonts` is a list of font declarations. Both are allowed only in the Index.
+- `tokens` is a map of Design tokens. Names are camelCase and become CSS custom properties: `colorBrand` → `--color-brand`.
+- `fonts` is a list of font faces. Each entry's keys are the CSS `@font-face` descriptors in camelCase, and it becomes one `@font-face` rule:
+
+  ```yaml
+  fonts:
+    - fontFamily: Inter
+      src: assets/fonts/inter.woff2
+      fontWeight: 100 900
+      fontDisplay: swap
+  tokens:
+    fontBody: Inter, system-ui, sans-serif
+  ```
+
+  `fontFamily` and `src` are required. `src` is a font file or a list of them, never a stylesheet; a local file must be under `assets/`, and its `format()` is taken from the extension. Components use a font through a token. Nothing is preloaded automatically; a `link` entry with `rel: preload` does that.
+- `tokens` and `fonts` are allowed only in the Index.
 - `meta` is a map of `name: content`. To write any other `<meta>` (`property`, `httpEquiv`), use the list form, where each item is a map of attributes.
 - A `link` with `rel: stylesheet` is a build error, with no exception for hosted fonts or frameworks (see section 12).
 - `$body` follows the Element forms: a list, or a map of `<body>` attributes plus `$content`.
@@ -361,14 +375,14 @@ $import:
 ```yaml
 depth: 10
 stdlib:
-  - html5                       # built into the compiler for now
+  - html5                       # ships with the compiler
 names: {}                       # overrides and additions to the shipped mapping
 preprocess:
   .scss: sass ${in} ${out}
   .ts: esbuild ${in} --outfile=${out}
 ```
 
-The Standard library is to be published in its own public git repository with its own version numbers, separate from the compiler's, and pinned here like any Package. Until it has a home, it is built into the compiler.
+The Standard library lives in the same repository as the compiler (`internal/stdlib`) and ships inside the binary, so it is versioned with the compiler and needs no Pin. `stdlib` lists which of its packages a Project uses.
 
 The compiler has no implicit defaults. Everything that affects a build is written in the Project's files.
 
@@ -435,14 +449,16 @@ The compiler is written in Go and ships as a single binary.
 
 The compiler lives in `cmd/yamldom`, `internal/compiler`, `internal/importer` and `internal/stdlib`. All four commands exist: `init`, `build`, `check`, `import`.
 
-Not yet implemented: `fonts` in `$head`, SVG and MathML, and pinning the Standard library from the config file.
+Not yet implemented: SVG and MathML.
 
 ## 17. Open points
 
-1. **Where the Standard library repository lives** (which account or domain).
-2. **The shape of a `fonts` entry** in `$head`.
-3. **Feature metadata size.** A Feature's comment records its Inputs; when an Input is a whole Data file, the data is repeated in the HTML of a non-release build.
-4. **Foreign stylesheets on import.** With no global styles, an imported page's CSS has nowhere to go; today it is set aside with a warning.
+None at present.
+
+Accepted as they are:
+
+- **Feature metadata size.** A Feature's comment records its Inputs; when an Input is a whole Data file, the data is repeated in the HTML of a non-release build. Fine for a first version; release builds are unaffected.
+- **Foreign stylesheets on import.** With no global styles, an imported page's CSS has nowhere to go, so it is set aside with a warning. This is the no-global-styles rule working as designed.
 
 Decided during implementation, as the simplest reading of the rules above; each is easy to change:
 

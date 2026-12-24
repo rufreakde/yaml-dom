@@ -7,7 +7,7 @@ A YAML authoring format that is feature complete to HTML5, with a standardized f
 ### Layers
 
 **Standard library**:
-The versioned set of Specs covering every HTML5 element, referenced by a Project rather than copied into it.
+The set of Specs covering every HTML5 element, shipped with the compiler and available to every Project without being copied into it.
 _Avoid_: Core, builtins, stdlib specs
 
 **Spec**:

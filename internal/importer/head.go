@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"regexp"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -13,7 +14,7 @@ import (
 func (im *importer) head(root, head *html.Node) (*yaml.Node, []string) {
 	var title, charset, base *string
 	var metas []*html.Node
-	links, scripts, tokens := sequence(), sequence(), mapping()
+	links, scripts, tokens, fonts := sequence(), sequence(), mapping(), sequence()
 	var css []string
 
 	var nodes []*html.Node
@@ -35,7 +36,9 @@ func (im *importer) head(root, head *html.Node) (*yaml.Node, []string) {
 		}
 		_, gen := attr(n, "data-yd-gen")
 		if n.DataAtom == atom.Style {
-			if gen {
+			if gen && strings.HasPrefix(textOf(n), "@font-face{") {
+				parseFonts(fonts, textOf(n))
+			} else if gen {
 				parseTokens(tokens, textOf(n))
 			} else {
 				css = append(css, textOf(n))
@@ -114,6 +117,9 @@ func (im *importer) head(root, head *html.Node) (*yaml.Node, []string) {
 	if len(scripts.Content) > 0 {
 		add(out, "script", scripts)
 	}
+	if len(fonts.Content) > 0 {
+		add(out, "fonts", fonts)
+	}
 	if len(tokens.Content) > 0 {
 		add(out, "tokens", tokens)
 	}
@@ -146,6 +152,41 @@ func (im *importer) meta(metas []*html.Node) *yaml.Node {
 		add(short, name, lit(content))
 	}
 	return short
+}
+
+var fontURL = regexp.MustCompile(`url\("([^"]*)"\)`)
+
+// parseFonts reads the compiler's "@font-face{font-family:"X";src:url("…") …;…}"
+// rules back into fonts entries, one map per rule, keys in the order written.
+func parseFonts(list *yaml.Node, css string) {
+	css = strings.TrimSuffix(strings.TrimPrefix(css, "@font-face{"), "}")
+	for _, rule := range strings.Split(css, "}@font-face{") {
+		entry := mapping()
+		for _, decl := range strings.Split(rule, ";") {
+			name, value, ok := strings.Cut(decl, ":")
+			if !ok {
+				continue
+			}
+			switch name {
+			case "font-family":
+				add(entry, "fontFamily", str(strings.Trim(value, `"`)))
+			case "src":
+				files := sequence()
+				for _, m := range fontURL.FindAllStringSubmatch(value, -1) {
+					files.Content = append(files.Content, str(m[1]))
+				}
+				if len(files.Content) == 1 {
+					add(entry, "src", files.Content[0])
+				} else {
+					add(entry, "src", files)
+				}
+			default:
+				key, _ := camel(name)
+				add(entry, key, str(value))
+			}
+		}
+		list.Content = append(list.Content, entry)
+	}
 }
 
 // parseTokens reads the compiler's ":root{--a-b:value;…}". The compiler writes

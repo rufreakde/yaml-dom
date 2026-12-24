@@ -385,3 +385,49 @@ func TestFeatureUsedTwiceAndTextEdgeCases(t *testing.T) {
 	}, true)
 	wantContains(t, html, `<div id="index-f-c-1" `, `<div id="index-f-2-c-1" `, "<pre>\n\nkept</pre>", "<!-- a -- b -- > c -->")
 }
+
+func TestFonts(t *testing.T) {
+	files := map[string]string{
+		"assets/fonts/inter.woff2": "x",
+		"assets/fonts/inter.woff":  "x",
+		"components/c.comp.yaml":   "$root:\n  div: x\n",
+		"pages/about.page.yaml":    "$import:\n  c: components/c.comp.yaml\n$body:\n  - c: {}\n",
+		"index.yaml": `$import:
+  c: components/c.comp.yaml
+$head:
+  fonts:
+    - fontFamily: Inter
+      src: [assets/fonts/inter.woff2, assets/fonts/inter.woff]
+      fontWeight: 100 900
+      fontDisplay: swap
+    - fontFamily: Remote
+      src: https://example.com/r.ttf
+      unicodeRange: U+0000-00FF
+  tokens:
+    fontBody: Inter, sans-serif
+$body:
+  - c: {}
+`}
+	html, dir := build(t, files, false)
+	wantContains(t, html,
+		`<style data-yd-gen>@font-face{font-family:"Inter";src:url("assets/fonts/inter.woff2") format("woff2"),url("assets/fonts/inter.woff") format("woff");font-weight:100 900;font-display:swap}`+
+			`@font-face{font-family:"Remote";src:url("https://example.com/r.ttf") format("truetype");unicode-range:U+0000-00FF}</style>`,
+		`:root{--font-body:Inter, sans-serif}`)
+	// A Page gets the same fonts, with paths that still reach assets/.
+	about, _ := os.ReadFile(filepath.Join(dir, "dist", "about", "index.html"))
+	wantContains(t, string(about), `url("../assets/fonts/inter.woff2")`)
+	if _, err := os.Stat(filepath.Join(dir, "dist", "assets", "fonts", "inter.woff2")); err != nil {
+		t.Errorf("the font file should be copied to dist: %v", err)
+	}
+
+	bad := func(fonts, want string) {
+		t.Helper()
+		f := map[string]string{"assets/a.woff2": "x", "fonts/b.woff2": "x", "components/c.comp.yaml": "$root:\n  div: x\n",
+			"index.yaml": "$import:\n  c: components/c.comp.yaml\n$head:\n  fonts:\n" + fonts + "$body:\n  - c: {}\n"}
+		_, err := Build(project(t, f), false)
+		wantErr(t, err, want)
+	}
+	bad("    - fontFamily: A\n", "needs fontFamily and src")
+	bad("    - { fontFamily: A, src: fonts/b.woff2 }\n", "must be under assets/")
+	bad("    - { fontFamily: A, src: assets/missing.woff2 }\n", "does not exist")
+}
