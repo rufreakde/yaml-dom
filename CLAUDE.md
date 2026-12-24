@@ -4,7 +4,7 @@ A YAML authoring format that compiles to HTML5, with a Go compiler. `SPEC.md` is
 
 ## After changing the compiler
 
-The user runs a globally installed `yamldom` (in `C:\Users\Admin\go\bin`, on PATH). It is a snapshot of the source, so after any change under `cmd/` or `internal/`, reinstall it from the repository root once the tests pass:
+The user runs a globally installed `yamldom` (in the Go bin folder, on PATH). It is a snapshot of the source, so after any change under `cmd/` or `internal/`, reinstall it from the repository root once the tests pass:
 
 ```
 go install ./cmd/yamldom
