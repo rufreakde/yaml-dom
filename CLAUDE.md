@@ -12,6 +12,14 @@ go install ./cmd/yamldom
 
 Otherwise the user's `yamldom` keeps running the old code.
 
+## Error messages
+
+Every error and warning the compiler reports must be written for the person fixing it, in the manner of Rust's compiler: say what is wrong in plain words, point at the exact place, and always show an example of how to fix it. A message without a fix example is not finished.
+
+## The VS Code extension
+
+`editors/vscode` is a thin wrapper that starts `yamldom lsp`; it holds no logic of its own, so editor features are changed in `internal/lsp` and `internal/compiler/editor.go`. To package it: `npm ci`, copy the root `LICENSE` beside it, then `npx vsce package`. `test/run.js` checks it inside a real VS Code and says how to run it.
+
 ## Checks
 
 ```

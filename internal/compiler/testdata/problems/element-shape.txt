@@ -1,0 +1,21 @@
+-- components/c.comp.yaml --
+$root:
+  div:
+    - h2: Title
+      p: Text
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: an Element is one name with its attributes beneath it
+  --> components/c.comp.yaml:4:7
+   |
+ 4 |       p: Text
+   |       ^ a second name in the same item
+   |
+help: each Element is its own list item. Start `p` on a new line with `- `; if it is meant as an attribute, indent it under the Element.
+   |
+   |   - h2:
+   |   - p:

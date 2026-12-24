@@ -1,0 +1,32 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  - components/card.comp.yaml
+$body: []
+-- expect --
+error: `$import` must be a map of names to sources
+  --> index.yaml:2:3
+   |
+ 2 |   - components/card.comp.yaml
+   |   ^ not a map
+   |
+help: each line gives a name you choose and the file or Package it stands for.
+   |
+   |   $import:
+   |     card: components/card.comp.yaml
+   |     products: data/products.data.yaml
+
+warning: `components/card.comp.yaml` is not used by anything
+  --> components/card.comp.yaml
+help: nothing imports this file, so it is not part of the site. Import it where it is needed, or delete it.
+   |
+   |   $import:
+   |     card: components/card.comp.yaml

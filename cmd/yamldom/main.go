@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/rufreakde/yaml-dom/internal/compiler"
+	"github.com/rufreakde/yaml-dom/internal/lsp"
 	"github.com/rufreakde/yaml-dom/internal/watch"
 )
 
@@ -27,6 +28,8 @@ const usage = `usage:
                                             directly inside it; dir/... for all below it
   yamldom check [dir]                       validate without writing anything
   yamldom import <file.html> [dir]          html5 to yamldom
+  yamldom lsp                               serve an editor: Problems as you type,
+                                            completion, hover, go to definition
   yamldom version                           print the version`
 
 // version is set by the release build. Otherwise it comes from the module
@@ -83,6 +86,12 @@ func main() {
 	case "version":
 		fmt.Println("yamldom", versionString())
 		return
+	case "lsp":
+		// An editor starts this and talks to it over standard input and output.
+		if err := lsp.Serve(os.Stdin, os.Stdout); err != nil {
+			fail(1, "yamldom lsp: "+err.Error())
+		}
+		return
 	case "build":
 		res, err = compiler.Build(arg(0, "."), release)
 	case "check":
@@ -98,7 +107,7 @@ func main() {
 		for _, dir := range pos {
 			found, err := watch.Projects(dir)
 			if err != nil {
-				fail(1, "error: "+err.Error())
+				failWith(err)
 			}
 			for _, r := range found { // a Project named twice is watched once
 				if abs, err := filepath.Abs(r); err == nil && !listed[abs] {
@@ -107,14 +116,14 @@ func main() {
 				}
 			}
 		}
-		opt := watch.Options{Port: port, Out: os.Stdout, Direct: direct}
+		opt := watch.Options{Port: port, Out: os.Stdout, Direct: direct, Colour: pretty(os.Stdout)}
 		if len(roots) == 1 {
 			err = watch.Run(ctx, roots[0], opt)
 		} else {
 			err = watch.RunAll(ctx, roots, opt)
 		}
 		if err != nil {
-			fail(1, "error: "+err.Error())
+			failWith(err)
 		}
 		return
 	case "init":
@@ -131,20 +140,63 @@ func main() {
 	default:
 		fail(2, usage)
 	}
+	// Problems go to the error stream: warnings always, errors when the run failed.
+	colour := pretty(os.Stderr)
+	var problems compiler.Problems
 	if res != nil {
-		for _, w := range res.Warnings {
-			fmt.Fprintln(os.Stderr, "warning:", w)
+		problems = res.Problems
+		if len(problems) == 0 { // the importer reports its warnings as plain lines
+			for _, w := range res.Warnings {
+				fmt.Fprintln(os.Stderr, "warning:", w)
+			}
 		}
 	}
+	if err != nil && len(problems) == 0 {
+		problems = compiler.AsProblems(err)
+	}
+	if len(problems) > 0 {
+		fmt.Fprintln(os.Stderr, compiler.Render(problems, colour))
+		fmt.Fprintln(os.Stderr)
+	}
 	if err != nil {
-		fail(1, "error: "+err.Error())
+		fail(1, mark(colour, "❌ ")+compiler.Tally(problems))
 	}
 	for _, f := range res.Written {
 		fmt.Println("wrote", f)
 	}
-	if cmd == "check" {
-		fmt.Println("ok")
+	done := "ok"
+	if cmd == "build" {
+		done = fmt.Sprintf("built %d files", len(res.Written))
 	}
+	if tally := compiler.Tally(problems); tally != "" {
+		done += ", " + tally
+	}
+	if cmd == "build" || cmd == "check" {
+		fmt.Println(mark(pretty(os.Stdout), "✅ ") + done)
+	}
+}
+
+// pretty reports whether colour and emojis suit the stream: it is a terminal,
+// and NO_COLOR is not set.
+func pretty(f *os.File) bool {
+	return os.Getenv("NO_COLOR") == "" && enableColour(f)
+}
+
+// mark returns the emoji of a status line, or nothing in plain output.
+func mark(on bool, emoji string) string {
+	if on {
+		return emoji
+	}
+	return ""
+}
+
+// failWith prints the Problems behind an error and exits.
+func failWith(err error) {
+	problems := compiler.AsProblems(err)
+	colour := pretty(os.Stderr)
+	fmt.Fprintln(os.Stderr, compiler.Render(problems, colour))
+	fmt.Fprintln(os.Stderr)
+	fail(1, mark(colour, "❌ ")+compiler.Tally(problems))
 }
 
 func parsePort(s string) int {

@@ -1,0 +1,25 @@
+-- components/c.comp.yaml --
+$import:
+  widget: specs/widget.spec.yaml
+$root:
+  div:
+    - widget:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/widget.spec.yaml --
+$name: my-widget
+$attributes:
+  size: { type: number, required: [yes] }
+-- expect --
+error: the attribute `size` has the wrong form
+  --> specs/widget.spec.yaml:3:11
+   |
+ 3 |   size: { type: number, required: [yes] }
+   |           ^^^^ wrong form
+   |
+help: the long form of an attribute may hold `type`, `enum`, `required` and `name`.
+   |
+   |   size: { type: string, required: true }

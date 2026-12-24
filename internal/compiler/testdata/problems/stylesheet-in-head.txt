@@ -1,0 +1,35 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  link:
+    - rel: stylesheet
+      href: /site.css
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: a stylesheet cannot be linked from `$head`
+  --> index.yaml:5:7
+   |
+ 5 |     - rel: stylesheet
+   |       ^^^ a stylesheet
+   |
+help: yamldom has no page-wide styles: every stylesheet belongs to one Component and reaches only that. Name it in the Component; for values the whole site shares, use `tokens`.
+   |
+   |   # components/card.comp.yaml
+   |   $style: styles/card.css
+   |
+   |   # index.yaml
+   |   $head:
+   |     tokens:
+   |       brand: "#0a5"

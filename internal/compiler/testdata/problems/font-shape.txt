@@ -1,0 +1,31 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  fonts:
+    - assets/fonts/inter.woff2
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: a `fonts` entry is a map describing one font file
+  --> index.yaml:5:7
+   |
+ 5 |     - assets/fonts/inter.woff2
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^ not a map
+   |
+help: each entry names the family and the file, with the @font-face descriptors in camelCase.
+   |
+   |   fonts:
+   |     - fontFamily: Inter
+   |       src: assets/fonts/inter.woff2
+   |       fontWeight: 400

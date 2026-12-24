@@ -1,0 +1,28 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$boddy:
+  - card:
+      title: Hello
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `$boddy` is not allowed at the top of an Index
+  --> index.yaml:3:1
+   |
+ 3 | $boddy:
+   | ^^^^^^ not a keyword of an Index
+   |
+help: an Index may hold `$body`, `$head`, `$import` and `$state`. Did you mean `$body`?
+   |
+ 3 | $body:

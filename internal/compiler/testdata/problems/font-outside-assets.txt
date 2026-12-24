@@ -1,0 +1,29 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  fonts:
+    - fontFamily: Inter
+      src: fonts/inter.woff2
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: the font file `fonts/inter.woff2` must be under `assets/`
+  --> index.yaml:6:12
+   |
+ 6 |       src: fonts/inter.woff2
+   |            ^^^^^^^^^^^^^^^^^ outside assets/
+   |
+help: only the `assets/` folder is copied into the built site, so a font anywhere else would be missing there. Move the file.
+   |
+ 6 |       src: assets/fonts/inter.woff2

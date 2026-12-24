@@ -1,0 +1,34 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/shop.data.yaml --
+name: Fjord Goods
+products:
+  - name: Oak Stool
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  shop: data/shop.data.yaml
+$body:
+  - $each: product in ${shop}
+    $content:
+      - card:
+          title: ${product.name}
+-- expect --
+error: `shop` is a map, and `$each` needs a list
+  --> index.yaml:5:25
+   |
+ 5 |   - $each: product in ${shop}
+   |                         ^^^^ not a list
+   |
+help: `shop` is a map. Loop over a list inside it.
+   |   name      "Fjord Goods"
+   |   products  list of 1 item
+   |
+ 5 |   - $each: product in ${shop.products}

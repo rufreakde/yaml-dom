@@ -1,0 +1,28 @@
+-- components/card.comp.yaml --
+$style: styles/crad.css
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- styles/card.css --
+.card { color: red }
+-- expect --
+error: `styles/crad.css` does not exist
+  --> components/card.comp.yaml:1:9
+   |
+ 1 | $style: styles/crad.css
+   |         ^^^^^^^^^^^^^^^ no such file
+   |
+help: the path is read from the folder that holds index.yaml. Did you mean `styles/card.css`?
+   |
+ 1 | $style: styles/card.css

@@ -1,0 +1,22 @@
+-- components/card.comp.yaml --
+$inputs:
+  size: { enum: small }
+$root:
+  h2: Title
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+-- expect --
+error: `enum` of the Input `size` has the wrong form
+  --> components/card.comp.yaml:2:17
+   |
+ 2 |   size: { enum: small }
+   |                 ^^^^^ wrong form
+   |
+help: `enum` is a list of the allowed texts, `optional` is true or false, `default` is a single value.
+   |
+   |   size:
+   |     enum: [small, medium, large]
+   |     default: medium

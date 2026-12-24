@@ -1,0 +1,26 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+      kind: lout
+-- expect --
+error: `kind` of `card` cannot be `lout`
+  --> index.yaml:6:13
+   |
+ 6 |       kind: lout
+   |             ^^^^ not one of the allowed values
+   |
+help: it takes `calm` and `loud`. Did you mean `loud`?
+   |
+ 6 |       kind: loud

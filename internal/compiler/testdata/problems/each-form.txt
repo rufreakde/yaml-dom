@@ -1,0 +1,41 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: products
+    $content:
+      - card:
+          title: Hello
+-- expect --
+error: `$each` must read `item in ${list}`
+  --> index.yaml:5:12
+   |
+ 5 |   - $each: products
+   |            ^^^^^^^^ not in that form
+   |
+help: name one item, then the list it comes from. The name is yours to choose and is what `${…}` uses inside the loop.
+   |
+   |   - $each: product in ${products}
+   |     $key: product.id
+   |     $content:
+   |       - card:
+   |           title: ${product.name}

@@ -1,0 +1,35 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  kit: kit
+$body:
+  - card:
+      title: Hello
+-- kit/exports.yaml --
+$export:
+  home: index.yaml
+-- kit/index.yaml --
+$body: []
+-- expect --
+error: the Index of a Package cannot be imported
+  --> kit/exports.yaml:2:9
+   |
+ 2 |   home: index.yaml
+   |         ^^^^^^^^^^ an Index
+   |
+help: a Package offers Components, Features, Data files and Specs through its exports.yaml. Import the Package folder and use a member.
+   |
+   |   $import:
+   |     ui: ../ui-kit
+   |   $body:
+   |     - ui.button:
+   |         label: Buy

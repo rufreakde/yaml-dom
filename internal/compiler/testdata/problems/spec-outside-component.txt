@@ -1,0 +1,32 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  widget: specs/widget.spec.yaml
+$body:
+  - card:
+      title: Hello
+-- specs/widget.spec.yaml --
+$name: my-widget
+-- expect --
+error: only a Component may import a Spec; this is an Index
+  --> index.yaml:3:11
+   |
+ 3 |   widget: specs/widget.spec.yaml
+   |           ^^^^^^^^^^^^^^^^^^^^^^ a Spec
+   |
+help: a Spec defines an Element, and Elements are written only in Components. Import the Spec in the Component that uses the Element.
+   |
+   |   # components/widget.comp.yaml
+   |   $import:
+   |     widget: specs/widget.spec.yaml
+   |   $root:
+   |     widget:

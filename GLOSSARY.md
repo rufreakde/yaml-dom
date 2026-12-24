@@ -109,3 +109,13 @@ _Avoid_: Lossless, round-trip safe
 **Round-trip metadata**:
 The minimal markers yamldom writes into generated HTML so the original yamldom source can be recovered.
 _Avoid_: Annotations, source map
+
+### Reporting
+
+**Problem**:
+Something the compiler reports about a Project: an error, which stops the build, or a warning, which does not. Every Problem names the exact place and carries a Help.
+_Avoid_: Diagnostic, issue, error (when warnings are included)
+
+**Help**:
+The part of a Problem that shows how to fix it, as a corrected version of the author's own text or a minimal example.
+_Avoid_: Hint, suggestion, tip

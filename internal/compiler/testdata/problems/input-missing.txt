@@ -1,0 +1,26 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      kind: loud
+-- expect --
+error: `card` needs the Input `title`
+  --> index.yaml:4:5
+   |
+ 4 |   - card:
+   |     ^^^^ `title` is not given
+   |
+help: `title` is text and has no default, so every use must give it. To make it optional, say so in components/card.comp.yaml.
+   |
+   |   - card:
+   |       title: some text

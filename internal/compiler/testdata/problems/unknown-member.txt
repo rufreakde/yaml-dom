@@ -1,0 +1,21 @@
+-- index.yaml --
+$import:
+  kit: kit
+$body:
+  - kit.bagde:
+-- kit/components/badge.comp.yaml --
+$root:
+  span: New
+-- kit/exports.yaml --
+$export:
+  badge: components/badge.comp.yaml
+-- expect --
+error: the Package `kit` does not offer a Component or Feature named `bagde`
+  --> index.yaml:4:9
+   |
+ 4 |   - kit.bagde:
+   |         ^^^^^ not exported
+   |
+help: `kit` offers `badge`. Only what its exports.yaml lists can be used. Did you mean `badge`?
+   |
+ 4 |   - kit.badge:

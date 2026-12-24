@@ -1,0 +1,37 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- features/a.feature.yaml --
+$import:
+  b: features/b.feature.yaml
+$content:
+  - b:
+-- features/b.feature.yaml --
+$import:
+  a: features/a.feature.yaml
+$content:
+  - a:
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  a: features/a.feature.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `features/a.feature.yaml` ends up importing itself
+  --> features/b.feature.yaml:2:6
+   |
+ 2 |   a: features/a.feature.yaml
+   |      ^^^^^^^^^^^^^^^^^^^^^^^ closes the circle
+   |
+help: a file cannot be built out of itself. Remove this import; if two files need the same part, move that part into a third file both import.
+   |
+   |   $import:
+   |     shared: components/shared.comp.yaml

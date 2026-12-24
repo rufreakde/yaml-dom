@@ -29,6 +29,8 @@ type Options struct {
 	// Direct serves the build from a temporary folder and writes no dist
 	// folder into the Project.
 	Direct bool
+	// Colour adds colour and a few emojis, for a terminal.
+	Colour bool
 }
 
 type session struct {
@@ -38,6 +40,7 @@ type session struct {
 	cache      string   // preprocessor output kept between builds
 	outDir     string   // where builds go in direct mode; "" means <project>/dist
 	lastWarn   string
+	colour     bool
 
 	mu      sync.Mutex
 	clients map[chan struct{}]bool
@@ -57,7 +60,7 @@ func Run(ctx context.Context, root string, opt Options) error {
 	if opt.Out == nil {
 		opt.Out = io.Discard
 	}
-	s := &session{root: root, dist: filepath.Join(root, "dist"), out: opt.Out, clients: map[chan struct{}]bool{}}
+	s := &session{root: root, dist: filepath.Join(root, "dist"), out: opt.Out, colour: opt.Colour, clients: map[chan struct{}]bool{}}
 
 	if s.cache, err = os.MkdirTemp("", "yamldom-watch"); err != nil {
 		return err
@@ -70,19 +73,21 @@ func Run(ctx context.Context, root string, opt Options) error {
 
 	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", opt.Port))
 	if err != nil {
-		return err
+		return compiler.NewProblem("port-in-use",
+			fmt.Sprintf("port %d cannot be used: %v", opt.Port, err),
+			"another program, often an earlier `yamldom watch`, is already listening there. Stop it, or pick another port; `--port 0` takes any free one.",
+			fmt.Sprintf("yamldom watch --port %d", opt.Port+1))
 	}
 	srv := &http.Server{Handler: s.handler()}
 	go srv.Serve(ln)
 	defer srv.Close()
 	url := "http://" + strings.Replace(ln.Addr().String(), "127.0.0.1", "localhost", 1)
-	fmt.Fprintf(s.out, "watching %s\nserving  %s\n", root, url)
+	fmt.Fprintf(s.out, "%swatching %s\n%sserving  %s\n", s.mark("👀 "), root, s.mark("   "), url)
 	if opt.Direct {
 		fmt.Fprintln(s.out, "direct mode: nothing is written to dist/")
 	}
 
-	s.rebuild()
-	snap := s.scan()
+	snap := s.build(s.scan())
 	if opt.OnReady != nil {
 		opt.OnReady(url)
 	}
@@ -115,9 +120,35 @@ func Run(ctx context.Context, root string, opt Options) error {
 			}
 			s.logf("changed %s", filepath.ToSlash(c))
 		}
-		s.rebuild()
-		snap = s.scan() // a build may itself write a Pin into a source file
+		snap = s.build(next)
 	}
+}
+
+// build rebuilds from the sources as they were scanned, and returns the state
+// that the build has seen. A file saved while the build ran is not part of it,
+// so the next tick notices the file and builds again; scanning afresh after the
+// build would swallow that save. (A Pin the build writes is noticed the same
+// way and costs one more build.) Only the files of a Package that the build
+// has just started to watch are taken over as they are.
+func (s *session) build(seen map[string]stamp) map[string]stamp {
+	s.rebuild()
+	for full, st := range s.scan() {
+		if _, known := seen[full]; known {
+			continue
+		}
+		if rel, err := filepath.Rel(s.root, full); err != nil || strings.HasPrefix(rel, "..") {
+			seen[full] = st
+		}
+	}
+	return seen
+}
+
+// mark returns an emoji for a status line, or nothing in plain output.
+func (s *session) mark(emoji string) string {
+	if s.colour {
+		return emoji
+	}
+	return ""
 }
 
 func (s *session) logf(format string, a ...any) {
@@ -129,22 +160,31 @@ func (s *session) logf(format string, a ...any) {
 func (s *session) rebuild() {
 	start := time.Now()
 	res, err := compiler.BuildWith(s.root, compiler.Options{HookCache: filepath.Join(s.cache, "hooks"), OutDir: s.outDir})
+	var problems compiler.Problems
 	if res != nil {
-		if warn := strings.Join(res.Warnings, "\n"); warn != s.lastWarn { // not repeated on every save
-			for _, w := range res.Warnings {
-				s.logf("warning: %s", w)
-			}
-			s.lastWarn = warn
-		}
-		if err == nil {
-			s.extra = res.Sources
-		}
+		problems = res.Problems
 	}
 	if err != nil {
-		s.logf("error: %v", err)
+		if len(problems) == 0 {
+			problems = compiler.AsProblems(err)
+		}
+		fmt.Fprintf(s.out, "%s\n\n", compiler.Render(problems, s.colour))
+		s.logf("%s%s", s.mark("❌ "), compiler.Tally(problems))
+		s.lastWarn = ""
 		return
 	}
-	s.logf("built %d files in %s", len(res.Written), time.Since(start).Round(time.Millisecond))
+	s.extra = res.Sources
+	if warn := compiler.Render(problems, false); warn != s.lastWarn { // not repeated on every save
+		if warn != "" {
+			fmt.Fprintf(s.out, "%s\n\n", compiler.Render(problems, s.colour))
+		}
+		s.lastWarn = warn
+	}
+	status := fmt.Sprintf("built %d files in %s", len(res.Written), time.Since(start).Round(time.Millisecond))
+	if tally := compiler.Tally(problems); tally != "" {
+		status += ", " + tally
+	}
+	s.logf("%s%s", s.mark("✅ "), status)
 	s.mu.Lock()
 	for ch := range s.clients {
 		select {

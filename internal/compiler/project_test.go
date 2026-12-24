@@ -11,6 +11,10 @@ import (
 
 func wantErr(t *testing.T, err error, want string) {
 	t.Helper()
+	// Every Problem says how to fix it.
+	if err != nil && !strings.Contains(err.Error(), "help: ") {
+		t.Errorf("the error carries no help:\n%v", err)
+	}
 	if err == nil || !strings.Contains(err.Error(), want) {
 		t.Fatalf("want error containing %q, got %v", want, err)
 	}
@@ -72,7 +76,7 @@ func TestLocalPackage(t *testing.T) {
 		`<li id="index-plans-secret-1" data-yd="secret">Free</li>`, `>Pro</li></ul>`)
 
 	_, err := Build(filepath.Join(project(t, withPackage(uikit, index("  - ui.secret: { name: A }\n"))), "site"), false)
-	wantErr(t, err, `"ui.secret" is not an imported Component or Feature`)
+	wantErr(t, err, "does not offer a Component or Feature named `secret`")
 
 	leaky := map[string]string{}
 	for k, v := range uikit {
@@ -85,7 +89,7 @@ func TestLocalPackage(t *testing.T) {
 	leaky["components/button.comp.yaml"] = uikit["components/button.comp.yaml"]
 	leaky["exports.yaml"] = uikit["exports.yaml"] + "$import:\n  x: components/list.comp.yaml\n"
 	_, err = Build(filepath.Join(project(t, withPackage(leaky, index("  - ui.button: { label: A }\n"))), "site"), false)
-	wantErr(t, err, "may contain only $export")
+	wantErr(t, err, "may contain only `$export`")
 }
 
 func TestRemotePackageIsPinned(t *testing.T) {
@@ -133,7 +137,7 @@ func TestRemotePackageIsPinned(t *testing.T) {
 	tampered := regexp.MustCompile(`#[0-9a-f]{4}`).ReplaceAllString(string(raw), "#0000")
 	os.WriteFile(indexPath, []byte(tampered), 0o644)
 	_, err = Build(dir, false)
-	wantErr(t, err, "hash mismatch")
+	wantErr(t, err, "no longer matches its Pin")
 	if after, _ := os.ReadFile(indexPath); string(after) != tampered {
 		t.Fatal("a mismatching hash must never be rewritten")
 	}
@@ -160,10 +164,10 @@ func TestFolderCheck(t *testing.T) {
 	}
 
 	_, err := Build(with(map[string]string{"pages/sub/index.yaml": tinyIndex}), false)
-	wantErr(t, err, "exactly one index.yaml")
+	wantErr(t, err, "a Project has exactly one")
 
 	_, err = Build(with(map[string]string{"features/stray.comp.yaml": tinyComp}), false)
-	wantErr(t, err, "must be in components/")
+	wantErr(t, err, "those live in `components/`")
 
 	deep := with(map[string]string{"components/a/b/c/d.comp.yaml": tinyComp, "yamldom.config.yaml": "depth: 3\n"})
 	_, err = Build(deep, false)
@@ -173,7 +177,7 @@ func TestFolderCheck(t *testing.T) {
 	if err != nil {
 		t.Fatalf("YAML_DOM_PROJ_DEPTH should override the config: %v", err)
 	}
-	if !hasWarning(res, "components/a/b/c/d.comp.yaml is not used") {
+	if !hasWarning(res, "`components/a/b/c/d.comp.yaml` is not used") {
 		t.Errorf("want an unused-file warning, got %v", res.Warnings)
 	}
 	t.Setenv("YAML_DOM_PROJ_DEPTH", "")

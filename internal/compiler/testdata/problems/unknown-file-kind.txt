@@ -1,0 +1,29 @@
+-- components/banner.component.yaml --
+$root:
+  div: Hi
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  banner: components/banner.component.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `components/banner.component.yaml` is not a kind of file yamldom knows
+  --> index.yaml:3:11
+   |
+ 3 |   banner: components/banner.component.yaml
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ending not recognised
+   |
+help: the ending of a file says what it is: `.comp.yaml`, `.data.yaml`, `.feature.yaml`, `.page.yaml`, `.query.yaml` and `.spec.yaml`.
+   |
+   |   components/banner.comp.yaml

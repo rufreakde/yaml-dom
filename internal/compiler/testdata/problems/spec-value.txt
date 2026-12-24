@@ -1,0 +1,28 @@
+-- components/c.comp.yaml --
+$import:
+  widget: specs/widget.spec.yaml
+$root:
+  div:
+    - widget:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/widget.spec.yaml --
+$name: my-widget
+$categories: flow
+$void: [yes]
+-- expect --
+error: `$categories` of the Spec has the wrong form
+  --> specs/widget.spec.yaml:2:14
+   |
+ 2 | $categories: flow
+   |              ^^^^ wrong form
+   |
+help: `$void` is true or false; `$categories` and `$content` are lists of names.
+   |
+   |   $name: my-widget
+   |   $void: false
+   |   $categories: [flow]
+   |   $content: [phrasing]

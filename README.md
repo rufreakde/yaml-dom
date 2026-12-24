@@ -80,6 +80,60 @@ Open `http://localhost:8000`. Edit `index.yaml` or `components/hello.comp.yaml` 
 | `yamldom check [dir]` | Validates everything and writes nothing |
 | `yamldom version` | Prints the version |
 | `yamldom import <file.html> [dir]` | Turns HTML into yamldom |
+| `yamldom lsp` | Serves an editor: Problems, completion, hover, go to definition |
+
+## Error messages
+
+yamldom reports every mistake it finds in one run, points at the exact characters, and always shows how to fix it:
+
+```
+error: there is no value named `prodcut` here
+  --> index.yaml:9:21
+   |
+ 9 |           title: "${prodcut.name} from ${product.brand}"
+   |                     ^^^^^^^ unknown name
+   |
+help: these values can be read here. Did you mean `product`?
+   |   product   map with brand, id, name, price
+   |   products  list of 2 items
+   |
+ 9 |           title: "${product.name} from ${product.brand}"
+```
+
+Names from your data are listed with a sample value, and anything that sounds like a credential is shown as `******`. The rules are in section 15.2 of [SPEC.md](SPEC.md).
+
+## Editor support
+
+`yamldom lsp` is a language server built into the compiler. It gives an editor:
+
+- **Problems as you type**, with the same messages and fixes as a build, and a one-click fix where there is one.
+- **Completion** of keywords, Components, Inputs, Slots, Elements and attributes, and of data names inside `${…}`, each with a sample of its value.
+- **Hover** that shows what a `${…}` will actually say.
+- **Go to definition** from a use to its Component, from an Input to its declaration.
+
+It never goes online, runs a command or writes a file while serving an editor.
+
+**VS Code**: download `yamldom-vscode-<version>.vsix` from the [releases](https://github.com/rufreakde/yaml-dom/releases) and install it:
+
+```
+code --install-extension yamldom-vscode-<version>.vsix
+```
+
+The extension is a thin wrapper that starts the `yamldom` on your PATH, so install yamldom first. Its source is in [editors/vscode](editors/vscode).
+
+**Other editors**: any editor with a Language Server Protocol client can start the server. In Neovim:
+
+```lua
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "yaml",
+  callback = function(args)
+    local root = vim.fs.root(args.buf, "index.yaml")
+    if root then
+      vim.lsp.start({ name = "yamldom", cmd = { "yamldom", "lsp" }, root_dir = root })
+    end
+  end,
+})
+```
 
 ## How a project is laid out
 

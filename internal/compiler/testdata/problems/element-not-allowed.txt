@@ -1,0 +1,22 @@
+-- components/c.comp.yaml --
+$root:
+  ul:
+    - li: First
+    - p: Second
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `<p>` is not allowed inside `<ul>`
+  --> components/c.comp.yaml:4:7
+   |
+ 4 |     - p: Second
+   |       ^ does not belong in `<ul>`
+   |
+help: `<ul>` may contain `li`, `script`, `template`.
+   |
+   |   - ul:
+   |       - li:
+   |           - p:

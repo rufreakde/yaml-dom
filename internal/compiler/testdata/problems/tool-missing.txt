@@ -1,0 +1,28 @@
+-- components/card.comp.yaml --
+$style: styles/card.scss
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- styles/card.scss --
+.card { color: red }
+-- yamldom.config.yaml --
+preprocess:
+  .scss: yamldom-no-such-tool ${in} ${out}
+-- expect --
+warning: `yamldom-no-such-tool` is not installed, so `.scss` files are left out of the site
+help: yamldom.config.yaml hands `.scss` files to `yamldom-no-such-tool`, which is not on this computer. Install it and build again.
+   |
+   |   # yamldom.config.yaml
+   |   preprocess:
+   |     .scss: yamldom-no-such-tool ${in} ${out}

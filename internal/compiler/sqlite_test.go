@@ -81,11 +81,11 @@ $content:
 		return d
 	}
 	_, err := Build(write("DELETE FROM items"), false)
-	wantErr(t, err, "$query must be a SELECT")
+	wantErr(t, err, "`$query` must be a SELECT")
 	_, err = Build(write("SELECT nope FROM items"), false)
 	wantErr(t, err, "data/items.query.yaml:2")
 
 	files["data/items.query.yaml"] = "$db: data/missing.sqlite\n$query: SELECT 1\n"
 	_, err = Build(project(t, files), false)
-	wantErr(t, err, "database missing.sqlite does not exist")
+	wantErr(t, err, "does not exist")
 }

@@ -1,0 +1,33 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: text
+  count: amount
+$root:
+  h2: ${title}
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+      count: 3
+-- expect --
+error: `text` is not a type an Input can have
+  --> components/card.comp.yaml:2:10
+   |
+ 2 |   title: text
+   |          ^^^^ unknown type
+   |
+help: the types are `boolean`, `list`, `map`, `number` and `string`. For a fixed set of texts, use `enum`. Did you mean `string`?
+   |
+ 2 |   title: string
+
+error: `amount` is not a type an Input can have
+  --> components/card.comp.yaml:3:10
+   |
+ 3 |   count: amount
+   |          ^^^^^^ unknown type
+   |
+help: the types are `boolean`, `list`, `map`, `number` and `string`. For a fixed set of texts, use `enum`.
+   |
+   |   count: boolean

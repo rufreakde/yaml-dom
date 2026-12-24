@@ -1,0 +1,32 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  kit: kit
+$body:
+  - card:
+      title: Hello
+-- kit/exports.yaml --
+$export:
+  about: pages/about.page.yaml
+-- kit/pages/about.page.yaml --
+$body: []
+-- expect --
+error: a Page cannot be exported
+  --> kit/exports.yaml:2:10
+   |
+ 2 |   about: pages/about.page.yaml
+   |          ^^^^^^^^^^^^^^^^^^^^^ a Page
+   |
+help: a Package offers parts to build pages from: Components, Features, Data files and Specs. Export the Feature the Page is made of.
+   |
+   |   $export:
+   |     about: features/about.feature.yaml

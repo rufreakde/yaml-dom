@@ -1,0 +1,27 @@
+-- blog/index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `blog/index.yaml` is a second index.yaml, and a Project has exactly one
+  --> blog/index.yaml
+help: index.yaml is the main page of the whole Project. Another page is a Page file in pages/; a separate site is a Project in its own folder, outside this one.
+   |
+   |   pages/blog.page.yaml

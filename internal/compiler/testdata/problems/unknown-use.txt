@@ -1,0 +1,25 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - crad:
+      title: Hello
+-- expect --
+error: `crad` is not imported here
+  --> index.yaml:4:5
+   |
+ 4 |   - crad:
+   |     ^^^^ unknown Component or Feature
+   |
+help: this file imports `card`. Did you mean `card`?
+   |
+ 4 |   - card:

@@ -1,0 +1,27 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- components/cards/small/tiny.comp.yaml --
+$root:
+  div: Hi
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- yamldom.config.yaml --
+depth: 2
+-- expect --
+error: `components/cards/small` is nested 3 folders deep, and the limit is 2
+  --> components/cards/small
+help: deep nesting makes a Project hard to find your way in. Flatten the folders, or raise the limit with `depth` in yamldom.config.yaml.
+   |
+   |   # yamldom.config.yaml
+   |   depth: 3

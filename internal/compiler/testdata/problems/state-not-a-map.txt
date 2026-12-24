@@ -1,0 +1,28 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$state: [one, two]
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `$state` must be a map of names to values
+  --> index.yaml:3:9
+   |
+ 3 | $state: [one, two]
+   |         ^ not a map
+   |
+help: State is a set of named values that every file of the Project can read as `${state.name}`.
+   |
+   |   $state:
+   |     siteName: Fjord Goods
+   |     currency: EUR

@@ -1,0 +1,27 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- yamldom.config.yaml --
+stdlibs: [html5, svg]
+-- expect --
+error: `stdlibs` is not a setting of yamldom.config.yaml
+  --> yamldom.config.yaml:1:1
+   |
+ 1 | stdlibs: [html5, svg]
+   | ^^^^^^^ unknown setting
+   |
+help: the settings are `depth`, `names`, `preprocess` and `stdlib`. Did you mean `stdlib`?
+   |
+ 1 | stdlib: [html5, svg]

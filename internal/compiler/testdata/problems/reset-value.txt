@@ -1,0 +1,27 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  reset: full
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `reset` is true or false
+  --> index.yaml:4:10
+   |
+ 4 |   reset: full
+   |          ^^^^ neither
+   |
+help: `reset: true` adds yamldom's fixed baseline (no body margin, border-box sizing). It cannot be customised; leave the line out to go without.
+   |
+ 4 |   reset: true

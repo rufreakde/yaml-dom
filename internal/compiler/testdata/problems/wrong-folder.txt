@@ -1,0 +1,25 @@
+-- features/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: features/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `features/card.comp.yaml` is a Component, and those live in `components/`
+  --> index.yaml:2:9
+   |
+ 2 |   card: features/card.comp.yaml
+   |         ^^^^^^^^^^^^^^^^^^^^^^^ outside components/
+   |
+help: the folder a file is in is part of what it is. Move the file into `components/` and point here at its new place.
+   |
+ 2 |   card: components/card.comp.yaml

@@ -1,0 +1,25 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+$root:
+  h2: ${title}
+  p: Text
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `$root` of a Component must hold exactly one Element
+  --> components/card.comp.yaml:4:3
+   |
+ 4 |   h2: ${title}
+   |   ^^ not a single Element
+   |
+help: everything a Component shows sits inside one outer Element, so it can be styled and found as one thing.
+   |
+   |   $root:
+   |     section:
+   |       - h2: ${title}
+   |       - p: ${text}

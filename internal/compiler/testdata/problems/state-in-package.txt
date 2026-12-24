@@ -1,0 +1,24 @@
+-- index.yaml --
+$import:
+  kit: kit
+$state:
+  siteName: Fjord
+$body:
+  - kit.badge:
+-- kit/components/badge.comp.yaml --
+$root:
+  span: ${state.siteName}
+-- kit/exports.yaml --
+$export:
+  badge: components/badge.comp.yaml
+-- expect --
+error: a Package cannot read State
+  --> kit/components/badge.comp.yaml:2:11
+   |
+ 2 |   span: ${state.siteName}
+   |           ^^^^^ not available in a Package
+   |
+help: a Package sees only its Inputs. Declare an Input here, and let the Project pass the value in.
+   |
+   |   $inputs:
+   |     siteName: string

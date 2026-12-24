@@ -1,0 +1,31 @@
+-- components/c.comp.yaml --
+$root:
+  a:
+    hreff: /shop
+    aria-label: Shop
+    $content: Shop
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `<a>` has no attribute `hreff`
+  --> components/c.comp.yaml:3:5
+   |
+ 3 |     hreff: /shop
+   |     ^^^^^ unknown attribute
+   |
+help: the closest attributes `<a>` takes are `class`, `dir`, `hidden`, `href`, `hreflang`, `inert`, `rel` and `role`. Did you mean `href`?
+   |
+ 3 |     href: /shop
+
+error: `<a>` has no attribute `aria-label`
+  --> components/c.comp.yaml:4:5
+   |
+ 4 |     aria-label: Shop
+   |     ^^^^^^^^^^ unknown attribute
+   |
+help: attributes are written in camelCase in yamldom and turned into the HTML spelling for you.
+   |
+ 4 |     ariaLabel: Shop

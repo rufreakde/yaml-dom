@@ -1,0 +1,17 @@
+-- components/card.comp.yaml --
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `components/card.comp.yaml` is empty
+  --> components/card.comp.yaml
+help: a Component needs at least this much.
+   |
+   |   $inputs:
+   |     title: string
+   |   $root:
+   |     section:
+   |       - h1: ${title}

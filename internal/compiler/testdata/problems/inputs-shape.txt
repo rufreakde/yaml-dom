@@ -1,0 +1,22 @@
+-- components/card.comp.yaml --
+$inputs: [title, kind]
+$root:
+  h2: Title
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+-- expect --
+error: `$inputs` must be a map of names to types
+  --> components/card.comp.yaml:1:10
+   |
+ 1 | $inputs: [title, kind]
+   |          ^ not a map
+   |
+help: each Input has a name and a type: `boolean`, `list`, `map`, `number` and `string`. The long form adds `default`, `optional` or `enum`.
+   |
+   |   $inputs:
+   |     title: string
+   |     price: number
+   |     badge: { type: string, optional: true }

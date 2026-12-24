@@ -1,0 +1,34 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- pages/about.page.yaml --
+$import:
+  card: components/card.comp.yaml
+$path: contact
+$body:
+  - card:
+      title: About
+-- pages/contact.page.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Contact
+-- expect --
+error: the address `/contact` would be written twice: pages/about.page.yaml produces it as well
+  --> pages/contact.page.yaml
+help: every page needs an address of its own. Give this Page a `$path` that differs; in a looped Page, build it from a value that differs per item.
+   |
+   |   $path: contact-2

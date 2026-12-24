@@ -1,0 +1,32 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  shared: ../shared/components/badge.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: a file import must stay inside its own folder tree
+  --> index.yaml:3:11
+   |
+ 3 |   shared: ../shared/components/badge.comp.yaml
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ leaves the Project
+   |
+help: a single file outside the Project cannot be imported. Import the folder instead: with an exports.yaml in it, it is a Package.
+   |
+   |   # ../shared/exports.yaml
+   |   $export:
+   |     shared: shared/components/badge.comp.yaml
+   |
+   |   # here
+   |   $import:
+   |     shared: ../shared

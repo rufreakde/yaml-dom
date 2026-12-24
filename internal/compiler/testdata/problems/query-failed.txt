@@ -1,0 +1,30 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/items.query.yaml --
+$db: data/shop.sqlite
+$query: SELECT name FROM products
+-- data/shop.sqlite --
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  items: data/items.query.yaml
+$body:
+  - card:
+      title: ${items.length}
+-- expect --
+error: the database did not accept the query: no such table: products (1)
+  --> data/items.query.yaml:2:9
+   |
+ 2 | $query: SELECT name FROM products
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ rejected
+   |
+help: try the query on its own until it returns the rows you expect, then paste it here.
+   |
+   |   sqlite3 data/shop.sqlite "SELECT name FROM sqlite_master WHERE type = 'table'"

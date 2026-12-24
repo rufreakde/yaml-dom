@@ -1,0 +1,25 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card: Hello
+-- expect --
+error: the Inputs of `card` must be a map
+  --> index.yaml:4:11
+   |
+ 4 |   - card: Hello
+   |           ^^^^^ not a map
+   |
+help: Inputs are written beneath the name, one per line, indented.
+   |
+   |   - card:
+   |       title: some text

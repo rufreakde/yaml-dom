@@ -1,0 +1,26 @@
+-- components/c.comp.yaml --
+$import:
+  userCard: specs/userCard.spec.yaml
+$root:
+  div:
+    - userCard:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/userCard.spec.yaml --
+$name: user-card
+$attributes:
+  userId: { type: string, required: true }
+-- expect --
+error: `<user-card>` requires the attribute `userId`
+  --> components/c.comp.yaml:5:7
+   |
+ 5 |     - userCard:
+   |       ^^^^^^^^ `userId` is not given
+   |
+help: the HTML standard makes `userId` mandatory on `<user-card>`.
+   |
+   |   - userCard:
+   |       userId: some text

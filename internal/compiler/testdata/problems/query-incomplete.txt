@@ -1,0 +1,29 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/items.query.yaml --
+$db: data/shop.sqlite
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  items: data/items.query.yaml
+$body:
+  - card:
+      title: ${items.length}
+-- expect --
+error: a Query file needs both `$db` and `$query`
+  --> data/items.query.yaml:1:1
+   |
+ 1 | $db: data/shop.sqlite
+   | ^^^ one of the two is missing
+   |
+help: `$db` is the SQLite file, `$query` the SELECT whose rows become the data.
+   |
+   |   $db: data/shop.sqlite
+   |   $query: SELECT name, price FROM products

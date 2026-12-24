@@ -38,7 +38,7 @@ func cacheRoot() (string, error) {
 
 // download returns the folder holding url at version, cloning it on first use.
 // A remote Package is a git repository; the version is a tag or branch.
-func download(url, version string) (string, error) {
+func download(url, version string, offline bool) (string, error) {
 	root, err := cacheRoot()
 	if err != nil {
 		return "", err
@@ -47,6 +47,11 @@ func download(url, version string) (string, error) {
 	dir := filepath.Join(root, hex.EncodeToString(key[:8]))
 	if dirExists(dir) {
 		return dir, nil
+	}
+	if offline {
+		return "", prob("not-downloaded", "`%s@%s` is not downloaded yet", url, version).label("not on this computer yet").
+			help("an editor never goes online for you. Build the Project once; after that the Package is kept on this computer.").
+			example("yamldom build")
 	}
 	if err := os.MkdirAll(root, 0o755); err != nil {
 		return "", err
@@ -61,7 +66,9 @@ func download(url, version string) (string, error) {
 	}
 	if out, err := exec.Command("git", append(args, url, tmp)...).CombinedOutput(); err != nil {
 		os.RemoveAll(tmp)
-		return "", fmt.Errorf("cannot fetch %s@%s: %v\n%s", url, version, err, strings.TrimSpace(string(out)))
+		return "", prob("fetch-failed", "cannot download `%s@%s`", url, version).label("download failed").output(string(out)).
+			help("a remote Package is fetched with git. Check the address, that the version is a tag or branch that exists, that git is installed and that you are online.").
+			example("git ls-remote --tags %s", url)
 	}
 	if err := os.RemoveAll(filepath.Join(tmp, ".git")); err != nil {
 		return "", err
@@ -113,9 +120,11 @@ func hashDir(dir string) (string, error) {
 func (p *Project) fetch(f *File, src *yaml.Node) (string, error) {
 	url, version, pinned := parseRemote(src.Value)
 	if version == "" {
-		return "", fmt.Errorf("a remote import needs a version: %s@<version>", url)
+		return "", prob("remote-no-version", "a remote import needs a version").label("no @version").
+			help("the version, a tag or branch after an `@`, is what makes a build repeatable.").
+			example("ui: %s@v1.0.0", url)
 	}
-	dir, err := download(url, version)
+	dir, err := download(url, version, p.offline)
 	if err != nil {
 		return "", err
 	}
@@ -123,19 +132,37 @@ func (p *Project) fetch(f *File, src *yaml.Node) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	short := func(h string) string {
+		if len(h) > 12 {
+			return h[:12] + "…"
+		}
+		return h
+	}
 	switch {
 	case pinned == got:
 	case pinned != "":
-		return "", fmt.Errorf("hash mismatch for %s@%s: pinned %s, downloaded %s. The source changed after it was pinned", url, version, pinned, got)
+		return "", prob("pin-mismatch", "`%s@%s` no longer matches its Pin", url, version).label("pinned to other content").
+			help("what was downloaded (%s) is not what was pinned (%s): the source changed after you pinned it. If you trust the change, remove the `#…` part and build once to pin the new content.", short(got), short(pinned)).
+			example("ui: %s@%s", url, version)
 	case f.External:
-		return "", fmt.Errorf("%s@%s is not pinned inside the Package; its author must pin it", url, version)
+		return "", prob("pin-missing-in-package", "`%s@%s` is not pinned inside the Package", url, version).label("no #hash").
+			help("yamldom never edits a Package you import. Its author has to pin this line: building the Package once adds the hash.").
+			example("ui: %s@%s#%s", url, version, got)
 	case !p.writePins:
-		return "", fmt.Errorf("%s@%s is not pinned; run `yamldom build` to add the hash", url, version)
+		return "", prob("pin-missing", "`%s@%s` is not pinned yet", url, version).label("no #hash").
+			help("a check never changes your files. Build once: that writes the hash onto this line, and from then on the content cannot change unnoticed.").
+			example("yamldom build")
 	default:
-		if err := writePin(filepath.Join(f.Base, filepath.FromSlash(f.Rel)), src, got); err != nil {
+		if err := writePin(f.Path, src, got); err != nil {
 			return "", err
 		}
-		p.warn("%s: pinned %s@%s", f.Rel, url, version)
+		f.lines = nil
+		if raw, err := os.ReadFile(f.Path); err == nil {
+			f.lines = strings.Split(string(raw), "\n")
+		}
+		p.report(f.prob(src, "pinned", "pinned `%s@%s`", url, version).warning().label("hash added").
+			help("the build wrote the content hash onto this line. Commit the change, so everyone builds exactly this content.").
+			example("git add %s", f.Rel))
 	}
 	return dir, nil
 }
@@ -148,7 +175,9 @@ func writePin(file string, src *yaml.Node, hash string) error {
 	}
 	lines := strings.Split(string(raw), "\n")
 	if src.Line < 1 || src.Line > len(lines) || !strings.Contains(lines[src.Line-1], src.Value) {
-		return fmt.Errorf("cannot find the import line to pin in %s", file)
+		return prob("pin-write", "cannot add the Pin to this import").label("line not found as written").
+			help("write the import on a single line, the address directly after the name, so the hash can be added to it.").
+			example("ui: https://example.com/ui-kit.git@v1.0.0")
 	}
 	lines[src.Line-1] = strings.Replace(lines[src.Line-1], src.Value, src.Value+"#"+hash, 1)
 	src.Value += "#" + hash

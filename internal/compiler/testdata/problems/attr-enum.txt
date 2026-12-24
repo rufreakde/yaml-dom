@@ -1,0 +1,20 @@
+-- components/c.comp.yaml --
+$root:
+  form:
+    - input:
+        type: emial
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `type` on `<input>` cannot be `emial`
+  --> components/c.comp.yaml:4:15
+   |
+ 4 |         type: emial
+   |               ^^^^^ not one of the allowed values
+   |
+help: it takes `color`, `date`, `email`, `file`, `image`, `tel`, `time`, `url` and 14 more. Did you mean `email`?
+   |
+ 4 |         type: email

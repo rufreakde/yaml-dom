@@ -1,0 +1,26 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+    title: Hello
+-- expect --
+error: a use is one name with its Inputs beneath it
+  --> index.yaml:5:5
+   |
+ 5 |     title: Hello
+   |     ^^^^^ a second name in the same item
+   |
+help: each use is its own list item. Start `title` on a new line with `- `; if it is meant as an Input, indent it under `card`.
+   |
+   |   - card:
+   |       title: Hello

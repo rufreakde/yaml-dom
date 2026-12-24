@@ -1,0 +1,22 @@
+-- components/card.comp.yaml --
+- h2: Title
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: a Component is a map of reserved keywords, and this is not a map
+  --> components/card.comp.yaml:1:1
+   |
+ 1 | - h2: Title
+   | ^ not a map
+   |
+help: a Component may hold `$import`, `$inputs`, `$root`, `$script` and `$style`.
+   |
+   |   $inputs:
+   |     title: string
+   |   $root:
+   |     section:
+   |       - h1: ${title}

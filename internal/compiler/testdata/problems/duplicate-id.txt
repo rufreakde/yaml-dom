@@ -1,0 +1,30 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: One
+      $id: hero
+  - card:
+      title: Two
+      $id: hero
+-- expect --
+error: the id `hero` would be used twice in one page
+  --> index.yaml:7:5
+   |
+ 7 |   - card:
+   |     ^^^^ second use of this id
+   |
+help: every Element in a page needs its own id. Give this use an `$id` of its own; in a loop, set a `$key` that differs per item.
+   |
+   |   - card:
+   |       $id: hero-2

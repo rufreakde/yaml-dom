@@ -1,6 +1,10 @@
 package compiler
 
-import "strings"
+import (
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
 
 // Node is a piece of generated HTML.
 type Node interface{ render(b *strings.Builder) }
@@ -15,6 +19,7 @@ type Element struct {
 	Attrs    []Attr
 	Children []Node
 	spec     *Spec
+	src      *yaml.Node // where the Element is written, for messages
 }
 
 type Text string

@@ -1,0 +1,22 @@
+-- components/c.comp.yaml --
+$root:
+  div:
+    class: box
+    $slots:
+      - span: text
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `$slots` is not allowed on an Element
+  --> components/c.comp.yaml:4:5
+   |
+ 4 |     $slots:
+   |     ^^^^^^ not a keyword of an Element
+   |
+help: beneath an Element go its attributes, and `$content` for what is inside it.
+   |
+   |   $content:
+   |     - span: text

@@ -1,0 +1,42 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: product in ${products}
+    $key: product.id
+    $content:
+      - card:
+          title: "${product.nmae} from ${product.brand}"
+-- expect --
+warning: `product` has no value named `nmae`, so this is always empty
+  --> index.yaml:9:29
+   |
+ 9 |           title: "${product.nmae} from ${product.brand}"
+   |                             ^^^^ never set
+   |
+help: the 2 items `product` stands for have these values. Did you mean `name`?
+   |   brand  "Fjord"
+   |   id     "stool"
+   |   name   "Oak Stool"
+   |   price  129
+   |
+ 9 |           title: "${product.name} from ${product.brand}"

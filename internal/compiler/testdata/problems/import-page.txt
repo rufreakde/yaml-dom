@@ -1,0 +1,36 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  about: pages/about.page.yaml
+$body:
+  - card:
+      title: Hello
+-- pages/about.page.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: About
+-- expect --
+error: a Page cannot be imported
+  --> index.yaml:3:10
+   |
+ 3 |   about: pages/about.page.yaml
+   |          ^^^^^^^^^^^^^^^^^^^^^ a Page
+   |
+help: an Index and a Page are whole documents, not parts. What two pages share belongs in a Feature that both use.
+   |
+   |   # features/layout.feature.yaml
+   |   $content:
+   |     - siteHeader:
+   |     - $slot: main
+   |     - siteFooter:

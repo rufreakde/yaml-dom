@@ -1,0 +1,29 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+      $slots:
+        bdy:
+          - card:
+              title: Inner
+-- expect --
+error: `card` has no Slot named `bdy`
+  --> index.yaml:7:9
+   |
+ 7 |         bdy:
+   |         ^^^ unknown Slot
+   |
+help: `card` has the Slot `body`. Did you mean `body`?
+   |
+ 7 |         body:

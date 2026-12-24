@@ -1,0 +1,27 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- yamldom.config.yaml --
+depth: deep
+-- expect --
+error: `depth` in yamldom.config.yaml must be a whole number
+  --> yamldom.config.yaml:1:8
+   |
+ 1 | depth: deep
+   |        ^^^^ not a whole number
+   |
+help: write the setting like this.
+   |
+   |   depth: 10

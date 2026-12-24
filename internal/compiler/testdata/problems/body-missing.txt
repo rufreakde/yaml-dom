@@ -1,0 +1,29 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- pages/about.page.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  title: About
+-- expect --
+error: `pages/about.page.yaml` has no `$body`
+  --> pages/about.page.yaml
+help: `$body` is what the page shows: a list of Components and Features.
+   |
+   |   $body:
+   |     - hero:
+   |         title: Welcome
+   |     - productList:

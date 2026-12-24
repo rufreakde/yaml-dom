@@ -1,0 +1,20 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: { type: string, defualt: Hello }
+$root:
+  h2: Title
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+-- expect --
+error: `defualt` is not a setting of an Input
+  --> components/card.comp.yaml:2:26
+   |
+ 2 |   title: { type: string, defualt: Hello }
+   |                          ^^^^^^^ unknown setting
+   |
+help: an Input can have `default`, `enum`, `optional` and `type`. Did you mean `default`?
+   |
+ 2 |   title: { type: string, default: Hello }

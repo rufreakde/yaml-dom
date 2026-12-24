@@ -1,0 +1,30 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- exports.yaml --
+$export:
+  card: components/card.comp.yaml
+  badge: components/badge.comp.yaml
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `components/badge.comp.yaml` is exported but does not exist
+  --> exports.yaml:3:10
+   |
+ 3 |   badge: components/badge.comp.yaml
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^ no such file
+   |
+help: an exports.yaml offers files of this folder to others. Create the file, correct the path, or drop the line.
+   |
+   |   $export:
+   |     badge: components/badge.comp.yaml

@@ -37,7 +37,22 @@ jobs:
               tar -C build -czf "out/$name.tar.gz" "$name"
             fi
           done
-          (cd out && sha256sum * > checksums.txt)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The VS Code extension is a thin wrapper around `yamldom lsp`. It takes
+      # the version of the tag, which must be plain major.minor.patch.
+      - name: VS Code extension
+        env:
+          VERSION: ${{ github.ref_name }}
+        working-directory: editors/vscode
+        run: |
+          npm ci --no-audit --no-fund
+          npm version --no-git-tag-version --allow-same-version "${VERSION#v}"
+          cp ../../LICENSE LICENSE
+          npx vsce package --out "../../out/yamldom-vscode-${VERSION#v}.vsix"
+      - name: Checksums
+        run: cd out && sha256sum * > checksums.txt
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

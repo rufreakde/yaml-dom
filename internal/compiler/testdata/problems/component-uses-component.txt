@@ -1,0 +1,43 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- components/panel.comp.yaml --
+$import:
+  card: components/card.comp.yaml
+$root:
+  section:
+    - h2: Panel
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  panel: components/panel.comp.yaml
+$body:
+  - card:
+      title: Hello
+  - panel:
+-- expect --
+error: a Component may not use a Component
+  --> components/panel.comp.yaml:2:9
+   |
+ 2 |   card: components/card.comp.yaml
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ a Component
+   |
+help: a Component is built from Elements only, so it stays one self-contained piece. Leave a Slot here, and let a Feature put `card` into it.
+   |
+   |   # this Component
+   |   $root:
+   |     section:
+   |       - $slot: body
+   |
+   |   # features/panel.feature.yaml
+   |   $content:
+   |     - panel:
+   |         $slots:
+   |           body:
+   |             - card:

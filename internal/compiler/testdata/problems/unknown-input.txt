@@ -1,0 +1,26 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      titel: Hello
+      title: Hello
+-- expect --
+error: `card` has no Input named `titel`
+  --> index.yaml:5:7
+   |
+ 5 |       titel: Hello
+   |       ^^^^^ unknown Input
+   |
+help: `card` takes `count`, `kind` and `title`. Did you mean `title`?
+   |
+ 5 |       title: Hello

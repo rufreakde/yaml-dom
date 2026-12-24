@@ -1,0 +1,8 @@
+.vscodeignore
+.gitignore
+*.vsix
+package-lock.json
+test/**
+node_modules/.bin/**
+**/*.map
+**/*.ts

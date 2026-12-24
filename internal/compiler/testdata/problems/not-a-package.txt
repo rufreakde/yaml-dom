@@ -1,0 +1,30 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  kit: kit
+$body:
+  - card:
+      title: Hello
+-- kit/readme.txt --
+a folder without exports
+-- expect --
+error: `kit` is a folder, but not a Package: it has no exports.yaml
+  --> index.yaml:3:8
+   |
+ 3 |   kit: kit
+   |        ^^^ no exports.yaml inside
+   |
+help: a folder becomes a Package by listing what it offers in an exports.yaml. To import one file, name the file.
+   |
+   |   # kit/exports.yaml
+   |   $export:
+   |     button: components/button.comp.yaml

@@ -1,0 +1,33 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+  - div: hello
+-- expect --
+error: `div` is an Element, and Elements are only written in Components
+  --> index.yaml:6:5
+   |
+ 6 |   - div: hello
+   |     ^^^ an Element
+   |
+help: an Index is made of Components and Features. Put the `<div>` into a Component, and use that Component here.
+   |
+   |   # components/box.comp.yaml
+   |   $root:
+   |     div:
+   |       - $slot: content
+   |
+   |   # here
+   |   $import:
+   |     box: components/box.comp.yaml

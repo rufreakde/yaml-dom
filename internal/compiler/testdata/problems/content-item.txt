@@ -1,0 +1,22 @@
+-- components/c.comp.yaml --
+$root:
+  ul:
+    - - li: First
+      - li: Second
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: a list cannot sit directly inside a list of content
+  --> components/c.comp.yaml:3:7
+   |
+ 3 |     - - li: First
+   |       ^ a list in a list
+   |
+help: an item of content is text, an Element or a keyword. Give the inner list an Element to be inside.
+   |
+   |   - ul:
+   |       - li: First
+   |       - li: Second

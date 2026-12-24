@@ -168,7 +168,8 @@ func TestWatchRebuildsReloadsAndKeepsTheLastGoodBuild(t *testing.T) {
 
 	// A mistake is printed, and the last good build stays up.
 	h.write("components/c.comp.yaml", strings.Replace(comp, "h1:", "blink:", 1))
-	h.waitOutput(`error: components/c.comp.yaml:5: unknown Element "blink"`)
+	h.waitOutput("`blink` is not an Element")
+	h.waitOutput("--> components/c.comp.yaml:5:")
 	if code, body := h.get("/"); code != 200 || !strings.Contains(body, "<h1>Second</h1>") {
 		t.Fatalf("a failed build should leave the last good one served: %d\n%s", code, body)
 	}

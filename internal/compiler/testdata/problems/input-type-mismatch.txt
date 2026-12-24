@@ -1,0 +1,36 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: 2026
+      count: many
+-- expect --
+error: `title` of `card` must be text, and this is a number
+  --> index.yaml:5:14
+   |
+ 5 |       title: 2026
+   |              ^^^^ a number, not text
+   |
+help: YAML reads a bare number or true/false as that, not as text. Put it in quotes.
+   |
+ 5 |       title: "2026"
+
+error: `count` of `card` must be a number, and this is text
+  --> index.yaml:6:14
+   |
+ 6 |       count: many
+   |              ^^^^ text, not a number
+   |
+help: `count` is declared as `number` in components/card.comp.yaml.
+   |
+   |   count: 12

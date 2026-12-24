@@ -1,0 +1,31 @@
+-- components/c.comp.yaml --
+$root:
+  form:
+    - input:
+        disabled: yes please
+        maxlength: long
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `disabled` on `<input>` is either on or off, and this is text
+  --> components/c.comp.yaml:4:19
+   |
+ 4 |         disabled: yes please
+   |                   ^^^^^^^^^^ not true or false
+   |
+help: write true to set the attribute; false, or nothing at all, leaves it out.
+   |
+ 4 |         disabled: true
+
+error: `maxlength` on `<input>` must be a number, and this is text
+  --> components/c.comp.yaml:5:20
+   |
+ 5 |         maxlength: long
+   |                    ^^^^ not a number
+   |
+help: write the number on its own, without a unit.
+   |
+   |   maxlength: 3

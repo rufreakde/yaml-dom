@@ -1,7 +1,6 @@
 package compiler
 
 import (
-	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -62,16 +61,20 @@ var starterFolders = []string{"specs", "components", "features", "pages", "data"
 func Init(dir, from string) (*Result, error) {
 	res := &Result{}
 	if _, err := os.Stat(filepath.Join(dir, "index.yaml")); err == nil {
-		return res, fmt.Errorf("%s already has an index.yaml", dir)
+		return res, prob("init-exists", "`%s` already has an index.yaml", dir).
+			help("init never overwrites a Project. Choose a folder that has none.").
+			example("yamldom init my-site")
 	}
 	if from != "" {
 		url, version, _ := parseRemote(from)
-		src, err := download(url, version)
+		src, err := download(url, version, false)
 		if err != nil {
 			return res, err
 		}
 		if _, err := os.Stat(filepath.Join(src, "index.yaml")); err != nil {
-			return res, fmt.Errorf("%s is not a Project: it has no index.yaml", url)
+			return res, prob("boilerplate-no-index", "`%s` is not a Project: it has no index.yaml", url).
+				help("a Boilerplate is an ordinary Project in a git repository, with its index.yaml at the top.").
+				example("yamldom init https://example.com/starter.git@v1.0.0 my-site")
 		}
 		if err := os.CopyFS(dir, os.DirFS(src)); err != nil {
 			return res, err

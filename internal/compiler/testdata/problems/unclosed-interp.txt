@@ -1,0 +1,35 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - card:
+      title: Our ${products.length products
+-- expect --
+error: this `${` is never closed
+  --> index.yaml:6:18
+   |
+ 6 |       title: Our ${products.length products
+   |                  ^^ no `}` after it
+   |
+help: a value is inserted with `${name}`. Close it; to write a literal `${`, double the dollar: `$${`.
+   |
+   |   ${products.length}

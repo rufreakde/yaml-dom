@@ -1,0 +1,25 @@
+-- components/c.comp.yaml --
+$import:
+  widget: specs/widget.spec.yaml
+$root:
+  div:
+    - widget:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/widget.spec.yaml --
+$name: my-widget
+$attributes:
+  size: nummber
+-- expect --
+error: `nummber` is not a type an attribute can have
+  --> specs/widget.spec.yaml:3:9
+   |
+ 3 |   size: nummber
+   |         ^^^^^^^ unknown type
+   |
+help: the types are `any`, `boolean`, `number` and `string`. For a fixed set of texts, use `enum`. Did you mean `number`?
+   |
+ 3 |   size: number

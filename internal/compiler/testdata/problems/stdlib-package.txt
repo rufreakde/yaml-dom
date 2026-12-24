@@ -1,0 +1,27 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- yamldom.config.yaml --
+stdlib: [html5, svgs]
+-- expect --
+error: the Standard library has no package named `svgs`
+  --> yamldom.config.yaml:1:17
+   |
+ 1 | stdlib: [html5, svgs]
+   |                 ^^^^ unknown package
+   |
+help: the packages are `html5`, `mathml` and `svg`. Did you mean `svg`?
+   |
+ 1 | stdlib: [html5, svg]

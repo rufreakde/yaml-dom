@@ -1,0 +1,30 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- yamldom.config.yaml --
+- html5
+- svg
+-- expect --
+error: yamldom.config.yaml must be a map of settings
+  --> yamldom.config.yaml:1:1
+   |
+ 1 | - html5
+   | ^ not a map
+   |
+help: the settings are `depth`, `stdlib`, `names` and `preprocess`; each is optional.
+   |
+   |   stdlib: [html5, svg]
+   |   preprocess:
+   |     .scss: sass ${in} ${out}

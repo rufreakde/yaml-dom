@@ -4,6 +4,8 @@
 package importer
 
 import (
+	"github.com/rufreakde/yaml-dom/internal/compiler"
+
 	"bytes"
 	"errors"
 	"fmt"
@@ -72,19 +74,31 @@ func (im *importer) addYAML(rel string, n *yaml.Node) error {
 func Import(htmlPath, outDir string) (*Result, error) {
 	raw, err := os.ReadFile(htmlPath)
 	if err != nil {
-		return &Result{}, err
+		return &Result{}, compiler.NewProblem("import-no-file",
+			fmt.Sprintf("the HTML file `%s` cannot be read", htmlPath),
+			"give the path of an .html file, then the folder to write the yamldom Project into.",
+			"yamldom import page.html my-site")
 	}
 	im := &importer{imports: mapping(), paths: map[string]string{}}
 	err = im.run(raw)
 	res := &Result{Warnings: im.warnings}
 	if err != nil {
-		return res, fmt.Errorf("%s: %w", htmlPath, err)
+		if _, isProblem := err.(*compiler.Problem); isProblem {
+			return res, err
+		}
+		return res, compiler.NewProblem("import-failed",
+			fmt.Sprintf("`%s` could not be turned into yamldom: %v", htmlPath, err),
+			"the importer reads a complete HTML page. Check that the file is one, and that it opens in a browser.",
+			"<!DOCTYPE html>\n<html>\n<head><title>Home</title></head>\n<body><h1>Hello</h1></body>\n</html>")
 	}
 
 	for _, f := range im.files {
 		full := filepath.Join(outDir, filepath.FromSlash(f.rel))
 		if _, err := os.Lstat(full); err == nil {
-			return res, fmt.Errorf("%s already exists; import into an empty folder", full)
+			return res, compiler.NewProblem("import-exists",
+				fmt.Sprintf("`%s` already exists, and an import never overwrites a file", full),
+				"import into a folder that is empty or does not exist yet.",
+				"yamldom import "+filepath.Base(htmlPath)+" "+filepath.Base(outDir)+"-imported")
 		} else if !errors.Is(err, fs.ErrNotExist) {
 			return res, err
 		}
@@ -119,11 +133,15 @@ func (im *importer) run(raw []byte) error {
 	}
 	root := child(doc, atom.Html)
 	if root == nil {
-		return errors.New("no <html> element")
+		return compiler.NewProblem("import-no-html", "the file has no `<html>` element",
+			"the importer reads a whole page, not a fragment. Wrap the fragment in a page.",
+			"<!DOCTYPE html>\n<html>\n<head><title>Home</title></head>\n<body>\n  …your fragment…\n</body>\n</html>")
 	}
 	headEl, body := child(root, atom.Head), child(root, atom.Body)
 	if body == nil {
-		return errors.New("no <body> element (framesets are not supported)")
+		return compiler.NewProblem("import-no-body", "the page has no `<body>`: it is a frameset, which yamldom cannot express",
+			"import each framed page on its own; a frameset only arranges other pages.",
+			"yamldom import content.html my-site")
 	}
 
 	head, css := im.head(root, headEl)

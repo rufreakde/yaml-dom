@@ -1,0 +1,42 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  title: Home
+  titel: Home
+  favicon: /icon.png
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: `titel` is not something `$head` can hold
+  --> index.yaml:5:3
+   |
+ 5 |   titel: Home
+   |   ^^^^^ unknown key
+   |
+help: `$head` may hold `base`, `dir`, `fonts`, `lang`, `link`, `meta`, `reset`, `title` and 3 more. Did you mean `title`?
+   |
+ 5 |   title: Home
+
+error: `favicon` is not something `$head` can hold
+  --> index.yaml:6:3
+   |
+ 6 |   favicon: /icon.png
+   |   ^^^^^^^ unknown key
+   |
+help: `$head` may hold `base`, `dir`, `fonts`, `lang`, `link`, `meta`, `reset`, `title` and 3 more.
+   |
+   |   $head:
+   |     title: Home
+   |     lang: en
+   |     # not: base

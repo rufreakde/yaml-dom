@@ -1,0 +1,58 @@
+{
+  "name": "yamldom",
+  "displayName": "yamldom",
+  "description": "Problems as you type, completion, hover and go to definition for yamldom projects.",
+  "version": "0.0.0",
+  "publisher": "rufreakde",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rufreakde/yaml-dom.git",
+    "directory": "editors/vscode"
+  },
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "yamldom",
+    "yaml",
+    "html"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:yaml",
+    "workspaceContains:**/yamldom.config.yaml"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "yamldom",
+      "properties": {
+        "yamldom.path": {
+          "type": "string",
+          "default": "yamldom",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `yamldom` program to start. Leave it as `yamldom` to use the one on your PATH."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "yamldom.restart",
+        "title": "yamldom: Restart the language server"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

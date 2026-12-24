@@ -1,0 +1,34 @@
+-- components/card.comp.yaml --
+$style: styles/card.css
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- components/panel.comp.yaml --
+$style: styles/card.css
+$root:
+  section: Panel
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  panel: components/panel.comp.yaml
+$body:
+  - card:
+      title: Hello
+  - panel:
+-- styles/card.css --
+.card { color: red }
+-- expect --
+error: `styles/card.css` already belongs to components/card.comp.yaml
+  --> components/panel.comp.yaml:1:9
+   |
+ 1 | $style: styles/card.css
+   |         ^^^^^^^^^^^^^^^ second owner
+   |
+help: a stylesheet has exactly one Component, which is what keeps its rules from reaching anything else. Give this Component a stylesheet of its own; put what both share into `tokens`.
+   |
+   |   $style: styles/panel.css

@@ -1,0 +1,20 @@
+-- components/c.comp.yaml --
+$root:
+  ul:
+    - First item
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `<ul>` cannot contain text directly
+  --> components/c.comp.yaml:2:3
+   |
+ 2 |   ul:
+   |   ^^ has text inside
+   |
+help: `<ul>` may contain `li`, `script`, `template`. Wrap the text in one of those.
+   |
+   |   - ul:
+   |       - li: First item

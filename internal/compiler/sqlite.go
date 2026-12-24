@@ -2,12 +2,12 @@ package compiler
 
 import (
 	"database/sql"
-	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
 
+	"gopkg.in/yaml.v3"
 	_ "modernc.org/sqlite" // pure Go, so yamldom stays a single binary
 )
 
@@ -15,12 +15,30 @@ var selectRe = regexp.MustCompile(`(?is)^\s*(select|with)\b`)
 
 // runQuery reads a Query file's rows at build time. The database is opened
 // read-only. Each row is a map keyed by column name; NULL is a missing value.
-func runQuery(dbPath, query string) ([]any, error) {
+func runQuery(f *File, dbN, queryN *yaml.Node) ([]any, error) {
+	query := queryN.Value
+	dbPath := filepath.Join(f.Base, filepath.FromSlash(dbN.Value))
 	if !selectRe.MatchString(query) {
-		return nil, fmt.Errorf("$query must be a SELECT; yamldom never writes to a database")
+		word := strings.ToUpper(strings.Fields(query + " ?")[0])
+		return nil, f.prob(queryN, "query-not-select", "`$query` must be a SELECT, and this starts with %s", word).label("not a SELECT").
+			help("yamldom only ever reads a database, at build time. Change the data with your own tools; here, select the rows a page should show.").
+			example("$query: SELECT name, price FROM products ORDER BY name")
 	}
 	if _, err := os.Stat(dbPath); err != nil {
-		return nil, fmt.Errorf("database %s does not exist", filepath.Base(dbPath))
+		pr := f.prob(dbN, "database-not-found", "the database `%s` does not exist", dbN.Value).label("no such file")
+		var names []string
+		if entries, err := os.ReadDir(filepath.Dir(dbPath)); err == nil {
+			for _, e := range entries {
+				if ext := strings.ToLower(filepath.Ext(e.Name())); ext == ".sqlite" || ext == ".db" || ext == ".sqlite3" {
+					names = append(names, filepath.ToSlash(filepath.Join(filepath.Dir(dbN.Value), e.Name())))
+				}
+			}
+		}
+		if best := closest(dbN.Value, names); best != "" {
+			return nil, pr.help("the path is read from the folder that holds index.yaml. Did you mean `%s`?", best).replace(best)
+		}
+		return nil, pr.help("the path is read from the folder that holds index.yaml. Put the SQLite file there, usually under data/.").
+			example("$db: data/shop.sqlite")
 	}
 	abs, err := filepath.Abs(dbPath)
 	if err != nil {
@@ -33,7 +51,9 @@ func runQuery(dbPath, query string) ([]any, error) {
 	defer db.Close()
 	rows, err := db.Query(query)
 	if err != nil {
-		return nil, err
+		return nil, f.prob(queryN, "query-failed", "the database did not accept the query: %s", strings.TrimPrefix(err.Error(), "SQL logic error: ")).label("rejected").
+			help("try the query on its own until it returns the rows you expect, then paste it here.").
+			example("sqlite3 %s \"SELECT name FROM sqlite_master WHERE type = 'table'\"", dbN.Value)
 	}
 	defer rows.Close()
 	cols, err := rows.Columns()

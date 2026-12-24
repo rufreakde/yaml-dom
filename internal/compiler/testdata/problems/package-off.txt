@@ -1,0 +1,21 @@
+-- components/c.comp.yaml --
+$root:
+  div:
+    - svg:
+        viewBox: 0 0 24 24
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `svg` belongs to the svg package, which this Project has not switched on
+  --> components/c.comp.yaml:3:7
+   |
+ 3 |     - svg:
+   |       ^^^ needs svg
+   |
+help: list the package under `stdlib` in yamldom.config.yaml, next to index.yaml.
+   |
+   |   # yamldom.config.yaml
+   |   stdlib: [html5, svg]

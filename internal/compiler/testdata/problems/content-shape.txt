@@ -1,0 +1,25 @@
+-- components/c.comp.yaml --
+$root:
+  div:
+    class: box
+    $content:
+      h2: Title
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: expected a list of content
+  --> components/c.comp.yaml:5:7
+   |
+ 5 |       h2: Title
+   |       ^^ not a list
+   |
+help: what is inside an Element is a list: text, Elements, `$slot`, `$if` and `$each`, each on its own line with `- `.
+   |
+   |   $root:
+   |     section:
+   |       - h2: ${title}
+   |       - p: Some text
+   |       - $slot: extra

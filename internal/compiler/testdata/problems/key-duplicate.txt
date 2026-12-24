@@ -1,0 +1,38 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: product in ${products}
+    $key: product.brand
+    $content:
+      - card:
+          title: ${product.name}
+-- expect --
+error: two items share the `$key` value `Fjord`
+  --> index.yaml:6:11
+   |
+ 6 |     $key: product.brand
+   |           ^^^^^^^^^^^^^ not different for each item
+   |
+help: ids in the page are made from the key, and two Elements cannot share an id. Choose a value that differs from item to item.
+   |
+   |   $key: product.id

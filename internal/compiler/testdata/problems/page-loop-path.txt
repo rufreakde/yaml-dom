@@ -1,0 +1,43 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- pages/product.page.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$each: product in ${products}
+$body:
+  - card:
+      title: ${product.name}
+-- expect --
+error: a Page with `$each` needs `$path`
+  --> pages/product.page.yaml:4:8
+   |
+ 4 | $each: product in ${products}
+   |        ^^^^^^^^^^^^^^^^^^^^^^ no $path beside it
+   |
+help: the Page is written once per item, so each copy needs its own address. Build it from something that differs per item.
+   |
+   |   $each: product in ${products}
+   |   $path: product/${product.id}

@@ -1,0 +1,26 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  ui: https://example.com/ui-kit.git
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: a remote import needs a version
+  --> index.yaml:3:7
+   |
+ 3 |   ui: https://example.com/ui-kit.git
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no @version
+   |
+help: the version, a tag or branch after an `@`, is what makes a build repeatable.
+   |
+   |   ui: https://example.com/ui-kit.git@v1.0.0

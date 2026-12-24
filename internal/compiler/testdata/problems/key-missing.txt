@@ -1,0 +1,42 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: product in ${products}
+    $key: product.sku
+    $content:
+      - card:
+          title: ${product.name}
+-- expect --
+error: an item has no `product.sku`, and `$key` needs a value on every item
+  --> index.yaml:6:11
+   |
+ 6 |     $key: product.sku
+   |           ^^^^^^^^^^^ empty on an item
+   |
+help: the key gives each item its own id in the page, so every item must have one. Choose a value all items have.
+   |   brand  "Fjord"
+   |   id     "stool"
+   |   name   "Oak Stool"
+   |   price  129
+   |
+   |   $key: product.id

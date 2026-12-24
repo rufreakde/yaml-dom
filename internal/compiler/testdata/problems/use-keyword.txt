@@ -1,0 +1,27 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+      $slot:
+        body: []
+-- expect --
+error: `$slot` is not allowed on a use
+  --> index.yaml:6:7
+   |
+ 6 |       $slot:
+   |       ^^^^^ not a keyword of a use
+   |
+help: under a use go its Inputs, plus `$slots` to fill its Slots and `$id` to name it. Did you mean `$slots`?
+   |
+ 6 |       $slots:

@@ -1,0 +1,25 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Sale: 20% off
+-- expect --
+error: this is not valid YAML: mapping values are not allowed in this context
+  --> index.yaml:5:7
+   |
+ 5 |       title: Sale: 20% off
+   |       ^^^^^^^^^^^^^^^^^^^^
+   |
+help: a value on this line or the one before contains a colon followed by a space, which YAML reads as a new key. Put the value in quotes.
+   |
+   |   title: "Sale: 20% off"

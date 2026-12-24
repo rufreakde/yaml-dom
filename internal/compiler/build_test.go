@@ -220,27 +220,27 @@ func TestBuildErrors(t *testing.T) {
 		files map[string]string
 		want  string
 	}{
-		{"element in index", map[string]string{"index.yaml": index("", "  - div: hello\n")}, "Elements are only allowed in Components"},
+		{"element in index", map[string]string{"index.yaml": index("", "  - div: hello\n")}, "Elements are only written in Components"},
 		{"text in index", map[string]string{"index.yaml": index("", "  - hello\n")}, "text is not allowed"},
-		{"required input missing", map[string]string{"index.yaml": index("", "  - card: {}\n")}, `required input "title" is missing`},
-		{"undeclared input", map[string]string{"index.yaml": index("", "  - card: { title: A, colour: red }\n")}, `has no input "colour"`},
-		{"wrong type", map[string]string{"index.yaml": index("", "  - card: { title: 5 }\n")}, `must be a string`},
-		{"bad enum", map[string]string{"index.yaml": index("", "  - card: { title: A, kind: loud }\n")}, "must be one of"},
-		{"unknown slot", map[string]string{"index.yaml": index("", "  - card:\n      title: A\n      $slots:\n        nope: []\n")}, `has no Slot "nope"`},
-		{"unknown state", map[string]string{"index.yaml": index("", "  - card: { title: \"${state.typo}\" }\n")}, `unknown State entry "typo"`},
-		{"unknown name", map[string]string{"index.yaml": index("", "  - card: { title: \"${typo}\" }\n")}, `unknown name "typo"`},
-		{"duplicate id", map[string]string{"index.yaml": index("", "  - card: { title: A, $id: x }\n  - card: { title: B, $id: x }\n")}, `duplicate id "x"`},
+		{"required input missing", map[string]string{"index.yaml": index("", "  - card: {}\n")}, "needs the Input `title`"},
+		{"undeclared input", map[string]string{"index.yaml": index("", "  - card: { title: A, colour: red }\n")}, "has no Input named `colour`"},
+		{"wrong type", map[string]string{"index.yaml": index("", "  - card: { title: 5 }\n")}, "must be text, and this is a number"},
+		{"bad enum", map[string]string{"index.yaml": index("", "  - card: { title: A, kind: loud }\n")}, "cannot be `loud`"},
+		{"unknown slot", map[string]string{"index.yaml": index("", "  - card:\n      title: A\n      $slots:\n        nope: []\n")}, "has no Slot named `nope`"},
+		{"unknown state", map[string]string{"index.yaml": index("", "  - card: { title: \"${state.typo}\" }\n")}, "State has no entry named `typo`"},
+		{"unknown name", map[string]string{"index.yaml": index("", "  - card: { title: \"${typo}\" }\n")}, "there is no value named `typo` here"},
+		{"duplicate id", map[string]string{"index.yaml": index("", "  - card: { title: A, $id: x }\n  - card: { title: B, $id: x }\n")}, "the id `x` would be used twice"},
 		{"component uses component", map[string]string{
 			"components/bad.comp.yaml": "$import:\n  card: components/card.comp.yaml\n$root:\n  div: x\n",
 			"index.yaml":               index("  bad: components/bad.comp.yaml\n", "  - bad: {}\n")}, "a Component may not use a Component"},
 		{"misplaced file", map[string]string{
 			"features/card.comp.yaml": cardComp,
-			"index.yaml":              index("  other: features/card.comp.yaml\n", "  - other: { title: A }\n")}, "must be in components/"},
-		{"unknown reserved key", map[string]string{"index.yaml": index("", "  - card: { title: A }\n$nope: 1\n")}, `"$nope" is not allowed`},
-		{"stylesheet in head", map[string]string{"index.yaml": "$import:\n  card: components/card.comp.yaml\n$head:\n  link:\n    - { rel: stylesheet, href: x.css }\n$body:\n  - card: { title: A }\n"}, "stylesheets are not allowed in $head"},
+			"index.yaml":              index("  other: features/card.comp.yaml\n", "  - other: { title: A }\n")}, "those live in `components/`"},
+		{"unknown reserved key", map[string]string{"index.yaml": index("", "  - card: { title: A }\n$nope: 1\n")}, "`$nope` is not allowed at the top of an Index"},
+		{"stylesheet in head", map[string]string{"index.yaml": "$import:\n  card: components/card.comp.yaml\n$head:\n  link:\n    - { rel: stylesheet, href: x.css }\n$body:\n  - card: { title: A }\n"}, "a stylesheet cannot be linked from `$head`"},
 		{"content in void element", map[string]string{
 			"components/bad.comp.yaml": "$root:\n  div:\n    - img: hello\n",
-			"index.yaml":               index("  bad: components/bad.comp.yaml\n", "  - bad: {}\n")}, "<img> cannot contain text"},
+			"index.yaml":               index("  bad: components/bad.comp.yaml\n", "  - bad: {}\n")}, "`<img>` cannot contain text"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -289,16 +289,16 @@ func TestSpecValidation(t *testing.T) {
 		}
 	}
 	bad := []struct{ name, root, want string }{
-		{"unknown element", "  blink: hi\n", `unknown Element "blink"`},
-		{"unknown attribute", "  a:\n    hreff: /x\n", `<a> has no attribute "hreff"`},
-		{"camelCase of a one-word attribute", "  input:\n    readOnly: true\n", `<input> has no attribute "readOnly"`},
-		{"bad enum value", "  input:\n    type: emial\n", "must be one of"},
-		{"boolean attribute given text", "  input:\n    disabled: yes please\n", "is a boolean attribute"},
+		{"unknown element", "  blink: hi\n", "`blink` is not an Element"},
+		{"unknown attribute", "  a:\n    hreff: /x\n", "`<a>` has no attribute `hreff`"},
+		{"camelCase of a one-word attribute", "  input:\n    readOnly: true\n", "`<input>` has no attribute `readOnly`"},
+		{"bad enum value", "  input:\n    type: emial\n", "cannot be `emial`"},
+		{"boolean attribute given text", "  input:\n    disabled: yes please\n", "is either on or off"},
 		{"number attribute given text", "  img:\n    width: wide\n", "must be a number"},
-		{"block inside paragraph", "  p:\n    - div: x\n", "<div> is not allowed inside <p>"},
-		{"text inside list", "  ul:\n    - loose text\n", "<ul> cannot contain text"},
-		{"wrong list child", "  ul:\n    - p: x\n", "<p> is not allowed inside <ul>"},
-		{"content in void element", "  div:\n    - br: x\n", "<br> cannot contain text"},
+		{"block inside paragraph", "  p:\n    - div: x\n", "`<div>` is not allowed inside `<p>`"},
+		{"text inside list", "  ul:\n    - loose text\n", "`<ul>` cannot contain text"},
+		{"wrong list child", "  ul:\n    - p: x\n", "`<p>` is not allowed inside `<ul>`"},
+		{"content in void element", "  div:\n    - br: x\n", "`<br>` cannot contain text"},
 	}
 	for _, c := range bad {
 		t.Run(c.name, func(t *testing.T) {
@@ -341,11 +341,11 @@ func TestCustomSpec(t *testing.T) {
 	wantContains(t, html, `<user-card user-id="u1" size="large">Hi</user-card>`)
 
 	files["components/c.comp.yaml"] = "$import:\n  userCard: specs/userCard.spec.yaml\n$root:\n  div:\n    - userCard: { size: large }\n"
-	if _, err := Build(project(t, files), false); err == nil || !strings.Contains(err.Error(), `requires the attribute "userId"`) {
+	if _, err := Build(project(t, files), false); err == nil || !strings.Contains(err.Error(), "requires the attribute `userId`") {
 		t.Fatalf("want a required-attribute error, got %v", err)
 	}
 	files["components/c.comp.yaml"] = "$root:\n  div:\n    - userCard: { userId: u1 }\n"
-	if _, err := Build(project(t, files), false); err == nil || !strings.Contains(err.Error(), `unknown Element "userCard"`) {
+	if _, err := Build(project(t, files), false); err == nil || !strings.Contains(err.Error(), "`userCard` is not an Element") {
 		t.Fatalf("want an unknown-Element error without the import, got %v", err)
 	}
 }
@@ -428,8 +428,8 @@ $body:
 		_, err := Build(project(t, f), false)
 		wantErr(t, err, want)
 	}
-	bad("    - fontFamily: A\n", "needs fontFamily and src")
-	bad("    - { fontFamily: A, src: fonts/b.woff2 }\n", "must be under assets/")
+	bad("    - fontFamily: A\n", "needs both `fontFamily` and `src`")
+	bad("    - { fontFamily: A, src: fonts/b.woff2 }\n", "must be under `assets/`")
 	bad("    - { fontFamily: A, src: assets/missing.woff2 }\n", "does not exist")
 }
 
@@ -456,7 +456,7 @@ $body:
 
 	files["data/d.data.yaml"] = "- { id: a, tags: [x] }\n- { id: a, tags: [y] }\n"
 	_, err := Build(project(t, files), false)
-	wantErr(t, err, `two items share the $key value "a"`)
+	wantErr(t, err, "two items share the `$key` value `a`")
 }
 
 func TestScriptNeighboursAreCopied(t *testing.T) {
@@ -621,11 +621,11 @@ func TestSVGAndMathML(t *testing.T) {
 		wantErr(t, err, want)
 	}
 	on := "stdlib: [html5, svg]\n"
-	bad("stdlib: [html5]\n", "  div:\n    - svg: {}\n", "<svg> needs the svg package")
-	bad(on, "  div:\n    - math: {}\n", "<math> needs the mathml package")
-	bad(on, "  div:\n    - path: { d: M0 }\n", `unknown Element "path"`)                    // only inside <svg>
-	bad(on, "  div:\n    - svg:\n        - div: x\n", `unknown Element "div" inside <svg>`) // HTML needs foreignObject
-	bad(on, "  div:\n    - svg:\n        viewbox: 0 0 1 1\n", `<svg> has no attribute "viewbox"`)
-	bad(on, "  div:\n    - svg:\n        - path: { strokeLinecap: wavy }\n", "must be one of")
-	bad("stdlib: [html5, charts]\n", "  div: x\n", `stdlib has no package "charts"`)
+	bad("stdlib: [html5]\n", "  div:\n    - svg: {}\n", "`svg` belongs to the svg package")
+	bad(on, "  div:\n    - math: {}\n", "`math` belongs to the mathml package")
+	bad(on, "  div:\n    - path: { d: M0 }\n", "`path` is not an Element")                          // only inside <svg>
+	bad(on, "  div:\n    - svg:\n        - div: x\n", "`div` is not an Element of the svg package") // HTML needs foreignObject
+	bad(on, "  div:\n    - svg:\n        viewbox: 0 0 1 1\n", "`<svg>` has no attribute `viewbox`")
+	bad(on, "  div:\n    - svg:\n        - path: { strokeLinecap: wavy }\n", "cannot be `wavy`")
+	bad("stdlib: [html5, charts]\n", "  div: x\n", "no package named `charts`")
 }

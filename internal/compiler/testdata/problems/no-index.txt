@@ -1,0 +1,7 @@
+-- notes.txt --
+nothing here
+-- expect --
+error: `site` is not a Project: it has no index.yaml
+help: a Project is a folder with an index.yaml, its main page. Run yamldom inside such a folder, or create one.
+   |
+   |   yamldom init site

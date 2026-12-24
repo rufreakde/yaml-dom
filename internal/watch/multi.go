@@ -11,6 +11,8 @@ import (
 	"sort"
 	"strings"
 	"sync"
+
+	"github.com/rufreakde/yaml-dom/internal/compiler"
 )
 
 // Projects expands a folder given on the command line. A Project is itself. A
@@ -25,7 +27,10 @@ func Projects(dir string) ([]string, error) {
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		return nil, err
+		return nil, compiler.NewProblem("no-folder",
+			fmt.Sprintf("the folder `%s` cannot be read: it does not exist, or is a file", dir),
+			"name the folder of a Project, or run the command inside one.",
+			"yamldom watch .")
 	}
 	var out []string
 	for _, e := range entries {
@@ -35,7 +40,10 @@ func Projects(dir string) ([]string, error) {
 		}
 	}
 	if len(out) == 0 {
-		return nil, fmt.Errorf("%s is not a Project and contains none: no index.yaml found", dir)
+		return nil, compiler.NewProblem("no-project",
+			fmt.Sprintf("`%s` is not a Project and holds none", dir),
+			"a Project is a folder with an index.yaml. Name such a folder, a folder of them, or `dir/...` to search every level below.",
+			"yamldom watch "+filepath.ToSlash(dir)+"/...")
 	}
 	sort.Strings(out)
 	return out, nil
@@ -80,7 +88,10 @@ func projectsBelow(dir string) ([]string, error) {
 		return nil, err
 	}
 	if len(out) == 0 {
-		return nil, fmt.Errorf("no Project found in %s or below it: no index.yaml", dir)
+		return nil, compiler.NewProblem("no-project-below",
+			fmt.Sprintf("there is no Project in `%s` or anywhere below it", dir),
+			"a Project is a folder with an index.yaml; none was found, leaving out dist, node_modules and hidden folders. Create one to start.",
+			"yamldom init "+filepath.ToSlash(filepath.Join(dir, "my-site")))
 	}
 	sort.Strings(out)
 	return out, nil

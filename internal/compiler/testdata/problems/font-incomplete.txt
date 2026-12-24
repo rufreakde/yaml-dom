@@ -1,0 +1,31 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  fonts:
+    - fontFamily: Inter
+$body:
+  - card:
+      title: Hello
+-- expect --
+error: a `fonts` entry needs both `fontFamily` and `src`
+  --> index.yaml:5:7
+   |
+ 5 |     - fontFamily: Inter
+   |       ^^^^^^^^^^ one of the two is missing
+   |
+help: `fontFamily` is the name your styles refer to; `src` is the font file.
+   |
+   |   fonts:
+   |     - fontFamily: Inter
+   |       src: assets/fonts/inter.woff2
+   |       fontWeight: 400

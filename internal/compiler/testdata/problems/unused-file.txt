@@ -1,0 +1,25 @@
+-- components/banner.comp.yaml --
+$root:
+  div: Hi
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- expect --
+warning: `components/banner.comp.yaml` is not used by anything
+  --> components/banner.comp.yaml
+help: nothing imports this file, so it is not part of the site. Import it where it is needed, or delete it.
+   |
+   |   $import:
+   |     banner: components/banner.comp.yaml

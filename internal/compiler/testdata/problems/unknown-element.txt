@@ -1,0 +1,19 @@
+-- components/c.comp.yaml --
+$root:
+  secton:
+    - h2: Title
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- expect --
+error: `secton` is not an Element
+  --> components/c.comp.yaml:2:3
+   |
+ 2 |   secton:
+   |   ^^^^^^ unknown Element
+   |
+help: it is not in the Standard library, and this file imports no Spec under that name. Did you mean `section`?
+   |
+ 2 |   section:

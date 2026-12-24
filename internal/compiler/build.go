@@ -23,7 +23,11 @@ import (
 
 // Result reports what a build wrote.
 type Result struct {
-	Written  []string
+	Written []string
+	// Problems is everything the run reported. When the build succeeded these
+	// are warnings only.
+	Problems Problems
+	// Warnings holds the warnings on one line each.
 	Warnings []string
 	// Sources are folders outside the Project that the build read: its local
 	// Packages. A watcher follows them as well as the Project itself.
@@ -60,8 +64,12 @@ func BuildWith(root string, opt Options) (*Result, error) {
 	release := opt.Release
 	res := &Result{}
 	p, err := loadProject(root, true)
+	if p == nil {
+		return res, AsProblems(err)
+	}
 	if err != nil {
-		return res, err
+		res.finish(p, err)
+		return res, res.Problems
 	}
 	cache, _ := cacheRoot()
 	for dir := range p.packages {
@@ -76,13 +84,27 @@ func BuildWith(root string, opt Options) (*Result, error) {
 	}
 	b := newBuilder(p, release, staging)
 	b.hookCache = opt.HookCache
-	err = b.build(res)
-	res.Warnings = p.Warnings
-	if err != nil {
+	if err = res.finish(p, b.build(res)); err != nil {
 		os.RemoveAll(staging)
+		res.Written = nil
 		return res, err
 	}
-	return res, swapDir(staging, dist)
+	if err := swapDir(staging, dist); err != nil {
+		return res, AsProblems(err)
+	}
+	return res, nil
+}
+
+// finish records what the run reported and tells whether it failed.
+func (res *Result) finish(p *Project, err error) error {
+	res.Problems, err = p.outcome(err)
+	res.Warnings = nil
+	for _, pr := range res.Problems {
+		if pr.Severity == Warning {
+			res.Warnings = append(res.Warnings, pr.Summary())
+		}
+	}
+	return err
 }
 
 func within(dir, parent string) bool {
@@ -115,12 +137,15 @@ func (b *builder) build(res *Result) error {
 		return err
 	}
 	if err := b.p.walk(); err != nil {
-		return err
+		b.p.catch(err)
 	}
 	if err := os.RemoveAll(b.distDir); err != nil {
 		return err
 	}
 	write := func(rel, content string) error {
+		if b.p.offline {
+			return nil // an editor only wants the Problems
+		}
 		full := filepath.Join(b.distDir, filepath.FromSlash(rel))
 		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
 			return err
@@ -131,7 +156,8 @@ func (b *builder) build(res *Result) error {
 	for _, d := range docs {
 		html, err := b.renderDoc(d)
 		if err != nil {
-			return err
+			b.p.catch(err)
+			continue
 		}
 		if err := write(path.Join(d.out, "index.html"), html); err != nil {
 			return err
@@ -139,14 +165,14 @@ func (b *builder) build(res *Result) error {
 	}
 	css, err := b.styles()
 	if err != nil {
-		return err
+		b.p.catch(err)
 	}
 	if err := write("styles.css", css); err != nil {
 		return err
 	}
 	written := map[string]bool{}
 	for c, href := range b.scripts {
-		if href == "" {
+		if href == "" || b.p.offline {
 			continue
 		}
 		if !written[href] {
@@ -188,7 +214,7 @@ func (b *builder) build(res *Result) error {
 			return err
 		}
 	}
-	if src := filepath.Join(b.p.Root, "assets"); dirExists(src) {
+	if src := filepath.Join(b.p.Root, "assets"); dirExists(src) && !b.p.offline {
 		if err := os.CopyFS(filepath.Join(b.distDir, "assets"), os.DirFS(src)); err != nil {
 			return err
 		}
@@ -207,7 +233,7 @@ func dirExists(p string) bool {
 // looped Page). Pages are found in pages/; nothing imports them.
 func (b *builder) documents() ([]*document, error) {
 	p := b.p
-	docs := []*document{{file: p.Index, name: "index", sc: &Scope{vars: p.Index.Data, state: p.State}}}
+	docs := []*document{{file: p.Index, name: "index", sc: &Scope{vars: p.Index.Data, state: p.State, p: p}}}
 	var rels []string
 	pagesDir := filepath.Join(p.Root, "pages")
 	if dirExists(pagesDir) {
@@ -227,23 +253,44 @@ func (b *builder) documents() ([]*document, error) {
 	for _, rel := range rels {
 		f, err := p.load(rel)
 		if err != nil {
-			return nil, err
+			if err != errReported {
+				for _, pr := range AsProblems(err) {
+					pr.HasReplace, pr.Replace = false, ""
+					if pr.Example == "" {
+						pr.example("pages/%s", path.Base(rel))
+					}
+					p.report(pr.file(rel, filepath.Join(p.Root, filepath.FromSlash(rel))))
+				}
+			}
+			continue
 		}
-		base := &Scope{vars: f.Data, state: p.State}
+		base := &Scope{vars: f.Data, state: p.State, p: p}
 		scopes := []*Scope{base}
 		if each := f.Top["$each"]; each != nil {
+			const example = "$each: product in ${products}\n$path: products/${product.id}"
 			m := eachRe.FindStringSubmatch(each.Value)
 			if m == nil {
-				return nil, errAt(f, each, `$each must read "item in ${list}"`)
+				p.report(f.prob(each, "each-form", "`$each` must read `item in ${list}`").label("not in that form").
+					help("name one item, then the list it comes from. A Page with `$each` is written once per item.").example(example))
+				continue
 			}
 			if f.Top["$path"] == nil {
-				return nil, errAt(f, each, "a looped Page needs $path")
+				p.report(f.prob(each, "page-loop-path", "a Page with `$each` needs `$path`").label("no $path beside it").
+					help("the Page is written once per item, so each copy needs its own address. Build it from something that differs per item.").
+					example("$each: %s in ${%s}\n$path: %s/${%s.id}", m[1], m[2], f.Name, m[1]))
+				continue
 			}
-			lv, err := base.lookup(m[2])
+			lv, err := p.lookup(f, base, each, m[2])
 			if err != nil {
-				return nil, errAt(f, each, "%v", err)
+				p.catch(err)
+				continue
 			}
-			items, _ := lv.([]any)
+			items, ok := lv.([]any)
+			if !ok && lv != Missing {
+				p.report(notAList(f, each, m[2], lv))
+				continue
+			}
+			p.knowPeers(items)
 			scopes = scopes[:0]
 			for _, it := range items {
 				scopes = append(scopes, base.child(m[1], it))
@@ -251,15 +298,25 @@ func (b *builder) documents() ([]*document, error) {
 		}
 		for _, sc := range scopes {
 			out := f.Name
-			if pn := f.Top["$path"]; pn != nil {
-				v, err := sc.eval(pn)
+			pn := f.Top["$path"]
+			if pn != nil {
+				v, err := p.eval(f, sc, pn)
 				if err != nil {
-					return nil, errAt(f, pn, "%v", err)
+					p.catch(err)
+					break
 				}
 				out = strings.Trim(path.Clean("/"+text(v)), "/")
 			}
 			if other, dup := seen[out]; dup {
-				return nil, fmt.Errorf("%s: output path %q is already produced by %s", f.Rel, out, other)
+				pr := prob("output-clash", "the address `/%s` would be written twice: %s produces it as well", out, other)
+				if pn != nil {
+					pr.in(f, f.span(pn)).label("same address again")
+				} else {
+					pr.file(f.Rel, f.Path)
+				}
+				p.report(pr.help("every page needs an address of its own. Give this Page a `$path` that differs; in a looped Page, build it from a value that differs per item.").
+					example("$path: %s-2", out))
+				break
 			}
 			seen[out] = f.Rel
 			docs = append(docs, &document{file: f, name: f.Name, out: out, sc: sc})
@@ -273,10 +330,17 @@ func (b *builder) renderDoc(d *document) (string, error) {
 	ex := &ectx{doc: dc, path: []string{d.name}, counters: map[string]int{}}
 	bodyN := d.file.Top["$body"]
 	if bodyN == nil {
-		return "", errAt(d.file, nil, "$body is required")
+		return "", prob("body-missing", "`%s` has no `$body`", d.file.Rel).file(d.file.Rel, d.file.Path).
+			help("`$body` is what the page shows: a list of Components and Features.").example(useExample)
 	}
 	body := &Element{Tag: "body"}
 	list := bodyN
+	if bodyN.Kind == yaml.MappingNode && get(bodyN, "$content") == nil && len(bodyN.Content) > 0 && d.file.Imports[bodyN.Content[0].Value] != nil {
+		// A use written without its "- ": the most common slip in a body.
+		return "", d.file.prob(bodyN, "uses-shape", "expected a list of Components and Features").label("not a list item").
+			help("what %s shows is a list: each use starts on its own line with `- `.", d.file.Kind.a()).
+			example("$body:\n  - %s:", bodyN.Content[0].Value)
+	}
 	if bodyN.Kind == yaml.MappingNode {
 		el, err := b.element(&yaml.Node{Kind: yaml.ScalarNode, Value: "body"}, withoutKey(bodyN, "$content"), d.file, d.sc, nil)
 		if err != nil {
@@ -339,17 +403,28 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 	var tokens, fontFaces []string
 	reset := false
 
-	apply := func(n *yaml.Node, f *File, sc *Scope) error {
+	headKeys := []string{"title", "lang", "dir", "charset", "meta", "link", "script", "base", "reset", "tokens", "fonts"}
+	indexOnly := func(f *File, k *yaml.Node) bool {
+		if f.Kind == KindIndex {
+			return true
+		}
+		b.p.report(f.prob(k, "head-index-only", "`%s` is set only in the Index", k.Value).label("in a Page").
+			help("`%s` applies to every page of the site, so it is declared once, under `$head` in index.yaml. A Page inherits it.", k.Value).
+			example("# index.yaml\n$head:\n  %s: %s", k.Value, map[string]string{"reset": "true", "tokens": "\n    brand: \"#0a5\"", "fonts": "\n    - fontFamily: Inter\n      src: assets/fonts/inter.woff2"}[k.Value]))
+		return false
+	}
+	apply := func(n *yaml.Node, f *File, sc *Scope) {
 		if n == nil {
-			return nil
+			return
 		}
 		for i := 0; i+1 < len(n.Content); i += 2 {
 			k, v := n.Content[i], n.Content[i+1]
 			switch k.Value {
 			case "title", "lang", "dir", "charset", "base":
-				x, err := sc.eval(v)
+				x, err := b.p.eval(f, sc, v)
 				if err != nil {
-					return errAt(f, v, "%v", err)
+					b.p.catch(err)
+					continue
 				}
 				scalars[k.Value] = text(x)
 			case "meta":
@@ -358,9 +433,10 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 					continue
 				}
 				for j := 0; j+1 < len(v.Content); j += 2 {
-					x, err := sc.eval(v.Content[j+1])
+					x, err := b.p.eval(f, sc, v.Content[j+1])
 					if err != nil {
-						return errAt(f, v.Content[j+1], "%v", err)
+						b.p.catch(err)
+						continue
 					}
 					name := v.Content[j].Value
 					if _, ok := meta[name]; !ok {
@@ -373,44 +449,43 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 			case "script":
 				scripts = headItems{v, f, sc}
 			case "tokens":
-				if f.Kind != KindIndex {
-					return errAt(f, k, "Design tokens are declared only in the Index")
+				if !indexOnly(f, k) {
+					continue
 				}
 				for j := 0; j+1 < len(v.Content); j += 2 {
 					tokens = append(tokens, "--"+b.p.htmlName(v.Content[j].Value)+":"+v.Content[j+1].Value)
 				}
 			case "reset":
-				if f.Kind != KindIndex {
-					return errAt(f, k, "reset is set only in the Index")
+				if !indexOnly(f, k) {
+					continue
 				}
 				if err := v.Decode(&reset); err != nil {
-					return errAt(f, v, "reset is true or false")
+					b.p.report(f.prob(v, "reset-value", "`reset` is true or false").label("neither").
+						help("`reset: true` adds yamldom's fixed baseline (no body margin, border-box sizing). It cannot be customised; leave the line out to go without.").
+						replace("true"))
 				}
 			case "fonts":
-				if f.Kind != KindIndex {
-					return errAt(f, k, "fonts are declared only in the Index")
+				if !indexOnly(f, k) {
+					continue
 				}
 				for _, item := range v.Content {
 					face, err := b.fontFace(f, item, prefix)
 					if err != nil {
-						return err
+						b.p.catch(err)
+						continue
 					}
 					fontFaces = append(fontFaces, face)
 				}
 			default:
-				return errAt(f, k, "%q is not a $head key", k.Value)
+				b.p.report(f.prob(k, "head-key", "`%s` is not something `$head` can hold", k.Value).label("unknown key").
+					help("`$head` may hold %s.", nameList("", headKeys)).suggest(k.Value, headKeys, "$head:\n  title: Home\n  lang: en\n  # not: %s"))
 			}
 		}
-		return nil
 	}
 	idx := b.p.Index
-	if err := apply(idx.Top["$head"], idx, &Scope{vars: idx.Data, state: b.p.State}); err != nil {
-		return nil, nil, err
-	}
+	apply(idx.Top["$head"], idx, &Scope{vars: idx.Data, state: b.p.State, p: b.p})
 	if d.file != idx {
-		if err := apply(d.file.Top["$head"], d.file, d.sc); err != nil {
-			return nil, nil, err
-		}
+		apply(d.file.Top["$head"], d.file, d.sc)
 	}
 
 	var lines []string
@@ -434,10 +509,14 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 		for _, item := range h.list.Content {
 			el, err := b.element(&yaml.Node{Kind: yaml.ScalarNode, Value: tag, Line: item.Line}, item, h.f, h.sc, nil)
 			if err != nil {
-				return err
+				b.p.catch(err)
+				continue
 			}
 			if rel, _ := el.attr("rel"); tag == "link" && strings.Contains(rel, "stylesheet") {
-				return errAt(h.f, item, "stylesheets are not allowed in $head; styles belong to Components")
+				b.p.report(h.f.prob(item, "stylesheet-in-head", "a stylesheet cannot be linked from `$head`").label("a stylesheet").
+					help("yamldom has no page-wide styles: every stylesheet belongs to one Component and reaches only that. Name it in the Component; for values the whole site shares, use `tokens`.").
+					example("# components/card.comp.yaml\n$style: styles/card.css\n\n# index.yaml\n$head:\n  tokens:\n    brand: \"#0a5\""))
+				continue
 			}
 			add(el)
 		}
@@ -495,6 +574,8 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 // Project cannot change it: there are no global stylesheets.
 const ResetCSS = "*,*::before,*::after{box-sizing:border-box}body{margin:0}"
 
+const fontExample = "fonts:\n  - fontFamily: Inter\n    src: assets/fonts/inter.woff2\n    fontWeight: 400"
+
 var fontFormats = map[string]string{".woff2": "woff2", ".woff": "woff", ".ttf": "truetype", ".otf": "opentype"}
 
 // fontFace writes one fonts entry as an @font-face rule. Its keys are the CSS
@@ -502,7 +583,8 @@ var fontFormats = map[string]string{".woff2": "woff2", ".woff": "woff", ".ttf": 
 // must be under assets/, which is what gets copied to dist.
 func (b *builder) fontFace(f *File, item *yaml.Node, prefix string) (string, error) {
 	if item.Kind != yaml.MappingNode {
-		return "", errAt(f, item, "a fonts entry is a map of @font-face descriptors")
+		return "", f.prob(item, "font-shape", "a `fonts` entry is a map describing one font file").label("not a map").
+			help("each entry names the family and the file, with the @font-face descriptors in camelCase.").example(fontExample)
 	}
 	var decls []string
 	has := map[string]bool{}
@@ -522,10 +604,22 @@ func (b *builder) fontFace(f *File, item *yaml.Node, prefix string) (string, err
 				url := n.Value
 				if !strings.Contains(url, "://") && !strings.HasPrefix(url, "/") {
 					if !strings.HasPrefix(path.Clean(url), "assets/") {
-						return "", errAt(f, n, "font file %q must be under assets/", url)
+						return "", f.prob(n, "font-outside-assets", "the font file `%s` must be under `assets/`", url).label("outside assets/").
+							help("only the `assets/` folder is copied into the built site, so a font anywhere else would be missing there. Move the file.").
+							replace("assets/fonts/" + path.Base(url))
 					}
 					if _, err := os.Stat(filepath.Join(b.p.Root, filepath.FromSlash(url))); err != nil {
-						return "", errAt(f, n, "font file %q does not exist", url)
+						pr := f.prob(n, "font-not-found", "the font file `%s` does not exist", url).label("no such file")
+						var names []string
+						if entries, err := os.ReadDir(filepath.Join(b.p.Root, filepath.FromSlash(path.Dir(url)))); err == nil {
+							for _, e := range entries {
+								names = append(names, path.Join(path.Dir(url), e.Name()))
+							}
+						}
+						if best := closest(url, names); best != "" {
+							return "", pr.help("the path is read from the folder that holds index.yaml. Did you mean `%s`?", best).replace(best)
+						}
+						return "", pr.help("the path is read from the folder that holds index.yaml. Put the font file there.").example(fontExample)
 					}
 					url = prefix + url
 				}
@@ -541,7 +635,8 @@ func (b *builder) fontFace(f *File, item *yaml.Node, prefix string) (string, err
 		}
 	}
 	if !has["fontFamily"] || !has["src"] {
-		return "", errAt(f, item, "a fonts entry needs fontFamily and src")
+		return "", f.prob(item, "font-incomplete", "a `fonts` entry needs both `fontFamily` and `src`").label("one of the two is missing").
+			help("`fontFamily` is the name your styles refer to; `src` is the font file.").example(fontExample)
 	}
 	return "@font-face{" + strings.Join(decls, ";") + "}", nil
 }
@@ -552,7 +647,18 @@ func (b *builder) fontFace(f *File, item *yaml.Node, prefix string) (string, err
 func (b *builder) process(base, rel, outPath string) (bool, error) {
 	in := filepath.Join(base, filepath.FromSlash(rel))
 	if _, err := os.Stat(in); err != nil {
-		return false, err
+		pr := prob("asset-not-found", "`%s` does not exist", rel).label("no such file")
+		var names []string
+		if entries, err := os.ReadDir(filepath.Dir(in)); err == nil {
+			for _, e := range entries {
+				names = append(names, path.Join(path.Dir(rel), e.Name()))
+			}
+		}
+		if best := closest(rel, names); best != "" {
+			return false, pr.help("the path is read from the folder that holds index.yaml. Did you mean `%s`?", best).replace(best)
+		}
+		return false, pr.help("the path is read from the folder that holds index.yaml (or, inside a Package, its exports.yaml). Create the file, or correct the path.").
+			example("$style: styles/card.css")
 	}
 	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
 		return false, err
@@ -566,8 +672,13 @@ func (b *builder) process(base, rel, outPath string) (bool, error) {
 		return true, os.WriteFile(outPath, raw, 0o644)
 	}
 	fields := strings.Fields(tpl)
+	if b.p.offline {
+		return false, nil // an editor runs no commands
+	}
 	if _, err := exec.LookPath(fields[0]); err != nil {
-		b.p.warn("%s: skipped, %q is not installed", rel, fields[0])
+		b.p.report(prob("tool-missing", "`%s` is not installed, so `%s` files are left out of the site", fields[0], path.Ext(rel)).warning().
+			help("yamldom.config.yaml hands `%s` files to `%s`, which is not on this computer. Install it and build again.", path.Ext(rel), fields[0]).
+			example("# yamldom.config.yaml\npreprocess:\n  %s: %s", path.Ext(rel), tpl))
 		return false, nil
 	}
 	cached := ""
@@ -581,7 +692,9 @@ func (b *builder) process(base, rel, outPath string) (bool, error) {
 		fields[i] = strings.NewReplacer("${in}", in, "${out}", outPath).Replace(fld)
 	}
 	if out, err := exec.Command(fields[0], fields[1:]...).CombinedOutput(); err != nil {
-		return false, fmt.Errorf("%s: %s failed: %v\n%s", rel, fields[0], err, out)
+		return false, prob("hook-failed", "`%s` failed on `%s`", fields[0], rel).label("this file").output(string(out)).
+			help("the lines above are what `%s` itself said. Fix what it names in %s. yamldom runs the command exactly as `preprocess` in yamldom.config.yaml gives it.", fields[0], rel).
+			example("%s", strings.Join(fields, " "))
 	}
 	if cached != "" {
 		if raw, err := os.ReadFile(outPath); err == nil && os.MkdirAll(b.hookCache, 0o755) == nil {
@@ -625,7 +738,7 @@ func (b *builder) script(c *File) (string, error) {
 	}
 	ok, err := b.process(c.Base, n.Value, filepath.Join(b.distDir, filepath.FromSlash(href)))
 	if err != nil {
-		return "", errAt(c, n, "%v", err)
+		return "", c.locate(n, err)
 	}
 	if !ok {
 		href = ""
@@ -651,7 +764,9 @@ func (b *builder) styles() (string, error) {
 		}
 		key := filepath.Join(c.Base, filepath.FromSlash(n.Value))
 		if o := owner[key]; o != nil {
-			return "", errAt(c, n, "%s already belongs to %s; a stylesheet has exactly one Component", n.Value, o.Rel)
+			return "", c.prob(n, "style-shared", "`%s` already belongs to %s", n.Value, o.Rel).label("second owner").
+				help("a stylesheet has exactly one Component, which is what keeps its rules from reaching anything else. Give this Component a stylesheet of its own; put what both share into `tokens`.").
+				example("$style: styles/%s.css", c.Name)
 		}
 		owner[key] = c
 		styled = append(styled, c)
@@ -672,7 +787,7 @@ func (b *builder) styles() (string, error) {
 			out := filepath.Join(tmp, fmt.Sprintf("%d.css", i))
 			ok, err := b.process(c.Base, n.Value, out)
 			if err != nil {
-				errs[i] = errAt(c, n, "%v", err)
+				errs[i] = c.locate(n, err)
 				return
 			}
 			if !ok {
@@ -690,9 +805,7 @@ func (b *builder) styles() (string, error) {
 	}
 	wg.Wait()
 	for _, err := range errs {
-		if err != nil {
-			return "", err
-		}
+		b.p.catch(err)
 	}
 	return strings.Join(rules, ""), nil
 }

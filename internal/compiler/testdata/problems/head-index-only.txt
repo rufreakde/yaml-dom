@@ -1,0 +1,36 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Hello
+-- pages/about.page.yaml --
+$import:
+  card: components/card.comp.yaml
+$head:
+  title: About
+  reset: true
+$body:
+  - card:
+      title: About
+-- expect --
+error: `reset` is set only in the Index
+  --> pages/about.page.yaml:5:3
+   |
+ 5 |   reset: true
+   |   ^^^^^ in a Page
+   |
+help: `reset` applies to every page of the site, so it is declared once, under `$head` in index.yaml. A Page inherits it.
+   |
+   |   # index.yaml
+   |   $head:
+   |     reset: true

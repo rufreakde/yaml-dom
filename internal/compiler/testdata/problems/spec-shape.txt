@@ -1,0 +1,26 @@
+-- components/c.comp.yaml --
+$import:
+  widget: specs/widget.spec.yaml
+$root:
+  div:
+    - widget:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/widget.spec.yaml --
+- my-widget
+-- expect --
+error: a Spec must be a map
+  --> specs/widget.spec.yaml:1:1
+   |
+ 1 | - my-widget
+   | ^ not a map
+   |
+help: a Spec defines one Element: its name and the attributes it takes.
+   |
+   |   $name: my-widget
+   |   $attributes:
+   |     size: number
+   |     tone: { enum: [calm, loud] }

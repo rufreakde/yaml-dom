@@ -89,7 +89,7 @@ A Page file accepts every keyword the Index does except `$state`. A key starting
 - `${name}` inserts an Input. `${state.name}` inserts a State entry. Dotted paths reach into maps: `${plan.name}`.
 - A value that consists of exactly one `${…}` keeps its type: `links: ${state.nav}` passes the list, `count: ${state.cartCount}` the number.
 - `${…}` inside longer text always becomes text: `class: card card--${variant}`.
-- A field absent from a data item or map passes on as a missing value: `badge: ${product.badge}` passes nothing when the product has no badge. A name that does not exist at all (an undeclared Input, an unknown State entry or import) is a build error.
+- A field absent from a data item or map passes on as a missing value: `badge: ${product.badge}` passes nothing when the product has no badge. A field that no item has at all is still a missing value, but is reported as a warning, since it is usually a typo (section 15.2). A name that does not exist at all (an undeclared Input, an unknown State entry or import) is a build error.
 - `${list.length}` is the number of items in a list. It is the only thing that can be computed from a value.
 - `$${` writes a literal `${`.
 - Every value inserted into the output is HTML-escaped. There is no way to inject raw HTML.
@@ -486,6 +486,7 @@ The compiler is written in Go and ships as a single binary.
 | `yamldom watch [--port N] [--direct] [dir ...]` | Builds, serves the site at `http://localhost:8000`, and rebuilds on every change |
 | `yamldom version` | Prints the version |
 | `yamldom import <file>` | html5 → yamldom |
+| `yamldom lsp` | Serves an editor (section 15.3) |
 | `yamldom check` | Validates without building and never writes; fails on a missing Pin |
 
 ### 15.1 Watch
@@ -500,11 +501,71 @@ The compiler is written in Go and ships as a single binary.
 - `--direct` serves the build from a temporary folder and writes no `dist/` into the Project. Everything else behaves the same, including preprocessor hooks.
 - A failed build is printed with its file and line, and the last good build keeps being served. `dist/` is replaced only when a whole build succeeds; this holds for `yamldom build` too.
 
+### 15.2 Problems
+
+Whatever the compiler reports is a **Problem**: an error, which stops the build, or a warning, which does not. A run reports every Problem it can find, not just the first, and each one has the same parts:
+
+```
+error: `card` has no Input named `titel`
+  --> pages/product.page.yaml:14:7
+   |
+14 |       titel: ${product.name}
+   |       ^^^^^ unknown Input
+   |
+help: `card` takes `image`, `price` and `title`. Did you mean `title`?
+   |
+14 |       title: ${product.name}
+```
+
+- **What is wrong**, in plain words.
+- **Where**: file, line and column, the source line, and a marker under the exact characters. Inside a value the marker points at the part concerned, such as one name in `"${product.nmae} from ${brand}"`.
+- **A Help that shows the fix**: the author's own line corrected when the fix is mechanical, a short example otherwise. A Problem without a shown fix is a bug in the compiler.
+
+Rules the compiler follows:
+
+- **One Problem per cause.** A file that fails to load is reported once, at the file; what depends on it stays quiet.
+- **Unknown names come with what exists.** The closest valid name is suggested, and up to eight names are listed, the nearest ones when there are more.
+- **Data names come with a sample value**, so a name can be recognised by its content. Long values are cut at 40 characters.
+- **Credentials are masked.** A value is shown as `******` when one word of its name (split at capitals, `_` and `-`, with or without a plural s) is one of: `password`, `passwd`, `pwd`, `pass`, `secret`, `token`, `credential`, `auth`, `session`, `cookie`, `pin`, `iban`, `ssn`, `key`, `private`, `login`, `jwt`. The list is fixed. Using such a value in a page is a warning, because everything in a built page is public.
+- **A value no item has is a warning.** A field that some items of a list lack is a missing value (section 6). A field that none has, anywhere that line is evaluated, is almost always a typo and is reported as always empty. Testing it with `$if` is not reported.
+- **Failures outside the yamldom files** (a preprocessor that fails, a download, a port in use) follow the same rule without a source line. What an external tool printed is shown untouched above the Problem.
+
+In a terminal the output is coloured, and a name and its sample value share a colour. Status lines carry one emoji (`✅`, `❌`, `👀`). When the output is piped, or `NO_COLOR` is set, both are left out and the layout alone carries the meaning.
+
+Every kind of Problem has a small broken Project with its exact output under `internal/compiler/testdata/problems/`; a test fails when a kind has no case or its output changes.
+
+### 15.3 The language server
+
+`yamldom lsp` serves an editor over standard input and output, speaking the Language Server Protocol. It is the compiler itself answering, so what an editor shows and what a build reports cannot differ.
+
+What it provides:
+
+| Feature | What it does |
+|---|---|
+| Problems | The Problems of section 15.2, shown as you type, about a third of a second after the last keystroke. Unsaved text counts, not what is on disk. |
+| Completion | Reserved keywords valid for the kind of file; imported Components and Features; the Inputs and Slots of a use; Elements and their attributes in a Component; allowed values of an enum; file paths for an import; and, inside `${…}`, the names that can be read there, each with a sample value. |
+| Hover | A use shows its Component's Inputs and Slots. An Input or attribute shows its type. A `${…}` shows the real value: the first item's and the number of items inside a loop, the whole value as it will read when it has several parts, and, for an Input inside its own Component, the values its uses pass. |
+| Go to definition | From a use to its file, from an Input to its declaration, from a Slot being filled to where it is left open, from a name in `${…}` to its import, Input or loop, from a path to the file. |
+| Quick fix | When a Help has one mechanical correction, it is offered as a one-click change. |
+
+Rules:
+
+- **A file belongs to the nearest Project above it**: the closest folder upwards that holds an `index.yaml`. A YAML file outside any Project is left alone.
+- **No side effects.** Serving an editor never fetches a remote Package, never runs a preprocess command, never writes a Pin and never produces output. A remote Package that is not downloaded yet is a Problem that says to build once.
+- **A file that is not valid YAML is still understood.** Completion, hover and definition read the text around the cursor rather than a parsed file, since a file being typed is rarely valid.
+- **Credentials are masked** in completion and hover as they are in Problems.
+
+- **Only yamldom Projects.** A folder counts as a Project when its `index.yaml` starts a line with `$body`, `$head`, `$import` or `$state`, or a `yamldom.config.yaml` lies beside it. An `index.yaml` of some other tool is left alone.
+
+The VS Code extension in `editors/vscode` is a thin wrapper: it starts the `yamldom` found on the PATH (or named by the `yamldom.path` setting) and contains no compiler of its own. Files stay plain YAML; the extension adds no language. Each release carries it as `yamldom-vscode-<version>.vsix`.
+
+Any other editor with a Language Server Protocol client can use the server too: start `yamldom lsp` for YAML files and treat the folder that holds `index.yaml` as the workspace root.
+
 ## 16. Implementation status
 
 The compiler lives in `cmd/yamldom`, `internal/compiler`, `internal/importer`, `internal/watch` and `internal/stdlib`. All five commands exist: `init`, `build`, `watch`, `check`, `import`.
 
-All five commands exist, plus `version`. Releases are built by `.github/workflows/release.yml` when a version tag is pushed.
+All five commands exist, plus `version` and `lsp`. The language server is in `internal/lsp`, the VS Code extension in `editors/vscode`. Releases are built by `.github/workflows/release.yml` when a version tag is pushed.
 
 Known limits: SVG and MathML nesting is not checked, and their Specs are not machine-verified.
 

@@ -1,0 +1,27 @@
+-- components/c.comp.yaml --
+$import:
+  widget: specs/widget.spec.yaml
+$root:
+  div:
+    - widget:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/widget.spec.yaml --
+$attributes:
+  size: number
+-- expect --
+error: a Spec needs `$name`: the name of the Element in HTML
+  --> specs/widget.spec.yaml:1:1
+   |
+ 1 | $attributes:
+   | ^^^^^^^^^^^ no $name
+   |
+help: the name is what ends up in the page as the tag.
+   |
+   |   $name: my-widget
+   |   $attributes:
+   |     size: number
+   |     tone: { enum: [calm, loud] }

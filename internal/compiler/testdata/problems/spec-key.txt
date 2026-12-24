@@ -1,0 +1,25 @@
+-- components/c.comp.yaml --
+$import:
+  widget: specs/widget.spec.yaml
+$root:
+  div:
+    - widget:
+-- index.yaml --
+$import:
+  c: components/c.comp.yaml
+$body:
+  - c:
+-- specs/widget.spec.yaml --
+$name: my-widget
+$atributes:
+  size: number
+-- expect --
+error: `$atributes` is not something a Spec can say
+  --> specs/widget.spec.yaml:2:1
+   |
+ 2 | $atributes:
+   | ^^^^^^^^^^ unknown keyword
+   |
+help: a Spec may hold `$attributes`, `$categories`, `$content`, `$name` and `$void`. Did you mean `$attributes`?
+   |
+ 2 | $attributes:
