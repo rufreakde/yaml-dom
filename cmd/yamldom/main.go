@@ -2,18 +2,24 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
+	"os/signal"
+	"strconv"
+	"strings"
 
 	"yamldom/internal/compiler"
+	"yamldom/internal/watch"
 )
 
 const usage = `usage:
-  yamldom init [dir]              write a new Project
-  yamldom init <git-url[@version]> [dir]   copy a Boilerplate
-  yamldom build [--release] [dir] yamldom to html5, into dist/
-  yamldom check [dir]             validate without writing anything
-  yamldom import <file.html> [dir]  html5 to yamldom`
+  yamldom init [dir]                        write a new Project
+  yamldom init <git-url[@version]> [dir]    copy a Boilerplate
+  yamldom build [--release] [dir]           yamldom to html5, into dist/
+  yamldom watch [--port N] [dir]            serve dist/ and rebuild on every change
+  yamldom check [dir]                       validate without writing anything
+  yamldom import <file.html> [dir]          html5 to yamldom`
 
 func main() {
 	args := os.Args[1:]
@@ -22,11 +28,21 @@ func main() {
 	}
 	cmd, rest := args[0], args[1:]
 	release := false
+	port := 8000
 	var pos []string
-	for _, a := range rest {
-		if a == "--release" {
+	for i := 0; i < len(rest); i++ {
+		a := rest[i]
+		switch {
+		case a == "--release":
 			release = true
-		} else {
+		case a == "--port" && i+1 < len(rest):
+			i++
+			port = parsePort(rest[i])
+		case strings.HasPrefix(a, "--port="):
+			port = parsePort(strings.TrimPrefix(a, "--port="))
+		case strings.HasPrefix(a, "--"):
+			fail(2, "unknown option "+a+"\n"+usage)
+		default:
 			pos = append(pos, a)
 		}
 	}
@@ -44,8 +60,15 @@ func main() {
 		res, err = compiler.Build(arg(0, "."), release)
 	case "check":
 		res, err = compiler.Check(arg(0, "."))
+	case "watch":
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+		defer stop()
+		if err := watch.Run(ctx, arg(0, "."), watch.Options{Port: port, Out: os.Stdout}); err != nil {
+			fail(1, "error: "+err.Error())
+		}
+		return
 	case "init":
-		if isURL(arg(0, "")) {
+		if strings.Contains(arg(0, ""), "://") {
 			res, err = compiler.Init(arg(1, "."), pos[0])
 		} else {
 			res, err = compiler.Init(arg(0, "."), "")
@@ -74,13 +97,12 @@ func main() {
 	}
 }
 
-func isURL(s string) bool {
-	for i := 0; i+2 < len(s); i++ {
-		if s[i:i+3] == "://" {
-			return true
-		}
+func parsePort(s string) int {
+	n, err := strconv.Atoi(s)
+	if err != nil || n < 0 || n > 65535 {
+		fail(2, "--port needs a number between 0 and 65535")
 	}
-	return false
+	return n
 }
 
 func fail(code int, msg string) {

@@ -4,14 +4,19 @@
 package compiler
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
+	"sync"
+	"time"
 
 	"gopkg.in/yaml.v3"
 )
@@ -20,6 +25,9 @@ import (
 type Result struct {
 	Written  []string
 	Warnings []string
+	// Sources are folders outside the Project that the build read: its local
+	// Packages. A watcher follows them as well as the Project itself.
+	Sources []string
 }
 
 type document struct {
@@ -29,17 +37,66 @@ type document struct {
 	sc   *Scope
 }
 
-// Build compiles the Project in root into root/dist.
+// Build compiles the Project in root into root/dist. The output is built in a
+// staging folder and swapped in only when the whole build succeeds, so a failed
+// build leaves the previous dist untouched.
 func Build(root string, release bool) (*Result, error) {
+	return BuildWith(root, Options{Release: release})
+}
+
+// Options adjusts a build.
+type Options struct {
+	Release bool
+	// HookCache is a folder where preprocessor output is kept between builds.
+	// A hook is run again only when a file in its source folder has changed.
+	HookCache string
+}
+
+// BuildWith is Build with Options.
+func BuildWith(root string, opt Options) (*Result, error) {
+	release := opt.Release
 	res := &Result{}
 	p, err := loadProject(root, true)
 	if err != nil {
 		return res, err
 	}
-	b := newBuilder(p, release, filepath.Join(p.Root, "dist"))
+	cache, _ := cacheRoot()
+	for dir := range p.packages {
+		if !within(dir, p.Root) && (cache == "" || !within(dir, cache)) {
+			res.Sources = append(res.Sources, dir)
+		}
+	}
+	sort.Strings(res.Sources)
+	dist, staging := filepath.Join(p.Root, "dist"), filepath.Join(p.Root, ".dist-build")
+	b := newBuilder(p, release, staging)
+	b.hookCache = opt.HookCache
 	err = b.build(res)
 	res.Warnings = p.Warnings
-	return res, err
+	if err != nil {
+		os.RemoveAll(staging)
+		return res, err
+	}
+	return res, swapDir(staging, dist)
+}
+
+func within(dir, parent string) bool {
+	rel, err := filepath.Rel(parent, dir)
+	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
+}
+
+// swapDir replaces to with from. A file in to may be open for a moment while a
+// watch server is reading it, so the swap is retried briefly.
+func swapDir(from, to string) error {
+	var err error
+	for try := 0; try < 10; try++ {
+		if err = os.RemoveAll(to); err == nil {
+			if err = os.Rename(from, to); err == nil {
+				return nil
+			}
+		}
+		time.Sleep(30 * time.Millisecond)
+	}
+	return err
 }
 
 func newBuilder(p *Project, release bool, distDir string) *builder {
@@ -450,13 +507,43 @@ func (b *builder) process(base, rel, outPath string) (bool, error) {
 		b.p.warn("%s: skipped, %q is not installed", rel, fields[0])
 		return false, nil
 	}
+	cached := ""
+	if b.hookCache != "" {
+		cached = filepath.Join(b.hookCache, hookKey(tpl, base, rel))
+		if raw, err := os.ReadFile(cached); err == nil {
+			return true, os.WriteFile(outPath, raw, 0o644)
+		}
+	}
 	for i, fld := range fields {
 		fields[i] = strings.NewReplacer("${in}", in, "${out}", outPath).Replace(fld)
 	}
 	if out, err := exec.Command(fields[0], fields[1:]...).CombinedOutput(); err != nil {
 		return false, fmt.Errorf("%s: %s failed: %v\n%s", rel, fields[0], err, out)
 	}
+	if cached != "" {
+		if raw, err := os.ReadFile(outPath); err == nil && os.MkdirAll(b.hookCache, 0o755) == nil {
+			os.WriteFile(cached, raw, 0o644)
+		}
+	}
 	return true, nil
+}
+
+// hookKey names the cached output of one hook run. It changes when the command
+// changes or when any file in the source's top folder (styles/, scripts/)
+// changes, since a stylesheet or script may import its neighbours.
+func hookKey(command, base, rel string) string {
+	h := sha256.New()
+	fmt.Fprintf(h, "%s\x00%s\x00%s\x00", command, base, rel)
+	top := filepath.Join(base, strings.SplitN(rel, "/", 2)[0])
+	filepath.WalkDir(top, func(p string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			if info, err := d.Info(); err == nil {
+				fmt.Fprintf(h, "%s\x00%d\x00%d\x00", p, info.ModTime().UnixNano(), info.Size())
+			}
+		}
+		return nil
+	})
+	return hex.EncodeToString(h.Sum(nil))
 }
 
 // script processes a Component's $script once and returns its path below dist,
@@ -493,7 +580,7 @@ func (b *builder) styles() (string, error) {
 	}
 	defer os.RemoveAll(tmp)
 	owner := map[string]*File{}
-	var sb strings.Builder
+	var styled []*File
 	for _, c := range b.usedAll {
 		n := c.Top["$style"]
 		if n == nil {
@@ -504,21 +591,45 @@ func (b *builder) styles() (string, error) {
 			return "", errAt(c, n, "%s already belongs to %s; a stylesheet has exactly one Component", n.Value, o.Rel)
 		}
 		owner[key] = c
-		out := filepath.Join(tmp, fmt.Sprintf("%d.css", len(owner)))
-		ok, err := b.process(c.Base, n.Value, out)
-		if err != nil {
-			return "", errAt(c, n, "%v", err)
-		}
-		if !ok {
-			continue
-		}
-		css, err := os.ReadFile(out)
+		styled = append(styled, c)
+	}
+	// Each stylesheet may start an external tool, so they are processed side
+	// by side; the output keeps the order in which the Components were used.
+	rules := make([]string, len(styled))
+	errs := make([]error, len(styled))
+	limit := make(chan struct{}, runtime.NumCPU())
+	var wg sync.WaitGroup
+	for i, c := range styled {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			limit <- struct{}{}
+			defer func() { <-limit }()
+			n := c.Top["$style"]
+			out := filepath.Join(tmp, fmt.Sprintf("%d.css", i))
+			ok, err := b.process(c.Base, n.Value, out)
+			if err != nil {
+				errs[i] = errAt(c, n, "%v", err)
+				return
+			}
+			if !ok {
+				return
+			}
+			css, err := os.ReadFile(out)
+			if err != nil {
+				errs[i] = err
+				return
+			}
+			// The lower limit stops the rules at nested Component roots, so a
+			// Component's styles never reach what is placed in its Slots.
+			rules[i] = fmt.Sprintf("@scope ([data-yd=%q]) to (:scope [data-yd]) {\n%s\n}\n", c.Name, strings.TrimSpace(string(css)))
+		}()
+	}
+	wg.Wait()
+	for _, err := range errs {
 		if err != nil {
 			return "", err
 		}
-		// The lower limit stops the rules at nested Component roots, so a
-		// Component's styles never reach what is placed in its Slots.
-		fmt.Fprintf(&sb, "@scope ([data-yd=%q]) to (:scope [data-yd]) {\n%s\n}\n", c.Name, strings.TrimSpace(string(css)))
 	}
-	return sb.String(), nil
+	return strings.Join(rules, ""), nil
 }

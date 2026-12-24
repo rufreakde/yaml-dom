@@ -6,6 +6,7 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+	"sync"
 	"unicode"
 
 	"gopkg.in/yaml.v3"
@@ -99,6 +100,7 @@ type Project struct {
 	Index    *File
 	State    map[string]any
 	Warnings []string
+	warnMu   sync.Mutex
 	files    map[string]*File
 	packages map[string]*Package
 	lib      *library
@@ -108,6 +110,8 @@ type Project struct {
 }
 
 func (p *Project) warn(format string, a ...any) {
+	p.warnMu.Lock()
+	defer p.warnMu.Unlock()
 	p.Warnings = append(p.Warnings, fmt.Sprintf(format, a...))
 }
 

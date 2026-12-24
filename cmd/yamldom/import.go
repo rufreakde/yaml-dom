@@ -7,5 +7,8 @@ import (
 
 func runImport(htmlPath, outDir string) (*compiler.Result, error) {
 	res, err := importer.Import(htmlPath, outDir)
-	return (*compiler.Result)(res), err
+	if res == nil {
+		return nil, err
+	}
+	return &compiler.Result{Written: res.Written, Warnings: res.Warnings}, err
 }

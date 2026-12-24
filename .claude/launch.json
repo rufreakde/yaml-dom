@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "shop-prototype",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "examples/shop-prototype/dist"],
+      "runtimeExecutable": "go",
+      "runtimeArgs": ["run", "./cmd/yamldom", "watch", "--port", "8765", "examples/shop-prototype"],
       "port": 8765
     }
   ]

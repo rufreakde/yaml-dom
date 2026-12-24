@@ -41,6 +41,8 @@ type builder struct {
 	usedSeen map[*File]bool
 	scripts  map[*File]string
 	distDir  string
+	// hookCache, if set, keeps preprocessor output between builds.
+	hookCache string
 }
 
 func get(n *yaml.Node, key string) *yaml.Node {

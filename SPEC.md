@@ -442,12 +442,23 @@ The compiler is written in Go and ships as a single binary.
 | `yamldom init <url>` | Copies a Boilerplate as the starting point |
 | `yamldom build` | yamldom → html5 into `dist/`; adds missing Pins |
 | `yamldom build --release` | The same, without Round-trip metadata |
+| `yamldom watch [--port N]` | Builds, serves `dist/` at `http://localhost:8000`, and rebuilds on every change |
 | `yamldom import <file>` | html5 → yamldom |
 | `yamldom check` | Validates without building and never writes; fails on a missing Pin |
 
+### 15.1 Watch
+
+`yamldom watch` is for working on a Project:
+
+- It serves `dist/` over HTTP on this machine only. `--port` changes the port; `--port 0` picks a free one.
+- It follows every file in the Project (except `dist/` and hidden folders) and the local Packages the Project imports. A change to any of them, including a stylesheet partial or a script helper that only another file imports, starts a build.
+- A build under watch is a normal build, so preprocessor hooks (SCSS, TypeScript, …) run exactly as in `yamldom build`. Their output is kept between builds and a hook runs again only when a file in its source folder changed.
+- After a successful build, every page open in a browser reloads. The script that does this is added by the server and never written to `dist/`.
+- A failed build is printed with its file and line, and the last good build keeps being served. `dist/` is replaced only when a whole build succeeds; this holds for `yamldom build` too.
+
 ## 16. Implementation status
 
-The compiler lives in `cmd/yamldom`, `internal/compiler`, `internal/importer` and `internal/stdlib`. All four commands exist: `init`, `build`, `check`, `import`.
+The compiler lives in `cmd/yamldom`, `internal/compiler`, `internal/importer`, `internal/watch` and `internal/stdlib`. All five commands exist: `init`, `build`, `watch`, `check`, `import`.
 
 Not yet implemented: SVG and MathML.
 
