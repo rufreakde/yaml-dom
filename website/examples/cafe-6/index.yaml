@@ -1,0 +1,36 @@
+$import:
+  frame: features/frame.feature.yaml
+  welcome: components/welcome.comp.yaml
+  menuItem: components/menuItem.comp.yaml
+  menu: data/menu.data.yaml
+
+$head:
+  title: Kiln & Crumb
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+  reset: true
+  tokens:
+    colorInk: "#2b2622"
+    colorMuted: "#7a6f66"
+    colorLine: "#e6ddd3"
+    colorBrand: "#a4502a"
+    fontBody: Georgia, serif
+    space: 1.5rem
+
+$body:
+  - frame:
+      $slots:
+        main:
+          - welcome:
+              title: Kiln & Crumb
+              text: Coffee and fresh bakes, served in cups we fire ourselves.
+          - $each: item in ${menu}
+            $key: item.slug
+            $content:
+              - menuItem:
+                  name: ${item.name}
+                  price: ${item.price}
+                  note: ${item.note}
+                  href: /menu/${item.slug}/

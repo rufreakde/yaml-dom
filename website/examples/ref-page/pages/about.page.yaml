@@ -1,0 +1,9 @@
+$import:
+  hello: components/hello.comp.yaml
+$head:
+  title: About ${state.site}
+  meta:
+    description: Who we are
+$body:
+  - hello:
+      text: About us

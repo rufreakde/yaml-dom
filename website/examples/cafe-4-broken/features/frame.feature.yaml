@@ -1,0 +1,8 @@
+$import:
+  pageFrame: components/pageFrame.comp.yaml
+$content:
+  - pageFrame:
+      brand: Kiln & Crumb
+      $slots:
+        main:
+          - $slot: main

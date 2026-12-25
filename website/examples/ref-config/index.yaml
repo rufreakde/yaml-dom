@@ -1,0 +1,8 @@
+$import:
+  user: components/user.comp.yaml
+$head:
+  title: Config
+$body:
+  - user:
+      id: u42
+      name: Ada

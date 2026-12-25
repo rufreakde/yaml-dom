@@ -1,0 +1,14 @@
+$import:
+  pageHeader: components/pageHeader.comp.yaml
+  pageMain: components/pageMain.comp.yaml
+$head:
+  title: Fjord Goods
+  lang: en
+  charset: utf-8
+  meta:
+    description: Furniture and ceramics
+$body:
+  class: home
+  $content:
+    - pageHeader: {}
+    - pageMain: {}

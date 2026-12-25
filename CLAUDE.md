@@ -1,6 +1,6 @@
 # yamldom
 
-A YAML authoring format that compiles to HTML5, with a Go compiler. `SPEC.md` is the format, `GLOSSARY.md` the vocabulary, `docs/adr/` the reasoning.
+A YAML authoring format that compiles to HTML5, with a Go compiler. The documentation site in `website/` is the description of the format (`SPEC.md` only points there), `GLOSSARY.md` the vocabulary, `docs/adr/` the reasoning. A change to the format is made in the Reference pages under `website/src/content/docs/reference/` in the same change.
 
 ## After changing the compiler
 
@@ -19,6 +19,16 @@ Every error and warning the compiler reports must be written for the person fixi
 ## The VS Code extension
 
 `editors/vscode` is a thin wrapper that starts `yamldom lsp`; it holds no logic of its own, so editor features are changed in `internal/lsp` and `internal/compiler/editor.go`. To package it: `npm ci`, copy the root `LICENSE` beside it, then `npx vsce package`. `test/run.js` checks it inside a real VS Code and says how to run it.
+
+## The documentation site
+
+`website/` is the documentation, published to https://rufreakde.github.io/yaml-dom/ by `.github/workflows/docs.yml`. It is an Astro site that looks like an editor (VS Code's dark colours); `docs/adr/0007` says why it is not built with yamldom.
+
+- Pages are Markdown under `website/src/content/docs/<part>/`. The front matter gives `title`, `summary`, `order`; the layout prints title and summary, so a page does not repeat them. A line `<!-- pane -->` splits a page into an explanation on the left and a result on the right.
+- Sidebar entries are page titles, never file names.
+- Examples shown on the site are real Projects under `website/examples/`, built by `website/scripts/examples.mjs` with the installed `yamldom` (or `YAMLDOM`). A folder ending in `-broken` must fail; any other must build. A page pulls them in with `@file`, `@output` and `@problems` lines; never type output by hand. `website/README.md` has the authoring rules.
+- The Element, Problem, decision and glossary pages are written by `tools/docsgen` from the Standard library, the Problem catalogue, `docs/adr/` and `GLOSSARY.md`. They are not committed; change their source, not the pages.
+- To check it: `npm run build` in `website/`, then the `docs` preview, which serves it at http://localhost:8791/yaml-dom/.
 
 ## Checks
 

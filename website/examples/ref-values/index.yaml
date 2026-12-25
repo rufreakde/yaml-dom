@@ -1,0 +1,11 @@
+$import:
+  shelf: components/shelf.comp.yaml
+  books: data/books.data.yaml
+$state:
+  shop: Paper & Ink
+$head:
+  title: ${state.shop}
+$body:
+  - shelf:
+      heading: ${books.length} books at ${state.shop}
+      books: ${books}

@@ -1,0 +1,8 @@
+$import:
+  price: components/price.comp.yaml
+  badge: ../shared/components/badge.comp.yaml
+$body:
+  - price:
+      name: Oak Stool
+  - badge:
+      label: New

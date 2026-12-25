@@ -1,0 +1,17 @@
+$import:
+  card: components/card.comp.yaml
+  button: components/button.comp.yaml
+$head:
+  title: Cards
+$body:
+  - card:
+      title: Oak Stool
+      variant: featured
+      badge: New
+      tags: [oak, handmade]
+      $slots:
+        actions:
+          - button:
+              label: Buy
+  - card:
+      title: Clay Mug

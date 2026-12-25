@@ -1,0 +1,14 @@
+$inputs:
+  heading: string
+  link: string
+$root:
+  section:
+    - h1: ${heading}        # text: the Element holds only text
+    - ul:                   # a list: the Element holds only content
+        - li: One
+        - li: Two
+    - a:                    # a map: attributes, and $content for what is inside
+        href: ${link}
+        class: more
+        $content:
+          - Read more

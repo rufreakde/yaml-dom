@@ -1,0 +1,10 @@
+:scope {
+  padding: var(--space);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-soft);
+}
+
+h2 {
+  margin: 0;
+  color: var(--color-accent);
+}

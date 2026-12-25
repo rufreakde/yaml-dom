@@ -1,0 +1,8 @@
+$import:
+  profile: components/profile.comp.yaml
+$head:
+  title: Profile
+$body:
+  - profile:
+      id: u42
+      name: Ada

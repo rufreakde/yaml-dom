@@ -1,0 +1,8 @@
+$inputs:
+  title: string
+$root:
+  article:
+    class: teaser
+    $content:
+      h2: ${title}
+      p: Made to order.

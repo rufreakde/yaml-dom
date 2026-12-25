@@ -1,0 +1,18 @@
+$import:
+  hello: components/hello.comp.yaml
+$head:
+  title: Fjord Goods
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: Furniture and tableware, made to order
+  link:
+    - rel: icon
+      href: /assets/icon.svg
+  reset: true
+  tokens:
+    colorBrand: "#1f4e79"
+$body:
+  - hello:
+      text: Fjord Goods

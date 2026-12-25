@@ -1,0 +1,12 @@
+$import:
+  field: components/field.comp.yaml
+$head:
+  title: Types
+$body:
+  - field:
+      label: 5
+      max: "8"
+      required: yes please
+      options: [2, 4, 8]
+      owner: { name: Ada }
+      size: huge

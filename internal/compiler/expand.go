@@ -221,9 +221,38 @@ type passedInput struct {
 	src  *yaml.Node
 }
 
+// keywordItem explains a reserved keyword written where the name of a
+// Component, Feature or Element is expected.
+func keywordItem(f *File, nameN *yaml.Node) *Problem {
+	name := nameN.Value
+	pr := f.prob(nameN, "keyword-as-item", "`%s` cannot start an item of its own here", name).label("a keyword, not a name")
+	starters := []string{"$if", "$each"}
+	switch f.Kind {
+	case KindComp:
+		starters = []string{"$slot", "$if", "$each", "$comment"}
+	case KindFeature:
+		starters = []string{"$slot", "$if", "$each"}
+	}
+	switch name {
+	case "$else", "$content":
+		return pr.help("`%s` belongs to the `$if` or `$each` above it. Write it beside that keyword, at the same indentation, not as a new item with a `- `.", name).
+			example("- $if: ${product.badge}\n  $content:\n    - badge:\n  $else:\n    - plain:")
+	case "$key":
+		return pr.help("`$key` belongs to the `$each` above it. Write it beside `$each`, at the same indentation, not as a new item with a `- `.").
+			example("- $each: product in ${products}\n  $key: product.id\n  $content:\n    - card:")
+	case "$comment":
+		return pr.help("`$comment` writes an HTML comment into the page, and like an Element it is written only in a Component. To leave a note for yourself in %s, use a YAML comment.", f.Kind.a()).
+			example("# a note that stays in the source")
+	}
+	return pr.help("an item here starts with a name, or with one of %s.", nameList(name, starters)).suggest(name, starters, "- %s:")
+}
+
 // unknownUse explains a name in a use list that stands for nothing.
 func (b *builder) unknownUse(f *File, nameN *yaml.Node) error {
 	name := nameN.Value
+	if strings.HasPrefix(name, "$") {
+		return keywordItem(f, nameN)
+	}
 	if pkgName, member, isMember := strings.Cut(name, "."); isMember {
 		if f.Broken[pkgName] {
 			return errReported
@@ -312,7 +341,7 @@ func (b *builder) use(nameN, val *yaml.Node, f *File, sc *Scope, ex *ectx, slots
 							skip(pr.help("`%s` leaves no Slots open. A Slot is declared inside it, where the content should go.", name).
 								example("# %s\n- $slot: %s", target.Rel, sn.Value))
 						} else {
-							skip(pr.help("`%s` has %s.", name, slotList(slotNames, sn.Value)).suggest(sn.Value, slotNames, sn.Value+":\n  - %s:"))
+							skip(pr.help("`%s` has %s.", name, slotList(slotNames, sn.Value)).suggest(sn.Value, slotNames, "$slots:\n  %s:\n    - card:"))
 						}
 						continue
 					}
@@ -601,6 +630,9 @@ func firstChild(s *Spec) string {
 // that is wrong is reported and left out, so every mistake is found in one run.
 func (b *builder) element(keyN, val *yaml.Node, f *File, sc *Scope, fill fills) (*Element, error) {
 	p := b.p
+	if strings.HasPrefix(keyN.Value, "$") && keyN.Line > 0 {
+		return nil, keywordItem(f, keyN)
+	}
 	spec, err := p.findSpec(f, sc.pkg, keyN.Value)
 	if err != nil {
 		return nil, f.locate(keyN, err)
@@ -692,7 +724,7 @@ func (b *builder) element(keyN, val *yaml.Node, f *File, sc *Scope, fill fills) 
 	for _, name := range keys(spec.Attrs) {
 		if spec.Attrs[name].Required && !seen[name] {
 			skip(f.prob(keyN, "attribute-required", "`<%s>` requires the attribute `%s`", spec.Tag, name).label("`%s` is not given", name).
-				help("the HTML standard makes `%s` mandatory on `<%s>`.", name, spec.Tag).
+				help("the Spec of `<%s>` marks `%s` as required, so every use of the Element must give it.", spec.Tag, name).
 				example("- %s:\n    %s: %s", keyN.Value, name, literal(spec.Attrs[name].Type)))
 		}
 	}
@@ -744,7 +776,11 @@ func (b *builder) unknownAttribute(f *File, k *yaml.Node, spec *Spec) *Problem {
 		return pr.help("yamldom uses the HTML names, not the JavaScript ones.").replace(fixed)
 	}
 	shown, _ := nearest(k.Value, names)
-	pr.help("the closest attributes `<%s>` takes are %s.", spec.Tag, nameList("", shown)).suggest(k.Value, names, "%s: value")
+	pr.help("the closest attributes `<%s>` takes are %s.", spec.Tag, nameList("", shown)).suggest(k.Value, names, "")
+	if !pr.HasReplace {
+		pr.Help += " For a value of your own, use a `data…` attribute."
+		pr.example("data%s: value", strings.ToUpper(k.Value[:1])+k.Value[1:])
+	}
 	return pr
 }
 

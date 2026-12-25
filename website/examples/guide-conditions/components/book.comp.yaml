@@ -1,0 +1,25 @@
+$inputs:
+  title: string
+  price: number
+  cover: { enum: [paper, hard] }
+  badge: { type: string, optional: true }
+  soldOut: { type: boolean, default: false }
+$root:
+  article:
+    class: book
+    $content:
+      - h2: ${title}
+      - $if: ${badge}
+        $content:
+          - span:
+              class: badge
+              $content:
+                - ${badge}
+      - $if: ${cover} != paper
+        $content:
+          - p: Hardback
+      - $if: ${soldOut}
+        $content:
+          - p: Sold out
+        $else:
+          - p: ${price} EUR

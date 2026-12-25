@@ -1,0 +1,8 @@
+$style: styles/card.css
+$inputs:
+  value: string
+$root:
+  p:
+    class: card
+    $content:
+      - ${value}

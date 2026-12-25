@@ -1,0 +1,12 @@
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$head:
+  title: Fjord Goods
+$body:
+  - $each: product in ${products}
+    $key: product.id
+    $content:
+      - card:
+          title: ${product.name}
+          price: ${product.price}

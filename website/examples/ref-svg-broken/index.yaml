@@ -1,0 +1,7 @@
+$import:
+  figure: components/figure.comp.yaml
+$head:
+  title: SVG and MathML
+$body:
+  - figure:
+      label: Cart

@@ -1,0 +1,6 @@
+$import:
+  review: components/review.comp.yaml
+$body:
+  - review:
+      stars: 4
+      text: Sturdy and good-looking.

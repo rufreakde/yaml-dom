@@ -1,0 +1,12 @@
+$inputs:
+  name: string
+  milk: string
+  price: number
+  note: { type: string, optional: true }
+$root:
+  article:
+    - h2: ${name}
+    - p: ${milk} milk, ${price} EUR per 100 g
+    - $if: ${note}
+      $content:
+        - p: ${note}

@@ -1,0 +1,11 @@
+$import:
+  button: components/button.comp.yaml
+$inputs:
+  title: string
+$root:
+  section:
+    class: card
+    $content:
+      - h2: ${title}
+      - button:
+          label: Buy

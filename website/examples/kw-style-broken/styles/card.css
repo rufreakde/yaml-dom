@@ -1,0 +1,10 @@
+:scope {
+  border: 1px solid var(--color-line);
+  padding: 1rem;
+}
+h2 {
+  margin: 0;
+}
+p {
+  color: red;
+}

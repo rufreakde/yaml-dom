@@ -1,0 +1,9 @@
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: product in ${products}
+    $key: product.maker
+    $content:
+      - card:
+          title: ${product.name}

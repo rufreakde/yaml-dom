@@ -1,0 +1,6 @@
+$import:
+  teaser: components/teaser.comp.yaml
+$body:
+  - teaser:
+      title: Oak Stool
+      href: /stool/

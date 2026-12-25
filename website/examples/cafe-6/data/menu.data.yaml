@@ -1,0 +1,20 @@
+- slug: flat-white
+  name: Flat white
+  price: 42
+  note: Two shots, steamed milk.
+  about: Our house roast is a washed Ethiopian bean. We pull two short shots and pour milk steamed to 60 degrees over them.
+- slug: cardamom-bun
+  name: Cardamom bun
+  price: 38
+  note: Baked every morning.
+  about: A soft knotted bun with freshly ground cardamom and pearl sugar. The first tray leaves the oven at half past seven.
+- slug: rye-toast
+  name: Rye toast with butter
+  price: 30
+  note: Sourdough rye, salted butter.
+  about: Two slices of our own sourdough rye, toasted dark, with salted butter from the dairy up the road.
+- slug: plum-cake
+  name: Plum cake
+  price: 45
+  note: A thick slice, with cream.
+  about: Baked with late plums and a little almond. Served slightly warm with whipped cream.

@@ -1,0 +1,10 @@
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Oak Stool
+      price: cheap
+      variant: huge
+  - card:
+      titel: Clay Mug
+      price: 18

@@ -1,0 +1,11 @@
+$inputs:
+  name: string
+  price: number
+  badge: { type: string, optional: true }
+$root:
+  li:
+    - ${name}, ${price} EUR
+    - $if: ${badge}
+      $content:
+        - " "
+        - strong: ${badge}

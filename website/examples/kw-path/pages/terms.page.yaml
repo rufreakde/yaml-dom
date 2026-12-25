@@ -1,0 +1,6 @@
+$import:
+  heading: components/heading.comp.yaml
+$path: legal/terms
+$body:
+  - heading:
+      text: Terms of sale

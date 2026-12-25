@@ -1,0 +1,16 @@
+$import:
+  poster: components/poster.comp.yaml
+$head:
+  title: Fenwick Print Shop
+  fonts:
+    - fontFamily: Fenwick
+      src: assets/fonts/fenwick.woff2
+      fontWeight: 400 700
+      fontDisplay: swap
+  tokens:
+    fontDisplay: Fenwick, Georgia, serif
+    fontBody: system-ui, sans-serif
+$body:
+  - poster:
+      title: Posters, cards and menus
+      text: Printed on a 1962 letterpress.

@@ -1,0 +1,13 @@
+$import:
+  layout: features/layout.feature.yaml
+  text: components/text.comp.yaml
+$head:
+  title: Contact · ${state.site}
+$body:
+  - layout:
+      contactCurrent: page
+      $slots:
+        main:
+          - text:
+              heading: Contact
+              body: Call 555 0142 or come by the jetty.

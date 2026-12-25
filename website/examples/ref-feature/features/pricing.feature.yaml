@@ -1,0 +1,12 @@
+$import:
+  card: components/card.comp.yaml
+$script: scripts/pricing.js
+$inputs:
+  plans: list
+$content:
+  - $each: plan in ${plans}
+    $key: plan.slug
+    $content:
+      - card:
+          title: ${plan.name}
+          price: ${plan.price}

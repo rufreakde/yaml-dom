@@ -1,0 +1,6 @@
+$inputs:
+  title: string
+  text: string
+$root:
+  h2: ${title}
+  p: ${text}

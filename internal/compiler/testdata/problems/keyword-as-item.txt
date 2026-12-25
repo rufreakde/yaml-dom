@@ -1,0 +1,44 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $if: ${products}
+    $content:
+      - card:
+          title: Shop
+  - $else:
+      - card:
+          title: Empty
+-- expect --
+error: `$else` cannot start an item of its own here
+  --> index.yaml:9:5
+   |
+ 9 |   - $else:
+   |     ^^^^^ a keyword, not a name
+   |
+help: `$else` belongs to the `$if` or `$each` above it. Write it beside that keyword, at the same indentation, not as a new item with a `- `.
+   |
+   |   - $if: ${product.badge}
+   |     $content:
+   |       - badge:
+   |     $else:
+   |       - plain:

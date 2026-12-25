@@ -1,0 +1,9 @@
+$inputs:
+  title: string
+  price: number
+$root:
+  article:
+    class: card
+    $content:
+      - h2: ${title}
+      - p: ${price} EUR

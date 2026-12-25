@@ -1,0 +1,14 @@
+$inputs:
+  name: string
+  km: number
+  text: string
+$root:
+  article:
+    - h1: ${name}
+    - p: ${km} km
+    - p: ${text}
+    - p:
+        - a:
+            href: /
+            $content:
+              - All walks

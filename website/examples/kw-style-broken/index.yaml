@@ -1,0 +1,11 @@
+$import:
+  card: components/card.comp.yaml
+  teaser: components/teaser.comp.yaml
+$head:
+  tokens:
+    colorLine: "#d0d7de"
+$body:
+  - card:
+      title: Oak Stool
+  - teaser:
+      value: Solid oak, oiled by hand.

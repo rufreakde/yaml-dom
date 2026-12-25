@@ -1,0 +1,8 @@
+$import:
+  stock: components/stock.comp.yaml
+$body:
+  - stock:
+      name: Oak Stool
+      left: 4
+  - stock:
+      name: Clay Mug

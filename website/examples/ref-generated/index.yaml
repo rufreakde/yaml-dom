@@ -1,0 +1,22 @@
+$import:
+  hero: components/hero.comp.yaml
+  pricing: features/pricing.feature.yaml
+  button: components/button.comp.yaml
+$head:
+  title: Plans
+  tokens:
+    colorBrand: "#0a5"
+$body:
+  - hero:
+      $id: top
+      title: Plans
+  - hero:
+      title: Compare
+      $slots:
+        action:
+          - button:
+              label: Start
+  - pricing:
+      plans:
+        - { slug: free, name: Free }
+        - { slug: pro, name: Pro }

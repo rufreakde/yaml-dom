@@ -1,0 +1,3 @@
+$root:
+  ul:
+    - $slot: rows

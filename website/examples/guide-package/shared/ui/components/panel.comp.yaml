@@ -1,0 +1,8 @@
+$inputs:
+  title: string
+$root:
+  section:
+    class: panel
+    $content:
+      - h2: ${title}
+      - $slot: actions

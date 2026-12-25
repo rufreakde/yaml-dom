@@ -1,0 +1,21 @@
+$import:
+  frame: components/frame.comp.yaml
+  navLink: components/navLink.comp.yaml
+$inputs:
+  homeCurrent: { type: string, optional: true }
+  contactCurrent: { type: string, optional: true }
+$content:
+  - frame:
+      site: ${state.site}
+      $slots:
+        nav:
+          - navLink:
+              label: Home
+              href: /
+              current: ${homeCurrent}
+          - navLink:
+              label: Contact
+              href: /contact/
+              current: ${contactCurrent}
+        main:
+          - $slot: main

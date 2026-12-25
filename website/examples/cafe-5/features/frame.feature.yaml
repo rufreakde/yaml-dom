@@ -1,0 +1,16 @@
+$import:
+  pageFrame: components/pageFrame.comp.yaml
+  navLink: components/navLink.comp.yaml
+$content:
+  - pageFrame:
+      brand: Kiln & Crumb
+      $slots:
+        nav:
+          - navLink:
+              label: Menu
+              href: /
+          - navLink:
+              label: Opening hours
+              href: /hours/
+        main:
+          - $slot: main

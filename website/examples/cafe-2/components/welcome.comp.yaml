@@ -1,0 +1,14 @@
+$inputs:
+  title: string
+  text: string
+  address: { type: string, default: 12 Potters Lane }
+$root:
+  section:
+    class: welcome
+    $content:
+      - h1: ${title}
+      - p: ${text}
+      - p:
+          - "Find us at "
+          - strong: ${address}
+          - .

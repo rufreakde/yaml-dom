@@ -1,0 +1,5 @@
+$import:
+  ui: ./ui
+$body:
+  - ui.button:
+      label: Add to basket

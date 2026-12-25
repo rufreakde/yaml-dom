@@ -1,0 +1,8 @@
+$name: user-card
+$void: false
+$categories: [flow]
+$attributes:
+  userId: { type: string, required: true }
+  size: { enum: [small, large] }
+  compact: boolean
+$content: phrasing

@@ -1,0 +1,9 @@
+$import:
+  list: components/list.comp.yaml
+  shop: data/shops.data.yaml
+$head:
+  title: ${shop.name}
+$body:
+  - list:
+      heading: ${shop.name}, since ${shop.founded}
+      items: ${shop.products}

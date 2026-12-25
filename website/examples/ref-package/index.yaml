@@ -1,0 +1,9 @@
+$import:
+  ui: shared/ui
+$head:
+  title: Plans
+$body:
+  - ui.button:
+      label: Pro for ${ui.prices.pro} EUR
+  - ui.button:
+      label: Team for ${ui.prices.team} EUR

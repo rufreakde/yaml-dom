@@ -1,0 +1,9 @@
+$import:
+  hello: components/hello.comp.yaml
+  products: data/products.data.yaml
+$each: product in ${products}
+$head:
+  title: ${product.name}
+$body:
+  - hello:
+      text: ${product.name}

@@ -1,0 +1,14 @@
+$inputs:
+  site: string
+$root:
+  div:
+    class: frame
+    $content:
+      - header:
+          - strong: ${site}
+          - nav:
+              - $slot: nav
+      - main:
+          - $slot: main
+      - footer:
+          - small: ${site}, Harbour Road 3

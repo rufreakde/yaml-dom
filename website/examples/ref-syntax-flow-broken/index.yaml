@@ -1,0 +1,8 @@
+$import:
+  note: components/note.comp.yaml
+$state:
+  heading: Three forms
+$head:
+  title: Forms
+$body:
+  - note: { heading: ${state.heading}, link: /pricing }

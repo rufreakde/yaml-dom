@@ -1,0 +1,7 @@
+$name: shop-rating
+$void: false
+$categories: [flow, phrasing]
+$attributes:
+  stars: { type: number, required: true }
+  size: { enum: [small, large] }
+$content: phrasing

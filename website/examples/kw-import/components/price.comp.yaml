@@ -1,0 +1,12 @@
+$import:
+  money: specs/money.spec.yaml
+$inputs:
+  name: string
+  amount: number
+$root:
+  p:
+    - "${name}: "
+    - money:
+        currency: EUR
+        $content:
+          - ${amount}

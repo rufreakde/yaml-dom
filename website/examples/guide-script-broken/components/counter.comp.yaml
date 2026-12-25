@@ -1,0 +1,12 @@
+$script: scripts/count.js
+$inputs:
+  label: string
+$root:
+  div:
+    class: counter
+    $content:
+      - button:
+          type: button
+          $content:
+            - ${label}
+      - output: "0"

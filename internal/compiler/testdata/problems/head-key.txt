@@ -39,4 +39,4 @@ help: `$head` may hold `base`, `dir`, `fonts`, `lang`, `link`, `meta`, `reset`, 
    |   $head:
    |     title: Home
    |     lang: en
-   |     # not: base
+   |     # base is one of the keys

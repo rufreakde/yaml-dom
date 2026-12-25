@@ -1,0 +1,6 @@
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Oak Stool
+      text: Made to order in two weeks.

@@ -1,0 +1,9 @@
+$style: styles/card.css
+$inputs:
+  title: string
+$root:
+  article:
+    class: card
+    $content:
+      - h2: ${title}
+      - $slot: body

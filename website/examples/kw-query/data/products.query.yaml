@@ -1,0 +1,2 @@
+$db: data/shop.sqlite
+$query: SELECT slug, name, price, badge FROM products WHERE price < 200 ORDER BY price

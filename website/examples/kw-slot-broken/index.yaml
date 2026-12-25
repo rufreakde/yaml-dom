@@ -1,0 +1,6 @@
+$import:
+  frame: features/frame.feature.yaml
+  note: components/note.comp.yaml
+$body:
+  - frame: {}
+  - $slot: main

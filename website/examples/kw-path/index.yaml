@@ -1,0 +1,5 @@
+$import:
+  heading: components/heading.comp.yaml
+$body:
+  - heading:
+      text: Fjord Goods

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+
+# written by scripts/examples.mjs and tools/docsgen
+src/generated/
+src/content/docs/reference/elements/
+src/content/docs/problems/messages/
+src/content/docs/background/decisions/
+src/content/docs/background/glossary.md

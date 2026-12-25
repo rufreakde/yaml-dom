@@ -1,0 +1,13 @@
+$import:
+  rating: specs/rating.spec.yaml
+$inputs:
+  stars: number
+  text: string
+$root:
+  p:
+    - rating:
+        stars: ${stars}
+        size: small
+        $content:
+          - ${stars} of 5
+    - " ${text}"

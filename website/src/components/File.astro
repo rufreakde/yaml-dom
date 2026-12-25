@@ -1,0 +1,17 @@
+---
+// A file, shown with its name over the code.
+import { Code } from 'astro:components';
+
+interface Props {
+  name: string;
+  code: string;
+  lang?: string;
+}
+const { name, code } = Astro.props;
+const lang = Astro.props.lang ?? (name.endsWith('.html') ? 'html' : name.endsWith('.css') ? 'css' : 'yaml');
+---
+
+<div class="file">
+  <span class="name">{name}</span>
+  <Code code={code.replace(/\n$/, '')} lang={lang as any} theme="dark-plus" />
+</div>

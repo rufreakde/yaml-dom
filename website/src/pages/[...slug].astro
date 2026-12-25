@@ -1,0 +1,19 @@
+---
+// Every documentation page: a Markdown file under src/content/docs. Its title,
+// tags and summary are put at the top by src/lib/panes.mjs.
+import { getCollection, render } from 'astro:content';
+import Shell from '../layouts/Shell.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('docs');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { title, summary, pane, generated } = page.data;
+---
+
+<Shell title={title} description={summary} current={page.id} pane={pane} source={generated ? undefined : `website/src/content/docs/${page.id}.md`}>
+  <Content />
+</Shell>

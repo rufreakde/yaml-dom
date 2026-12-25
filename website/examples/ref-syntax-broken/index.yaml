@@ -1,0 +1,8 @@
+$import:
+  note: components/note.comp.yaml
+$head:
+  title: Sale: 20% off
+$body:
+  - note:
+      heading: Three forms
+      link: /pricing

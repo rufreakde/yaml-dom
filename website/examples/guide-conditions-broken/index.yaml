@@ -1,0 +1,22 @@
+$import:
+  books: data/books.data.yaml
+  book: components/book.comp.yaml
+  heading: components/heading.comp.yaml
+$state:
+  shelf: nature
+$head:
+  title: Quire Books
+$body:
+  - heading:
+      text: On the ${state.shelf} shelf
+  - $each: item in ${books}
+    $key: item.id
+    $content:
+      - $if: ${item.shelf} == ${state.shelf}
+        $content:
+          - book:
+              title: ${item.title}
+              price: ${item.price}
+              cover: ${item.cover}
+              badge: ${item.badge}
+              soldOut: ${item.soldOut}

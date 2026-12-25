@@ -1,0 +1,15 @@
+$import:
+  plants: data/plants.data.yaml
+  plantList: components/plantList.comp.yaml
+  plantCard: components/plantCard.comp.yaml
+$head:
+  title: Mossbank Nursery
+$body:
+  - plantList:
+      plants: ${plants}
+  - $each: plant in ${plants}
+    $key: plant.id
+    $content:
+      - plantCard:
+          name: ${plant.name}
+          light: ${plant.light}

@@ -1,0 +1,12 @@
+$import:
+  welcome: components/welcome.comp.yaml
+
+$head:
+  title: Kiln & Crumb
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+
+$body:
+  - welcome: {}

@@ -1,0 +1,9 @@
+$import:
+  counter: components/counter.comp.yaml
+$head:
+  title: Tally
+$body:
+  - counter:
+      label: Count a cup
+  - counter:
+      label: Count another

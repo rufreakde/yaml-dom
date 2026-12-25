@@ -1,0 +1,4 @@
+$export:
+  button: components/button.comp.yaml
+$import:
+  icons: ./icons

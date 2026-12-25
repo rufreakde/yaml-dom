@@ -1,0 +1,4 @@
+$inputs:
+  name: string
+$root:
+  p: ${name}

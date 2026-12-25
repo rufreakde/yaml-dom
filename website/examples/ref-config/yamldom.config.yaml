@@ -1,0 +1,8 @@
+depth: 4
+stdlib:
+  - html5
+names:
+  dataUserID: data-user-id
+preprocess:
+  .scss: sass --no-source-map ${in} ${out}
+  .ts: esbuild ${in} --outfile=${out}

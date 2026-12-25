@@ -1,0 +1,9 @@
+$import:
+  list: components/list.comp.yaml
+  products: data/products.query.yaml
+$head:
+  title: Products
+$body:
+  - list:
+      heading: ${products.length} products
+      items: ${products}

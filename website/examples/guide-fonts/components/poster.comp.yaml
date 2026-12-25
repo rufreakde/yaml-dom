@@ -1,0 +1,8 @@
+$style: styles/poster.css
+$inputs:
+  title: string
+  text: string
+$root:
+  section:
+    - h1: ${title}
+    - p: ${text}

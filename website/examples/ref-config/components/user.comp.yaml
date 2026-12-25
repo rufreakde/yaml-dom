@@ -1,0 +1,9 @@
+$inputs:
+  id: string
+  name: string
+$root:
+  p:
+    dataUserID: ${id}
+    dataTeamName: core
+    $content:
+      - ${name}

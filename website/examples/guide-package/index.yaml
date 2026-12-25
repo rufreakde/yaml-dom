@@ -1,0 +1,12 @@
+$import:
+  ui: ./shared/ui
+$head:
+  title: Wren Cycles
+$body:
+  - ui.panel:
+      title: Book a repair
+      $slots:
+        actions:
+          - ui.button:
+              label: Choose a day
+              href: /book/

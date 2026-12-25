@@ -1,0 +1,10 @@
+$style: styles/notice.css
+$inputs:
+  title: string
+  text: string
+$root:
+  aside:
+    class: notice
+    $content:
+      - h2: ${title}
+      - p: ${text}

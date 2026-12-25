@@ -1,0 +1,11 @@
+name: Fjord Goods
+founded: 2019
+open: true
+products:
+  - id: stool
+    name: Oak Stool
+    price: 129
+  - id: mug
+    name: Clay Mug
+    price: 18
+    badge: New

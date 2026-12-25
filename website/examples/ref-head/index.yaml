@@ -1,0 +1,39 @@
+$import:
+  hello: components/hello.comp.yaml
+$state:
+  site: Fjord Goods
+$head:
+  title: ${state.site}
+  lang: en
+  dir: ltr
+  charset: utf-8
+  base: https://fjord.example/
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: Furniture and ceramics
+  link:
+    - rel: icon
+      href: assets/icon.svg
+    - rel: preload
+      href: assets/fonts/inter.woff2
+      as: font
+      type: font/woff2
+      crossorigin: anonymous
+  script:
+    - src: https://stats.example/count.js
+      defer: true
+  reset: true
+  tokens:
+    colorBrand: "#0a5"
+    fontBody: Inter, system-ui, sans-serif
+  fonts:
+    - fontFamily: Inter
+      src: assets/fonts/inter.woff2
+      fontWeight: 100 900
+      fontDisplay: swap
+$body:
+  class: home
+  dataTheme: light
+  $content:
+    - hello:
+        text: Welcome to ${state.site}

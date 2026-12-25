@@ -1,0 +1,17 @@
+$inputs:
+  heading: string
+  books: list
+$root:
+  section:
+    - h1: ${heading}
+    - ul:
+        - $each: book in ${books}
+          $key: book.slug
+          $content:
+            - li:
+                - strong: ${book.title}
+                - " by ${book.author.name}"
+                - $if: ${book.note}
+                  $content:
+                    - em: " (${book.note})"
+    - p: Sold by ${state.shop}. Write $${name} to insert a value.

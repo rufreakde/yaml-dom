@@ -1,0 +1,6 @@
+- slug: free
+  name: Free
+  price: 0
+- slug: pro
+  name: Pro
+  price: 12

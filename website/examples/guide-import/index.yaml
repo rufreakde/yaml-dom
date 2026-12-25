@@ -1,0 +1,14 @@
+$import:
+  pageHeader: components/pageHeader.comp.yaml
+  pageMain: components/pageMain.comp.yaml
+  pageFooter: components/pageFooter.comp.yaml
+$head:
+  title: Otter Street Bakery
+  lang: en
+  charset: utf-8
+  meta:
+    description: Bread from a wood oven.
+$body:
+  - pageHeader: {}
+  - pageMain: {}
+  - pageFooter: {}

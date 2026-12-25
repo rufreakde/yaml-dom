@@ -1,0 +1,14 @@
+$import:
+  frame: features/frame.feature.yaml
+  openingHours: components/openingHours.comp.yaml
+  hours: data/hours.data.yaml
+
+$head:
+  title: Opening hours · Kiln & Crumb
+
+$body:
+  - frame:
+      $slots:
+        main:
+          - openingHours:
+              days: ${hours}

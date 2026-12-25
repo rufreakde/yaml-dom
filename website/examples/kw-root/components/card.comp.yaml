@@ -1,0 +1,9 @@
+$inputs:
+  title: string
+  text: string
+$root:
+  section:
+    class: card
+    $content:
+      - h2: ${title}
+      - p: ${text}

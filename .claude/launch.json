@@ -4,8 +4,31 @@
     {
       "name": "examples",
       "runtimeExecutable": "go",
-      "runtimeArgs": ["run", "./cmd/yamldom", "watch", "--port", "8765", "./examples/..."],
+      "runtimeArgs": [
+        "run",
+        "./cmd/yamldom",
+        "watch",
+        "--port",
+        "8765",
+        "./examples/..."
+      ],
       "port": 8765
+    },
+    {
+      "name": "docs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "website",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "8791",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 8791
     }
   ]
 }

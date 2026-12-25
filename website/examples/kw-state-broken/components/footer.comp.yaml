@@ -1,0 +1,4 @@
+$root:
+  footer:
+    - p: ${state.shop.name}, ${state.shop.town}
+    - p: Open since ${state.founded}

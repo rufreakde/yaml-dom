@@ -1,0 +1,13 @@
+$import:
+  card: components/card.comp.yaml
+  text: components/text.comp.yaml
+$head:
+  tokens:
+    colorLine: "#d0d7de"
+$body:
+  - card:
+      title: Oak Stool
+      $slots:
+        body:
+          - text:
+              value: Solid oak, oiled by hand.

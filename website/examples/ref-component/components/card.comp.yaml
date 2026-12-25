@@ -1,0 +1,26 @@
+$style: styles/card.css
+$script: scripts/card.js
+$inputs:
+  title: string
+  variant: { enum: [plain, featured], default: plain }
+  badge: { type: string, optional: true }
+  tags: { type: list, default: [] }
+$root:
+  section:
+    class: card card--${variant}
+    $content:
+      - $comment: one card
+      - h2: ${title}
+      - $if: ${badge}
+        $content:
+          - span: ${badge}
+        $else:
+          - span: Classic
+      - ul:
+          - $each: tag in ${tags}
+            $content:
+              - li: ${tag}
+      - div:
+          class: actions
+          $content:
+            - $slot: actions

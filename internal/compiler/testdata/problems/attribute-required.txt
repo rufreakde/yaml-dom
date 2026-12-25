@@ -20,7 +20,7 @@ error: `<user-card>` requires the attribute `userId`
  5 |     - userCard:
    |       ^^^^^^^^ `userId` is not given
    |
-help: the HTML standard makes `userId` mandatory on `<user-card>`.
+help: the Spec of `<user-card>` marks `userId` as required, so every use of the Element must give it.
    |
    |   - userCard:
    |       userId: some text

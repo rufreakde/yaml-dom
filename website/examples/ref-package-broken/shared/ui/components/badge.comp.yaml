@@ -1,0 +1,4 @@
+$inputs:
+  text: string
+$root:
+  span: ${text}

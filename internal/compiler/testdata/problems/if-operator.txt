@@ -1,0 +1,44 @@
+-- components/card.comp.yaml --
+$inputs:
+  title: string
+  kind: { enum: [calm, loud], default: calm }
+  count: { type: number, optional: true }
+$root:
+  article:
+    - h2: ${title}
+    - $slot: body
+-- data/products.data.yaml --
+- id: stool
+  name: Oak Stool
+  price: 129
+  brand: Fjord
+- id: mug
+  name: Clay Mug
+  price: 18
+  brand: Fjord
+-- index.yaml --
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: product in ${products}
+    $key: product.id
+    $content:
+      - $if: ${product.price} > 100
+        $content:
+          - card:
+              title: ${product.name}
+-- expect --
+error: `$if` does not know `>`
+  --> index.yaml:8:31
+   |
+ 8 |       - $if: ${product.price} > 100
+   |                               ^ not something `$if` can do
+   |
+help: `$if` tests whether a value is present, or whether two are equal (`==`, `!=`). Anything else is worked out in the data: add a value there that says what you want to know, and test that.
+   |
+   |   # in the data
+   |   onSale: true
+   |
+   |   # in the page
+   |   - $if: ${product.onSale}

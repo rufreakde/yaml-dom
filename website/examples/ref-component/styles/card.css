@@ -1,0 +1,3 @@
+:scope { border: 1px solid #ccc; padding: 1rem; }
+:scope.card--featured { border-color: #0a5; }
+h2 { margin: 0; }

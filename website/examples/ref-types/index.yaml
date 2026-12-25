@@ -1,0 +1,19 @@
+$import:
+  field: components/field.comp.yaml
+$head:
+  title: Types
+$body:
+  - field:
+      label: Seats
+      max: 8
+      required: true
+      options: [2, 4, 8]
+      owner: { name: Ada, mail: ada@example.com }
+      size: large
+      hint: How many?
+  - field:
+      label: Guests
+      max: 2.5
+      required: false
+      options: []
+      owner: { name: Lin }

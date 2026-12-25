@@ -1,0 +1,13 @@
+$inputs:
+  title: string
+$root:
+  section:
+    class: panel
+    $content:
+      - h2: ${title}
+      - div:
+          class: panel-body
+          $content:
+            - $slot: body
+      - footer:
+          - $slot: actions

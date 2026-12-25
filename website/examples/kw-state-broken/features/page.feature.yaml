@@ -1,0 +1,4 @@
+$import:
+  footer: components/footer.comp.yaml
+$content:
+  - footer: {}

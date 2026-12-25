@@ -1,0 +1,15 @@
+$import:
+  hello: components/hello.comp.yaml
+$state:
+  site: Fjord Goods
+$head:
+  title: ${state.site}
+  lang: en
+  meta:
+    viewport: width=device-width, initial-scale=1
+    description: Furniture and ceramics
+  tokens:
+    colorBrand: "#0a5"
+$body:
+  - hello:
+      text: Welcome to ${state.site}

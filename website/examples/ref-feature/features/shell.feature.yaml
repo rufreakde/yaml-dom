@@ -1,0 +1,13 @@
+$import:
+  frame: components/frame.comp.yaml
+  topBar: components/topBar.comp.yaml
+$inputs:
+  site: string
+$content:
+  - frame:
+      $slots:
+        header:
+          - topBar:
+              title: ${site}
+        main:
+          - $slot: main

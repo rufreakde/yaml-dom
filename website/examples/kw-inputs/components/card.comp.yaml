@@ -1,0 +1,15 @@
+$inputs:
+  title: string
+  price: number
+  variant: { enum: [plain, featured], default: plain }
+  stock: { type: number, default: 0 }
+  badge: { type: string, optional: true }
+$root:
+  article:
+    class: card card--${variant}
+    $content:
+      - h2: ${title}
+      - p: ${price} EUR, ${stock} in stock
+      - $if: ${badge}
+        $content:
+          - strong: ${badge}

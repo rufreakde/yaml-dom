@@ -1,0 +1,11 @@
+$import:
+  page: features/page.feature.yaml
+$state:
+  shop:
+    name: Fjord Goods
+    city: Bergen
+  links: [mail, phone, post]
+$head:
+  title: ${state.shop.name}
+$body:
+  - page: {}

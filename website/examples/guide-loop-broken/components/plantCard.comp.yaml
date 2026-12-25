@@ -1,0 +1,9 @@
+$inputs:
+  name: string
+  light: string
+$root:
+  article:
+    class: plantCard
+    $content:
+      - h2: ${name}
+      - p: ${light}

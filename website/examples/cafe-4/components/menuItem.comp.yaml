@@ -1,0 +1,14 @@
+$inputs:
+  name: string
+  price: number
+  note: string
+$root:
+  article:
+    class: menuItem
+    $content:
+      - h3: ${name}
+      - p: ${note}
+      - p:
+          class: price
+          $content:
+            - ${price} kr

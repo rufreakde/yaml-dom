@@ -1,0 +1,10 @@
+$import:
+  card: components/card.comp.yaml
+  products: data/products.data.yaml
+$body:
+  - $each: product of ${products}
+    $key: product.slug
+    $content:
+      - card:
+          title: ${product.name}
+          tags: ${product.tags}

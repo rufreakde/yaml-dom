@@ -1,0 +1,15 @@
+$import:
+  walks: data/walks.data.yaml
+  walk: components/walk.comp.yaml
+
+$each: walk in ${walks}
+$path: walks
+
+$head:
+  title: ${walk.name}
+
+$body:
+  - walk:
+      name: ${walk.name}
+      km: ${walk.km}
+      text: ${walk.text}

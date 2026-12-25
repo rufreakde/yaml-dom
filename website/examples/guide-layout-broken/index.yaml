@@ -1,0 +1,16 @@
+$import:
+  layout: features/layout.feature.yaml
+  text: components/text.comp.yaml
+$state:
+  site: Tern Boat Hire
+$head:
+  title: ${state.site}
+  lang: en
+$body:
+  - layout:
+      homeCurrent: page
+      $slots:
+        main:
+          - text:
+              heading: Rowing boats by the hour
+              body: Six wooden boats, life jackets in every size.

@@ -1,0 +1,11 @@
+$import:
+  hero: components/hero.comp.yaml
+$head:
+  title: Plans
+$body:
+  - hero:
+      $id: top
+      title: Plans
+  - hero:
+      $id: top
+      title: Compare

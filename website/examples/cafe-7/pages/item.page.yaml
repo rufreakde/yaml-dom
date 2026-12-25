@@ -1,0 +1,21 @@
+$import:
+  frame: features/frame.feature.yaml
+  itemDetail: components/itemDetail.comp.yaml
+  menu: data/menu.data.yaml
+
+$each: item in ${menu}
+$path: menu/${item.slug}
+
+$head:
+  title: ${item.name} · Kiln & Crumb
+  meta:
+    description: ${item.note}
+
+$body:
+  - frame:
+      $slots:
+        main:
+          - itemDetail:
+              name: ${item.name}
+              price: ${item.price}
+              about: ${item.about}

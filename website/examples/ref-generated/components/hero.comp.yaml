@@ -1,0 +1,6 @@
+$inputs:
+  title: string
+$root:
+  header:
+    - h1: ${title}
+    - $slot: action

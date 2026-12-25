@@ -1,0 +1,11 @@
+$import:
+  hello: components/hello.comp.yaml
+$head:
+  title: Fjord Goods
+  keywords: oak, clay
+  link:
+    - rel: stylesheet
+      href: https://fonts.example/css?family=Inter
+$body:
+  - hello:
+      text: Welcome

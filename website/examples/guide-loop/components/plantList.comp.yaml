@@ -1,0 +1,13 @@
+$inputs:
+  plants: list
+$root:
+  section:
+    class: plantList
+    $content:
+      - h1: ${plants.length} plants in stock
+      - ul:
+          - $each: plant in ${plants}
+            $content:
+              - li:
+                  - strong: ${plant.name}
+                  - ", ${plant.light}"

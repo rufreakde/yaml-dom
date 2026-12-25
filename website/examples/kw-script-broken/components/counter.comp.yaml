@@ -1,0 +1,9 @@
+$script: scripts/count.js
+$inputs:
+  label: string
+$root:
+  button:
+    type: button
+    class: counter
+    $content:
+      - ${label}

@@ -1,0 +1,12 @@
+$import:
+  section: components/section.comp.yaml
+  jump: components/jump.comp.yaml
+$body:
+  - jump:
+      to: delivery
+      label: Jump to delivery
+  - section:
+      title: Our workshop
+  - section:
+      $id: delivery
+      title: Delivery

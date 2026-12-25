@@ -1,0 +1,26 @@
+$import:
+  welcome: components/welcome.comp.yaml
+  menuItem: components/menuItem.comp.yaml
+
+$head:
+  title: Kiln & Crumb
+  lang: en
+  charset: utf-8
+  meta:
+    viewport: width=device-width, initial-scale=1
+
+$body:
+  - welcome:
+      title: Kiln & Crumb
+  - menuItem:
+      name: Flat white
+      price: forty-two
+      note: Two shots, steamed milk.
+  - menuItem:
+      nmae: Cardamom bun
+      price: 38
+      note: Baked every morning.
+  - menuItem:
+      name: Rye toast with butter
+      price: 30
+      note: Sourdough rye, salted butter.

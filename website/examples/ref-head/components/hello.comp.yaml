@@ -1,0 +1,5 @@
+$style: styles/hello.css
+$inputs:
+  text: string
+$root:
+  h1: ${text}

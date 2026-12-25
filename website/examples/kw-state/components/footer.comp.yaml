@@ -1,0 +1,4 @@
+$root:
+  footer:
+    - p: ${state.shop.name}, ${state.shop.city}
+    - p: ${state.links.length} ways to reach us

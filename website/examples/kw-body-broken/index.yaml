@@ -1,0 +1,8 @@
+$import:
+  banner: components/banner.comp.yaml
+$head:
+  title: Fjord Goods
+$body:
+  - h1: Fjord Goods
+  - banner:
+      text: Free delivery this week

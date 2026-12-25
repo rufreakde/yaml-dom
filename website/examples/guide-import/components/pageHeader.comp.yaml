@@ -1,0 +1,16 @@
+$root:
+  header:
+    - a:
+        href: /
+        $content:
+          - Otter Street Bakery
+    - nav:
+        - a:
+            href: /bread/
+            $content:
+              - Bread
+        - ' '
+        - a:
+            href: /visit/
+            $content:
+              - Visit

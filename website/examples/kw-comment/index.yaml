@@ -1,0 +1,5 @@
+$import:
+  notice: components/notice.comp.yaml
+$body:
+  - notice:
+      text: Closed on Sundays

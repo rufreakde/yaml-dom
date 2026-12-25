@@ -1,0 +1,12 @@
+$import:
+  card: components/card.comp.yaml
+$body:
+  - card:
+      title: Oak Stool
+      price: 129
+      variant: featured
+      stock: 4
+      badge: New
+  - card:
+      title: Clay Mug
+      price: 18

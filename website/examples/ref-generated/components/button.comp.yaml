@@ -1,0 +1,8 @@
+$style: styles/button.css
+$inputs:
+  label: string
+$root:
+  button:
+    type: button
+    $content:
+      - ${label}

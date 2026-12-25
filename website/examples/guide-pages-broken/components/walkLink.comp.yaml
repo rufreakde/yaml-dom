@@ -1,0 +1,9 @@
+$inputs:
+  name: string
+  href: string
+$root:
+  p:
+    - a:
+        href: ${href}
+        $content:
+          - ${name}

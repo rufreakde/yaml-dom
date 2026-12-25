@@ -1,0 +1,9 @@
+- id: fern
+  name: Lady fern
+  light: Shade
+- id: thyme
+  name: Creeping thyme
+  light: Full sun
+- id: fern
+  name: Blue sedge
+  light: Half shade

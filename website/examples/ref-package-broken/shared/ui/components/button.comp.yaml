@@ -1,0 +1,7 @@
+$inputs:
+  label: string
+$root:
+  button:
+    type: button
+    $content:
+      - ${label} at ${state.shop}

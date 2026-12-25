@@ -1,0 +1,10 @@
+$style: styles/navLink.css
+$inputs:
+  label: string
+  href: string
+$root:
+  a:
+    href: ${href}
+    class: navLink
+    $content:
+      - ${label}

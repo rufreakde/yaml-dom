@@ -1,0 +1,10 @@
+$root:
+  section:
+    class: welcome
+    $content:
+      - h1: Kiln & Crumb
+      - p: Coffee and fresh bakes, served in cups we fire ourselves.
+      - p:
+          - "Find us at "
+          - strong: 12 Potters Lane
+          - .

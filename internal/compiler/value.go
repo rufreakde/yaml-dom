@@ -279,6 +279,33 @@ func (s *Scope) eval(n *yaml.Node) (any, error) {
 
 var compareRe = regexp.MustCompile(`^(.+?)\s+(==|!=)\s+(.+)$`)
 
+// Operators that look as if $if might know them. Outside ${…} each is a
+// mistake: the text would otherwise count as present and the test always hold.
+var notAnOperator = regexp.MustCompile(`<=|>=|==|!=|&&|\|\||<|>|\b(?:and|or|not)\b`)
+
+// unknownOperator reports an operator $if does not have.
+func unknownOperator(value string) error {
+	outside := interpRe.ReplaceAllStringFunc(value, func(m string) string { return strings.Repeat(" ", len(m)) })
+	loc := notAnOperator.FindStringIndex(outside)
+	if loc == nil {
+		return nil
+	}
+	op := value[loc[0]:loc[1]]
+	pr := prob("if-operator", "`$if` does not know `%s`", op).label("not something `$if` can do")
+	switch op {
+	case "==", "!=":
+		pr.help("a comparison needs a space on each side of `%s`.", op).
+			example("$if: %s %s %s", strings.TrimSpace(value[:loc[0]]), op, strings.TrimSpace(value[loc[1]:]))
+	case "and", "&&":
+		pr.help("`$if` tests one thing: whether a value is present, or whether two are equal (`==`, `!=`). For two conditions, put one `$if` inside the other.").
+			example("- $if: %s\n  $content:\n    - $if: %s\n      $content:\n        - badge:", strings.TrimSpace(value[:loc[0]]), strings.TrimSpace(value[loc[1]:]))
+	default:
+		pr.help("`$if` tests whether a value is present, or whether two are equal (`==`, `!=`). Anything else is worked out in the data: add a value there that says what you want to know, and test that.").
+			example("# in the data\nonSale: true\n\n# in the page\n- $if: ${product.onSale}")
+	}
+	return &valErr{Problem: pr, expr: value, off: loc[0], n: len(op)}
+}
+
 // test is the $if test. A value on its own is tested for presence. Two values
 // joined by == or != are compared as text; those are the only operators.
 func (s *Scope) test(n *yaml.Node) (bool, error) {
@@ -293,6 +320,9 @@ func (s *Scope) test(n *yaml.Node) (bool, error) {
 				return false, err
 			}
 			return (text(left) == text(right)) == (m[2] == "=="), nil
+		}
+		if err := unknownOperator(n.Value); err != nil {
+			return false, err
 		}
 	}
 	q := *s

@@ -1,0 +1,11 @@
+$import:
+  price: components/price.comp.yaml
+$inputs:
+  products: list
+$content:
+  - $each: product in ${products}
+    $key: product.slug
+    $content:
+      - price:
+          name: ${product.name}
+          amount: ${product.price}

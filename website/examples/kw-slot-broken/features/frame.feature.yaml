@@ -1,0 +1,12 @@
+$import:
+  panel: components/panel.comp.yaml
+  note: components/note.comp.yaml
+$content:
+  - panel:
+      title: Delivery
+      $slots:
+        body:
+          - $slot: main
+        actions:
+          - note:
+              text: Questions? Write to us.

@@ -1,0 +1,2 @@
+$db: data/dairy.sqlite
+$query: SELECT slug, name, milk, price, note FROM cheese ORDER BY position

@@ -1,0 +1,8 @@
+:scope {
+  font-family: var(--font-body);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}

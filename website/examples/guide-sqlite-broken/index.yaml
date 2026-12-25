@@ -1,0 +1,14 @@
+$import:
+  cheeses: data/cheeses.query.yaml
+  cheese: components/cheese.comp.yaml
+$head:
+  title: Hollin Dairy
+$body:
+  - $each: row in ${cheeses}
+    $key: row.slug
+    $content:
+      - cheese:
+          name: ${row.name}
+          milk: ${row.milk}
+          price: ${row.price}
+          note: ${row.note}

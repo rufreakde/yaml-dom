@@ -1,0 +1,4 @@
+$name: shop-money
+$attributes:
+  currency: string
+$content: text

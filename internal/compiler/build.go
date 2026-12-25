@@ -410,7 +410,7 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 		}
 		b.p.report(f.prob(k, "head-index-only", "`%s` is set only in the Index", k.Value).label("in a Page").
 			help("`%s` applies to every page of the site, so it is declared once, under `$head` in index.yaml. A Page inherits it.", k.Value).
-			example("# index.yaml\n$head:\n  %s: %s", k.Value, map[string]string{"reset": "true", "tokens": "\n    brand: \"#0a5\"", "fonts": "\n    - fontFamily: Inter\n      src: assets/fonts/inter.woff2"}[k.Value]))
+			example("# index.yaml\n$head:\n  %s:%s", k.Value, map[string]string{"reset": " true", "tokens": "\n    brand: \"#0a5\"", "fonts": "\n    - fontFamily: Inter\n      src: assets/fonts/inter.woff2"}[k.Value]))
 		return false
 	}
 	apply := func(n *yaml.Node, f *File, sc *Scope) {
@@ -478,7 +478,7 @@ func (b *builder) head(d *document, dc *docCtx, prefix string) ([]string, []Attr
 				}
 			default:
 				b.p.report(f.prob(k, "head-key", "`%s` is not something `$head` can hold", k.Value).label("unknown key").
-					help("`$head` may hold %s.", nameList("", headKeys)).suggest(k.Value, headKeys, "$head:\n  title: Home\n  lang: en\n  # not: %s"))
+					help("`$head` may hold %s.", nameList("", headKeys)).suggest(k.Value, headKeys, "$head:\n  title: Home\n  lang: en\n  # %s is one of the keys"))
 			}
 		}
 	}

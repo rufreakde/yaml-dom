@@ -1,0 +1,9 @@
+# The main page. A comment like this one never reaches the HTML.
+$import:
+  note: components/note.comp.yaml
+$head:
+  title: "Sale: 20% off"       # quoted, because of the colon
+$body:
+  - note:
+      heading: Three forms
+      link: /pricing

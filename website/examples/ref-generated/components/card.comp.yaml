@@ -1,0 +1,10 @@
+$style: styles/card.css
+$script: scripts/card.js
+$inputs:
+  title: string
+$root:
+  article:
+    class: card
+    $content:
+      - h2: ${title}
+      - $slot: action

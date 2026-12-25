@@ -1,0 +1,15 @@
+$import:
+  shopBadge: specs/shopBadge.spec.yaml
+$root:
+  main:
+    - p:
+        - 'Furniture and '
+        - a:
+            href: /ceramics
+            $content:
+              - ceramics
+        - .
+    - shopBadge:
+        tone: calm
+        $content:
+          - New

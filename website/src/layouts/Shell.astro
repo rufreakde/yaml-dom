@@ -1,0 +1,138 @@
+---
+// The frame every page sits in: title bar, tree of pages, the editor area and
+// the status bar. A page fills the editor area through the default slot.
+import '../styles/site.css';
+import { PARTS, REPO, sidebar, url } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  // The id of the page that is open, to mark it in the tree: "start/install".
+  current?: string;
+  // The label of the tab over the page, and over its right-hand pane.
+  tab?: string;
+  pane?: string;
+  // The path of the page's source in the repository, for "Edit this page".
+  source?: string;
+}
+
+const { title, description, current = '', tab = title, pane = 'Result', source } = Astro.props;
+const parts = await sidebar();
+const part = PARTS.find((p) => current.startsWith(p.id + '/'));
+const pageTitle = current ? `${title} · yamldom` : 'yamldom: HTML, written as YAML';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#181818" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="titlebar">
+        <button class="menu" id="menu" aria-label="Show the pages" aria-expanded="false" aria-controls="tree">&#9776;</button>
+        <a class="logo" href={url()}>yamldom</a>
+        <nav aria-label="Parts">
+          {parts.map((p) => <a href={p.pages[0].href} class={part?.id === p.id ? 'on' : ''}>{p.title}</a>)}
+        </nav>
+        <button class="search" id="search" aria-label="Search"><span>Search keywords, messages&hellip;</span><kbd>Ctrl K</kbd></button>
+      </header>
+
+      <div class="work">
+        <nav class="tree" id="tree" aria-label="Pages">
+          {
+            parts.map((p, n) => (
+              <details open={part ? part.id === p.id : n === 0}>
+                <summary>{p.title}</summary>
+                {p.pages.map((page, i) => (
+                  <>
+                    {page.group && page.group !== p.pages[i - 1]?.group && <h3>{page.group}</h3>}
+                    <a href={page.href} class={page.id === current ? 'on' : ''} aria-current={page.id === current ? 'page' : undefined}>
+                      {page.title}
+                    </a>
+                  </>
+                ))}
+              </details>
+            ))
+          }
+        </nav>
+        <main class="editor">
+          <div class="tabs" aria-hidden="true">
+            <span class="tab">{tab}</span>
+            <span class="tab right">{pane}</span>
+          </div>
+          <div class="doc" data-pagefind-body={current ? '' : undefined}>
+            <slot />
+          </div>
+        </main>
+      </div>
+
+      <footer class="statusbar">
+        <span>{part ? `${part.title} / ${title}` : 'yamldom'}</span>
+        <span class="push"></span>
+        {source && <a href={`${REPO}/edit/main/${source}`}>Edit this page</a>}
+        <a href={REPO}>GitHub</a>
+        <a href={`${REPO}/releases`}>Releases</a>
+      </footer>
+    </div>
+
+    <dialog class="find" id="find" aria-label="Search">
+      <div id="find-box"></div>
+      <p class="hint" id="find-hint">Search is built with the site. It is not available while the site runs in development mode.</p>
+    </dialog>
+
+    <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+      // The tree as a drawer on a narrow screen.
+      const app = document.getElementById('app');
+      const menu = document.getElementById('menu');
+      menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(app.classList.toggle('open'))));
+      document.addEventListener('click', (event) => {
+        if (app.classList.contains('open') && !event.target.closest('#tree, #menu')) {
+          app.classList.remove('open');
+          menu.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Keep the open page in view in the tree.
+      document.querySelector('#tree a.on')?.scrollIntoView({ block: 'nearest' });
+
+      // Search: the index and its interface are loaded when first asked for.
+      const dialog = document.getElementById('find');
+      let loaded = false;
+      async function openSearch() {
+        dialog.showModal();
+        if (!loaded) {
+          loaded = true;
+          const css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = base + '/pagefind/pagefind-ui.css';
+          document.head.append(css);
+          const script = document.createElement('script');
+          script.src = base + '/pagefind/pagefind-ui.js';
+          script.onload = () => {
+            document.getElementById('find-hint').remove();
+            new PagefindUI({ element: '#find-box', showImages: false, showSubResults: true, resetStyles: false, autofocus: true });
+            dialog.querySelector('input')?.focus();
+          };
+          document.head.append(script);
+        } else {
+          dialog.querySelector('input')?.focus();
+        }
+      }
+      document.getElementById('search').addEventListener('click', openSearch);
+      dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
+      document.addEventListener('keydown', (event) => {
+        const typing = event.target.closest('input, textarea, [contenteditable]');
+        if ((event.key === 'k' && (event.ctrlKey || event.metaKey)) || (event.key === '/' && !typing)) {
+          event.preventDefault();
+          openSearch();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+---
+// The front page: one yamldom Project beside what it becomes, and what the
+// compiler says when a name is mistyped. Both come from real Projects under
+// website/examples, built when the site is built.
+import Shell from '../layouts/Shell.astro';
+import File from '../components/File.astro';
+import Problem from '../components/Problem.astro';
+import examples from '../generated/examples.json';
+import { url } from '../lib/site';
+
+const front = examples['front'];
+const broken = examples['front-broken'];
+---
+
+<Shell
+  title="yamldom"
+  description="yamldom is a YAML format that compiles to HTML5: Components, data and pages in plain files, one binary, nothing hidden."
+  tab="index.yaml"
+  pane="dist/index.html"
+>
+  <div class="pane-left">
+    <h1 class="big" aria-label="Write YAML, get HTML">
+      <span class="ln"><span class="n">1</span><span><span class="key">write</span><span class="colon">:</span> <em>YAML</em></span></span>
+      <span class="ln"><span class="n">2</span><span><span class="key">get</span><span class="colon">:</span> <em>HTML</em><span class="caret"></span></span></span>
+    </h1>
+    <p class="pitch">Components, data and pages in plain files. One binary turns them into HTML5. Nothing hidden.</p>
+    <p class="next">
+      <a class="go" href={url('start/first-project')}>Get started</a>
+      <a class="go alt" href={url('start/install')}>Install</a>
+    </p>
+
+    <h2>A page</h2>
+    <File name="index.yaml" code={front.files['index.yaml']} />
+    <h2>The Component it uses</h2>
+    <File name="components/card.comp.yaml" code={front.files['components/card.comp.yaml']} />
+    <h2>The data it loops over</h2>
+    <File name="data/products.data.yaml" code={front.files['data/products.data.yaml']} />
+  </div>
+
+  <div class="pane-right">
+    <h2>What it becomes</h2>
+    <File name="dist/index.html" code={front.output} lang="html" />
+
+    <h2>And when you slip</h2>
+    <p>Type <code>prodcut</code> for <code>product</code>, and the compiler points at the characters and prints the corrected line.</p>
+    <Problem text={broken.problems} />
+
+    <h2>Why it is built this way</h2>
+    <ul class="reasons">
+      <li><b>Components, not templates</b>One file is one Element tree with one stylesheet, and that stylesheet cannot reach anything else.</li>
+      <li><b>Every mistake comes with its fix</b>A build reports all Problems at once, each with the exact place and the corrected text.</li>
+      <li><b>Build time only</b>What comes out is plain HTML and CSS. There is no runtime and no framework in the page.</li>
+      <li><b>Your editor understands it</b>The same compiler serves VS Code: Problems as you type, completion with real values, go to definition.</li>
+    </ul>
+  </div>
+</Shell>

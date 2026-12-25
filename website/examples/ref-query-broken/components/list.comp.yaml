@@ -1,0 +1,16 @@
+$inputs:
+  heading: string
+  items: list
+$root:
+  section:
+    - h1: ${heading}
+    - ul:
+        - $each: item in ${items}
+          $key: item.slug
+          $content:
+            - li:
+                - ${item.name}, ${item.price} EUR
+                - $if: ${item.badge}
+                  $content:
+                    - " "
+                    - mark: ${item.badge}

@@ -1,0 +1,16 @@
+$inputs:
+  title: string
+  badge: { type: string, optional: true }
+  stock: string
+$root:
+  article:
+    - h2: ${title}
+    - $if: ${badge}
+      $content:
+        - strong: ${badge}
+    - $if: ${stock} == low
+      $content:
+        - p: Only a few left
+    - $if: ${stock} != low
+      $content:
+        - p: In stock

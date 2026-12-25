@@ -1,0 +1,10 @@
+$inputs:
+  name: string
+  left: { type: number, optional: true }
+$root:
+  p:
+    - "${name}: "
+    - $if: ${left}
+      $content:
+        - ${left} left
+      $else: sold out

@@ -1,0 +1,61 @@
+name: Docs
+
+# Builds the documentation site and publishes it to GitHub Pages. It runs only
+# when something the site is made from changes, and on every release.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "examples/**"
+      - "docs/adr/**"
+      - "internal/stdlib/**"
+      - "internal/compiler/testdata/problems/**"
+      - "cmd/**"
+      - ".github/workflows/docs.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer one replaces a waiting one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # The site's examples are built with the compiler from this very commit.
+      - name: Build yamldom
+        run: go build -o "$RUNNER_TEMP/yamldom" ./cmd/yamldom
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Build the site
+        working-directory: website
+        env:
+          YAMLDOM: ${{ runner.temp }}/yamldom
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

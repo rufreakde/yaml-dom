@@ -1,0 +1,10 @@
+$inputs:
+  title: string
+  badge: { type: string, optional: true }
+  stock: string
+$root:
+  article:
+    - h2: ${title}
+    - $if: ${bagde}
+      $content:
+        - strong: ${badge}

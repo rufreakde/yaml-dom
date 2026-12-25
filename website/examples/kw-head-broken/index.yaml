@@ -1,0 +1,8 @@
+$import:
+  hello: components/hello.comp.yaml
+$head:
+  titel: Fjord Goods
+  lang: en
+$body:
+  - hello:
+      text: Fjord Goods

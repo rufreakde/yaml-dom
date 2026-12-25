@@ -1,0 +1,7 @@
+$import:
+  counter: components/counter.comp.yaml
+$body:
+  - counter:
+      label: Count my clicks
+  - counter:
+      label: Count mine too

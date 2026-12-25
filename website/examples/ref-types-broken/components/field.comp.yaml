@@ -1,0 +1,23 @@
+$inputs:
+  label: string
+  max: number
+  required: boolean
+  options: list
+  owner: map
+  size: { enum: [small, large], default: small }
+  hint: { type: string, optional: true }
+$root:
+  label:
+    class: field field--${size}
+    $content:
+      - span: ${label}
+      - input:
+          type: number
+          max: ${max}
+          required: ${required}
+          placeholder: ${hint}
+      - select:
+          - $each: option in ${options}
+            $content:
+              - option: ${option}
+      - small: Ask ${owner.name}

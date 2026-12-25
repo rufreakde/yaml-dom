@@ -1,0 +1,19 @@
+$inputs:
+  name: string
+  price: number
+  note: string
+  href: string
+$root:
+  article:
+    class: menuItem
+    $content:
+      - h3:
+          - a:
+              href: ${href}
+              $content:
+                - ${name}
+      - p: ${note}
+      - p:
+          class: price
+          $content:
+            - ${price} kr

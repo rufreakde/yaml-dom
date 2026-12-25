@@ -1,0 +1,13 @@
+$import:
+  walks: data/walks.data.yaml
+  walkLink: components/walkLink.comp.yaml
+$head:
+  title: Walks around Harrow Fell
+  lang: en
+$body:
+  - $each: walk in ${walks}
+    $key: walk.slug
+    $content:
+      - walkLink:
+          name: ${walk.name}
+          href: /walks/${walk.slug}/

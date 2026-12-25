@@ -1,0 +1,10 @@
+---
+// The compiler's output, coloured the way a terminal shows it.
+interface Props {
+  text: string;
+}
+import { colour } from '../lib/problem.mjs';
+const html = colour(Astro.props.text);
+---
+
+<pre class="problem"><code set:html={html} /></pre>

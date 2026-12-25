@@ -1,0 +1,11 @@
+$import:
+  userCard: specs/userCard.spec.yaml
+$inputs:
+  id: string
+  name: string
+$root:
+  section:
+    - userCard:
+        size: huge
+        $content:
+          - div: ${name}

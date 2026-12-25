@@ -1,0 +1,9 @@
+$import:
+  frame: features/frame.feature.yaml
+  note: components/note.comp.yaml
+$body:
+  - frame:
+      $slots:
+        main:
+          - note:
+              text: We deliver within two weeks.

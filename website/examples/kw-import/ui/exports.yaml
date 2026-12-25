@@ -1,0 +1,2 @@
+$export:
+  button: components/button.comp.yaml

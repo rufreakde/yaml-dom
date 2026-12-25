@@ -1,0 +1,12 @@
+$root:
+  main:
+    - h1: Bread from a wood oven
+    - p:
+        class: lead
+        $content:
+          - 'We bake four kinds, '
+          - em: every day
+          - ' but Sunday.'
+    - img:
+        src: /img/oven.jpg
+        alt: The oven door, open

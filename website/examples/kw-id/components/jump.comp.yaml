@@ -1,0 +1,8 @@
+$inputs:
+  to: string
+  label: string
+$root:
+  a:
+    href: "#${to}"
+    $content:
+      - ${label}

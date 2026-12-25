@@ -1,0 +1,11 @@
+$import:
+  ui: shared/ui
+$state:
+  shop: Fjord Cloud
+$head:
+  title: Plans
+$body:
+  - ui.button:
+      label: Pro for ${ui.prices.pro} EUR
+  - ui.badge:
+      text: New

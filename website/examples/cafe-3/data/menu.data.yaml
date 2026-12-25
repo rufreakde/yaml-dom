@@ -1,0 +1,16 @@
+- slug: flat-white
+  name: Flat white
+  price: 42
+  note: Two shots, steamed milk.
+- slug: cardamom-bun
+  name: Cardamom bun
+  price: 38
+  note: Baked every morning.
+- slug: rye-toast
+  name: Rye toast with butter
+  price: 30
+  note: Sourdough rye, salted butter.
+- slug: plum-cake
+  name: Plum cake
+  price: 45
+  note: A thick slice, with cream.

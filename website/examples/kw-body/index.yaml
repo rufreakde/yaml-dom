@@ -1,0 +1,12 @@
+$import:
+  banner: components/banner.comp.yaml
+$head:
+  title: Fjord Goods
+$body:
+  class: home
+  dataTheme: light
+  $content:
+    - banner:
+        text: Free delivery this week
+    - banner:
+        text: New clay mugs are in

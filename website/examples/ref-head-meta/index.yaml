@@ -1,0 +1,14 @@
+$import:
+  hello: components/hello.comp.yaml
+$head:
+  title: Oak Stool
+  meta:
+    - name: description
+      content: A stool made of oak
+    - property: og:title
+      content: Oak Stool
+    - httpEquiv: refresh
+      content: "300"
+$body:
+  - hello:
+      text: Oak Stool

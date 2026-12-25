@@ -1,0 +1,14 @@
+$import:
+  card: components/card.comp.yaml
+  button: components/button.comp.yaml
+  text: components/text.comp.yaml
+$body:
+  - card:
+      title: Oak Stool
+      $slots:
+        body:
+          - text:
+              value: Solid oak, oiled by hand.
+        action:
+          - button:
+              label: Add to basket

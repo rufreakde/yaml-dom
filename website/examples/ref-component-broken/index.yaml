@@ -1,0 +1,7 @@
+$import:
+  card: components/card.comp.yaml
+$head:
+  title: Cards
+$body:
+  - card:
+      title: Oak Stool

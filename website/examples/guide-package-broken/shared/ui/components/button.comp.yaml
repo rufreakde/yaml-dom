@@ -1,0 +1,10 @@
+$style: styles/button.css
+$inputs:
+  label: string
+  href: string
+$root:
+  a:
+    class: button
+    href: ${href}
+    $content:
+      - ${label}

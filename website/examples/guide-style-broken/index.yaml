@@ -1,0 +1,19 @@
+$import:
+  notice: components/notice.comp.yaml
+  plain: components/plain.comp.yaml
+$head:
+  title: Larch Street Library
+  link:
+    - rel: stylesheet
+      href: /styles/site.css
+  tokens:
+    colorAccent: "#1f6f5c"
+    colorSoft: "#eef6f3"
+    space: 1.25rem
+$body:
+  - notice:
+      title: Closed on Friday
+      text: The floor is being sanded. Books can be returned through the door slot.
+  - plain:
+      title: New this week
+      text: Forty picture books and a shelf of atlases.

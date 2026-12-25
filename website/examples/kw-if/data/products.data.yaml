@@ -1,0 +1,7 @@
+- slug: stool
+  name: Oak Stool
+  badge: New
+  stock: low
+- slug: mug
+  name: Clay Mug
+  stock: plenty

@@ -1,0 +1,10 @@
+$import:
+  price: components/price.comp.yaml
+  shelf: features/shelf.feature.yaml
+  products: data/products.data.yaml
+  ui: ./ui
+$body:
+  - shelf:
+      products: ${products}
+  - ui.button:
+      label: Show more

@@ -1,0 +1,11 @@
+$import:
+  hello: components/hello.comp.yaml
+$state:
+  team: 4 people
+$head:
+  title: About ${state.site}
+  tokens:
+    colorBrand: "#07c"
+$body:
+  - hello:
+      text: About us

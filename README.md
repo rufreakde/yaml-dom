@@ -37,6 +37,8 @@ $root:
 
 > **Status: early.** The format and the compiler work and are tested, and four example sites build with them. Versions are `0.x`: the format can still change. See [What is not there yet](#what-is-not-there-yet).
 
+**Documentation: https://rufreakde.github.io/yaml-dom/**
+
 ## Why
 
 - **Readable.** A page file is an outline of the page: which parts, in which order, with which data. The markup lives one layer down.
@@ -100,7 +102,7 @@ help: these values can be read here. Did you mean `product`?
  9 |           title: "${product.name} from ${product.brand}"
 ```
 
-Names from your data are listed with a sample value, and anything that sounds like a credential is shown as `******`. The rules are in section 15.2 of [SPEC.md](SPEC.md).
+Names from your data are listed with a sample value, and anything that sounds like a credential is shown as `******`. The rules are in [Reading a Problem](https://rufreakde.github.io/yaml-dom/problems/reading-a-problem/).
 
 ## Editor support
 
@@ -162,7 +164,7 @@ A few things you will meet in the first hour:
 - **Missing is a value.** An optional Input that is not passed, a field a data row does not have, or a SQL `NULL` simply skips the attribute or the `$if` branch that uses it.
 - **Packages** are folders with an `exports.yaml`, imported as `ui: ../uikit` or `ui: https://…/uikit@v1.2.0` and used as `ui.button`. A remote import is pinned by a hash that `build` writes onto the import line. There is no lock file.
 
-The full format is in [SPEC.md](SPEC.md). The vocabulary is in [GLOSSARY.md](GLOSSARY.md), and the reasoning behind the less obvious decisions in [docs/adr/](docs/adr/).
+The full format is described in the [documentation](https://rufreakde.github.io/yaml-dom/), which is the only description of it. The vocabulary is in [GLOSSARY.md](GLOSSARY.md), and the reasoning behind the less obvious decisions in [docs/adr/](docs/adr/).
 
 ## Examples
 
@@ -236,7 +238,7 @@ go vet ./...
 go test ./...
 ```
 
-A change to the format belongs in `SPEC.md` in the same pull request, and a decision that is hard to reverse, surprising, and the result of a real trade-off gets a short record in `docs/adr/`.
+A change to the format belongs in the documentation (`website/src/content/docs/`) in the same pull request, and a decision that is hard to reverse, surprising, and the result of a real trade-off gets a short record in `docs/adr/`.
 
 The code is in four packages: `internal/compiler` (loading, expansion, checks, output), `internal/importer` (HTML to yamldom), `internal/watch` (the development server) and `internal/stdlib` (the embedded Specs). The tests in each are the best description of the behaviour: every one writes a tiny project and states what must come out.
 

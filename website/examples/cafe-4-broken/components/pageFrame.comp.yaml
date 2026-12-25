@@ -1,0 +1,22 @@
+$import:
+  navLink: components/navLink.comp.yaml
+$inputs:
+  brand: string
+$root:
+  div:
+    class: pageFrame
+    $content:
+      - header:
+          - a:
+              href: /
+              class: brand
+              $content:
+                - ${brand}
+          - nav:
+              - navLink:
+                  label: Menu
+                  href: /
+      - main:
+          - $slot: main
+      - footer:
+          - p: ${brand} · 12 Potters Lane · Closed on Mondays

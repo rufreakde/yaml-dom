@@ -1,0 +1,17 @@
+- id: tides
+  title: A Year of Tides
+  shelf: nature
+  cover: paper
+  price: 14
+  badge: New
+- id: loaves
+  title: Forty Loaves
+  shelf: cooking
+  cover: hard
+  price: 22
+- id: hedges
+  title: The Hedge Book
+  shelf: nature
+  cover: hard
+  price: 17
+  soldOut: true

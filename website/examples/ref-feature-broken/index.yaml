@@ -1,0 +1,13 @@
+$import:
+  shell: features/shell.feature.yaml
+  pricing: features/pricing.feature.yaml
+  plans: data/plans.data.yaml
+$head:
+  title: Pricing
+$body:
+  - shell:
+      site: Fjord Cloud
+      $slots:
+        main:
+          - pricing:
+              plans: ${plans}

@@ -1,0 +1,5 @@
+$inputs:
+  title: string
+$root:
+  article:
+    - h2: ${title}

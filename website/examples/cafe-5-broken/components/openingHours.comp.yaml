@@ -1,0 +1,17 @@
+$inputs:
+  days: list
+$root:
+  section:
+    class: openingHours
+    $content:
+      - h1: Opening hours
+      - table:
+          - tbody:
+              - $each: row in ${days}
+                $content:
+                  - tr:
+                      - th:
+                          scope: row
+                          $content:
+                            - ${row.day}
+                      - td: ${row.hours}

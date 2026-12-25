@@ -1,0 +1,10 @@
+$import:
+  heading: components/heading.comp.yaml
+  products: data/products.data.yaml
+$each: product in ${products}
+$path: products/${product.slug}
+$head:
+  title: ${product.name}
+$body:
+  - heading:
+      text: ${product.name}

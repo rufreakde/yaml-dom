@@ -1,0 +1,15 @@
+$import:
+  list: components/list.comp.yaml
+  row: components/row.comp.yaml
+  products: data/products.query.yaml
+$body:
+  - list:
+      $slots:
+        rows:
+          - $each: product in ${products}
+            $key: product.slug
+            $content:
+              - row:
+                  name: ${product.name}
+                  price: ${product.price}
+                  badge: ${product.badge}

@@ -1,0 +1,9 @@
+$inputs:
+  text: string
+$root:
+  aside:
+    class: notice
+    $content:
+      - $comment: opening hours, checked by the shop team
+      - p: ${text}
+      - $comment: an arrow --> inside is changed
