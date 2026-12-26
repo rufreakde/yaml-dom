@@ -30,6 +30,10 @@ Every error and warning the compiler reports must be written for the person fixi
 - The Element, Problem, decision and glossary pages are written by `tools/docsgen` from the Standard library, the Problem catalogue, `docs/adr/` and `GLOSSARY.md`. They are not committed; change their source, not the pages.
 - To check it: `npm run build` in `website/`, then the `docs` preview, which serves it at http://localhost:8791/yaml-dom/.
 
+## For AI assistants
+
+`yamldom describe`, `yamldom create` and `--json` exist so an assistant can work in a Project without reading every file; `internal/skill/SKILL.md` teaches them and is written into new Projects by `init`. Keep the skill short (a test caps it at 520 words and builds its two examples): put a fact there only if it cannot be had from `yamldom describe`. The site publishes itself as `llms.txt` and `llms-full.txt` through `website/scripts/llms.mjs`.
+
 ## Checks
 
 ```

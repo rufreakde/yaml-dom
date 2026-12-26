@@ -83,6 +83,9 @@ Open `http://localhost:8000`. Edit `index.yaml` or `components/hello.comp.yaml` 
 | `yamldom version` | Prints the version |
 | `yamldom import <file.html> [dir]` | Turns HTML into yamldom |
 | `yamldom lsp` | Serves an editor: Problems, completion, hover, go to definition |
+| `yamldom describe [name]` | Says what the Project holds, or what a Component, Feature or Data file takes |
+| `yamldom create <kind> <name>` | Writes a new component, feature, page or data file in its folder |
+| `yamldom skill [--install]` | Prints or installs the skill that teaches an AI assistant yamldom |
 
 ## Error messages
 
@@ -103,6 +106,36 @@ help: these values can be read here. Did you mean `product`?
 ```
 
 Names from your data are listed with a sample value, and anything that sounds like a credential is shown as `******`. The rules are in [Reading a Problem](https://rufreakde.github.io/yaml-dom/problems/reading-a-problem/).
+
+## AI friendliness
+
+yamldom is meant to be easy for an AI assistant to work in. The layout is fixed, so there is nothing to discover, and the program answers questions and corrects mistakes itself.
+
+| What | Command |
+|---|---|
+| **Ask what the Project holds** instead of reading every file | `yamldom describe` |
+| **Ask about one thing**: a Component's Inputs and Slots, a Data file's fields with sample values | `yamldom describe card` |
+| **Look up an Element**'s attributes | `yamldom describe element img` |
+| **Create a correct file** in the right folder | `yamldom create component card title:string price:number` |
+| **Get every mistake as data**, with the text that fixes it | `yamldom check --json` |
+| **Teach the assistant** yamldom in a few hundred words | `yamldom skill --install` |
+
+The loop an assistant runs is: describe, create or edit, `check --json`, apply the fix, repeat until `"ok": true`.
+
+```json
+{
+  "kind": "unknown-name",
+  "message": "there is no value named `prodcut` here",
+  "file": "index.yaml", "line": 11, "column": 20, "length": 7,
+  "help": "these values can be read here. Did you mean `product`?",
+  "replace": "product"
+}
+```
+
+- **The skill** is written into every new Project by `yamldom init`, at `.claude/skills/yamldom/SKILL.md`, where Claude Code picks it up on its own. It is kept short on purpose; the commands above are its reference.
+- **The documentation as plain text**: [llms.txt](https://rufreakde.github.io/yaml-dom/llms.txt) lists every page, [llms-full.txt](https://rufreakde.github.io/yaml-dom/llms-full.txt) is all of it in one file.
+
+More in the guide [Work with an AI assistant](https://rufreakde.github.io/yaml-dom/guides/ai/).
 
 ## Editor support
 

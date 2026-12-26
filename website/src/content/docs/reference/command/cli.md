@@ -80,6 +80,41 @@ Builds the Project, serves it at `http://localhost:8000`, rebuilds on every chan
 
 [Watch](../watch/) has the details.
 
+## describe
+
+```sh
+yamldom describe                  # the Project at a glance
+yamldom describe card             # a Component, Feature or Data file by name
+yamldom describe element img      # an Element of the Standard library
+```
+
+Answers questions about a Project without anyone having to read its files. On its own it lists the pages with their addresses, the Components and Features with their Inputs and Slots, the Data files with their fields, and the State. With a name it gives one Component or Feature (Inputs with types and defaults, Slots, stylesheet, where it is used) or one Data file (its fields, each with a sample value). Credentials are masked as everywhere else.
+
+It writes nothing, runs no preprocess command and does not go online.
+
+## create
+
+```sh
+yamldom create component card title:string price:number
+yamldom create component cards/teaser --style
+yamldom create feature layout
+yamldom create page about
+yamldom create data products
+```
+
+Writes a new file of the given kind into the folder that kind belongs in, and prints the lines that put it to use. The kinds are `component`, `feature`, `page` and `data`. Words after the name declare Inputs as `name:type`. `--style` also creates the Component's stylesheet. A name may carry subfolders.
+
+It never overwrites a file.
+
+## skill
+
+```sh
+yamldom skill                # print it
+yamldom skill --install      # write it to .claude/skills/yamldom/SKILL.md
+```
+
+The skill is a short text that teaches an AI assistant how a yamldom Project is built and how to use these commands. `yamldom init` installs it into a new Project. See [Work with an AI assistant](../../../guides/ai/).
+
 ## import
 
 ```sh
@@ -103,6 +138,13 @@ yamldom version
 ```
 
 Prints the version of the program. The Standard library is part of the program and has the same version.
+
+## Options shared by several commands
+
+| Option | Commands | What it does |
+|---|---|---|
+| `--json` | `build`, `check`, `describe`, `create` | Prints data in place of text: one JSON object on standard output. For `build` and `check` it holds `ok`, the counts and every Problem with its `file`, `line`, `column`, `length`, `help`, and `replace` where the fix is mechanical. |
+| `--dir <dir>` | `describe`, `create`, `skill` | The Project to work in. Without it, the folder you are in. |
 
 ## How a command ends
 

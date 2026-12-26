@@ -136,11 +136,18 @@ type Project struct {
 	peers    map[uintptr][]any
 	// maybeEmpty holds "always empty" warnings back until the run is over;
 	// fieldFound lists the places where the field did turn up.
+	// usedBy records where each Component and Feature is used, and outputs
+	// the pages the Project writes; both are kept only for an editor.
+	usedBy  map[*File][]string
+	outputs []output
 	// inputUses records, for an editor, a few values each Input was given.
 	inputUses  map[*File]map[string][]InputUse
 	maybeEmpty map[string]*Problem
 	fieldFound map[string]bool
 }
+
+// output is one page a Project writes.
+type output struct{ address, file string }
 
 // errReported stands for a failure whose Problem is already recorded.
 var errReported = errors.New("already reported")

@@ -318,6 +318,7 @@ func (b *builder) use(nameN, val *yaml.Node, f *File, sc *Scope, ex *ectx, slots
 	if target == nil {
 		return nil, b.unknownUse(f, nameN)
 	}
+	p.recordUsedBy(target, f, nameN.Line)
 	var passed []passedInput
 	fill := fills{}
 	explicitID := ""

@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/rufreakde/yaml-dom/internal/skill"
 )
 
 // starter is what `yamldom init` writes. Every default is spelled out here so
@@ -97,6 +99,21 @@ func Init(dir, from string) (*Result, error) {
 		}
 		res.Written = append(res.Written, rel)
 	}
+	// The skill that teaches an AI assistant to work in the Project.
+	if full := filepath.Join(dir, filepath.FromSlash(skill.Path)); !exists(full) {
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			return res, err
+		}
+		if err := os.WriteFile(full, []byte(skill.Text), 0o644); err != nil {
+			return res, err
+		}
+		res.Written = append(res.Written, skill.Path)
+	}
 	sort.Strings(res.Written)
 	return res, nil
+}
+
+func exists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
 }

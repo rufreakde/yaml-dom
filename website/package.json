@@ -5,7 +5,7 @@
   "scripts": {
     "generate": "node scripts/examples.mjs && cd .. && go run ./tools/docsgen",
     "dev": "npm run generate && astro dev",
-    "build": "npm run generate && astro build && node scripts/live-examples.mjs && node scripts/check-links.mjs && pagefind --site dist",
+    "build": "npm run generate && astro build && node scripts/live-examples.mjs && node scripts/llms.mjs && node scripts/check-links.mjs && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {

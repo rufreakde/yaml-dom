@@ -27,7 +27,10 @@ func (s Severity) String() string {
 }
 
 // Row is one name with a sample of its value, listed in a Help.
-type Row struct{ Name, Value string }
+type Row struct {
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
 
 // Problem is something the compiler reports. It says what is wrong in plain
 // words, points at the exact place, and always carries a Help that shows how to

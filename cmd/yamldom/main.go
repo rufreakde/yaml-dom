@@ -14,6 +14,7 @@ import (
 	"github.com/rufreakde/yaml-dom/internal/cli"
 	"github.com/rufreakde/yaml-dom/internal/compiler"
 	"github.com/rufreakde/yaml-dom/internal/lsp"
+	"github.com/rufreakde/yaml-dom/internal/skill"
 	"github.com/rufreakde/yaml-dom/internal/watch"
 )
 
@@ -40,6 +41,8 @@ func main() {
 	}
 	cmd, rest := args[0], args[1:]
 	release, direct := false, false
+	asJSON, withStyle, install := false, false, false
+	dir := "."
 	port := 8000
 	var pos []string
 	for i := 0; i < len(rest); i++ {
@@ -49,6 +52,17 @@ func main() {
 			release = true
 		case a == "--direct":
 			direct = true
+		case a == "--json":
+			asJSON = true
+		case a == "--style":
+			withStyle = true
+		case a == "--install":
+			install = true
+		case a == "--dir" && i+1 < len(rest):
+			i++
+			dir = rest[i]
+		case strings.HasPrefix(a, "--dir="):
+			dir = strings.TrimPrefix(a, "--dir=")
 		case a == "--port" && i+1 < len(rest):
 			i++
 			port = parsePort(rest[i])
@@ -79,6 +93,52 @@ func main() {
 			fail(1, "yamldom lsp: "+err.Error())
 		}
 		return
+	case "describe":
+		text, data, err := compiler.Describe(dir, pos)
+		if err != nil {
+			failData(err, asJSON)
+		}
+		if asJSON {
+			fmt.Println(compiler.JSON(data))
+		} else {
+			fmt.Print(text)
+		}
+		return
+	case "create":
+		if len(pos) < 2 {
+			failData(compiler.NewProblem("create-what", "`create` needs a kind and a name",
+				"say what to make (component, feature, page or data) and what to call it. Inputs follow as name:type.",
+				"yamldom create component card title:string price:number"), asJSON)
+		}
+		made, err := compiler.Create(dir, pos[0], pos[1], pos[2:], withStyle)
+		if err != nil {
+			failData(err, asJSON)
+		}
+		if asJSON {
+			fmt.Println(compiler.JSON(made))
+			return
+		}
+		for _, f := range made.Written {
+			fmt.Println("wrote", f)
+		}
+		fmt.Print("\nto use it:\n\n" + made.Next)
+		return
+	case "skill":
+		if !install {
+			fmt.Print(skill.Text)
+			return
+		}
+		full := filepath.Join(dir, filepath.FromSlash(skill.Path))
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err == nil {
+			err = os.WriteFile(full, []byte(skill.Text), 0o644)
+			if err == nil {
+				fmt.Println("wrote", skill.Path)
+				return
+			}
+		}
+		failData(compiler.NewProblem("skill-write", "the skill could not be written to `"+skill.Path+"`",
+			"check that the folder can be written to, or print the skill and save it yourself.",
+			"yamldom skill > SKILL.md"), asJSON)
 	case "build":
 		res, err = compiler.Build(arg(0, "."), release)
 	case "check":
@@ -127,6 +187,23 @@ func main() {
 	default:
 		fail(2, usage)
 	}
+	// As data: one object on standard output, and the exit code says whether it worked.
+	if asJSON && (cmd == "build" || cmd == "check") {
+		var problems compiler.Problems
+		var written []string
+		if res != nil {
+			problems, written = res.Problems, res.Written
+		}
+		if err != nil && len(problems) == 0 {
+			problems = compiler.AsProblems(err)
+		}
+		fmt.Println(compiler.JSON(compiler.Report(problems, written, err != nil)))
+		if err != nil {
+			os.Exit(1)
+		}
+		return
+	}
+
 	// Problems go to the error stream: warnings always, errors when the run failed.
 	colour := pretty(os.Stderr)
 	var problems compiler.Problems
@@ -175,6 +252,16 @@ func mark(on bool, emoji string) string {
 		return emoji
 	}
 	return ""
+}
+
+// failData reports a failed command as data when asked for JSON, and as
+// Problems otherwise.
+func failData(err error, asJSON bool) {
+	if !asJSON {
+		failWith(err)
+	}
+	fmt.Println(compiler.JSON(compiler.Report(compiler.AsProblems(err), nil, true)))
+	os.Exit(1)
 }
 
 // failWith prints the Problems behind an error and exits.

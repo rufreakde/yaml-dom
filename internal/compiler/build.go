@@ -234,6 +234,7 @@ func dirExists(p string) bool {
 func (b *builder) documents() ([]*document, error) {
 	p := b.p
 	docs := []*document{{file: p.Index, name: "index", sc: &Scope{vars: p.Index.Data, state: p.State, p: p}}}
+	p.outputs = []output{{"/", "index.yaml"}}
 	var rels []string
 	pagesDir := filepath.Join(p.Root, "pages")
 	if dirExists(pagesDir) {
@@ -319,6 +320,7 @@ func (b *builder) documents() ([]*document, error) {
 				break
 			}
 			seen[out] = f.Rel
+			p.outputs = append(p.outputs, output{"/" + out + "/", f.Rel})
 			docs = append(docs, &document{file: f, name: f.Name, out: out, sc: sc})
 		}
 	}

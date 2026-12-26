@@ -127,6 +127,9 @@ var outsideCatalogue = map[string]bool{
 	"fetch-failed": true, "not-downloaded": true, "pin-mismatch": true, "pin-missing": true,
 	"pin-missing-in-package": true, "pin-write": true, "pinned": true, "hook-failed": true,
 	"system": true, "init-exists": true, "boilerplate-no-index": true,
+	// reported by describe and create, which have their own tests
+	"describe-what": true, "describe-unknown": true, "create-kind": true, "create-name": true,
+	"create-input": true, "create-exists": true,
 }
 
 var probIDRe = regexp.MustCompile(`\bprob\([^"\n]*?"([a-z0-9-]+)"`)
