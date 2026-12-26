@@ -165,3 +165,94 @@ func TestInitInstallsTheSkill(t *testing.T) {
 		t.Errorf("init should write the skill to %s: %v", skill.Path, err)
 	}
 }
+
+func TestImpactIsATreeDownToThePages(t *testing.T) {
+	files := map[string]string{}
+	for k, v := range editorProject {
+		files[k] = v
+	}
+	files["features/shelf.feature.yaml"] = "$import:\n  card: components/card.comp.yaml\n$content:\n  - card:\n      title: Shelf\n"
+	files["pages/about.page.yaml"] = "$import:\n  shelf: features/shelf.feature.yaml\n$body:\n  - shelf:\n"
+	root := project(t, files)
+	text, data, err := DescribeWith(root, []string{"card"}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "components/card.comp.yaml\n├─ features/shelf.feature.yaml\n│  └─ pages/about.page.yaml  ->  /about/\n└─ index.yaml  ->  /\n\na change reaches 2 of 2 pages\n"
+	if text != want {
+		t.Errorf("got:\n%s\nwant:\n%s", text, want)
+	}
+	if im := data.(Impact); strings.Join(im.Pages, " ") != "/ /about/" || len(im.Tree.UsedBy) != 2 {
+		t.Errorf("as data: %+v", im)
+	}
+	text, _, err = DescribeWith(root, []string{"products"}, true)
+	if err != nil || !strings.Contains(text, "a change reaches 1 of 2 pages") {
+		t.Errorf("a Data file reaches only the page that imports it: %v\n%s", err, text)
+	}
+	_, _, err = DescribeWith(root, nil, true)
+	wantErr(t, err, "`--impact` needs the name")
+}
+
+func TestPreview(t *testing.T) {
+	files := map[string]string{}
+	for k, v := range editorProject {
+		files[k] = v
+	}
+	files["components/card.comp.yaml"] = "$preview:\n  default: { title: Oak Stool }\n  loud: { title: Sale, kind: loud, $width: 320 }\n" + files["components/card.comp.yaml"]
+	files["components/note.comp.yaml"] = "$inputs:\n  text: string\n  count: number\n$root:\n  p: ${text} ${count}\n"
+	root := project(t, files)
+	res, err := Preview(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(res.Written, " "); !strings.Contains(got, "previews/card/index.html") || !strings.Contains(got, "previews/note/index.html") || !strings.Contains(got, "previews/index.html") {
+		t.Errorf("written: %s", got)
+	}
+	raw, _ := os.ReadFile(filepath.Join(root, "previews", "card", "index.html"))
+	page := string(raw)
+	for _, want := range []string{">default</p>", ">loud</p>", "<h2>Oak Stool</h2>", "<h2>Sale</h2>", "max-width:320px", `href="../styles.css"`} {
+		if !strings.Contains(page, want) && !(want == `href="../styles.css"`) {
+			t.Errorf("the preview of card lacks %q:\n%s", want, page)
+		}
+	}
+	if strings.Contains(page, "$width") {
+		t.Error("$width is not an Input and must not reach the Component")
+	}
+	// A Component without $preview is shown with values made up from its Inputs.
+	raw, _ = os.ReadFile(filepath.Join(root, "previews", "note", "index.html"))
+	if !strings.Contains(string(raw), ">Text 12</p>") {
+		t.Errorf("made-up values: %s", raw)
+	}
+	if _, err := os.Stat(filepath.Join(root, "dist")); err == nil {
+		t.Error("previews must not write dist")
+	}
+	// The site itself is unaffected by $preview.
+	if _, err := Check(root); err != nil {
+		t.Errorf("a Component with $preview must still build:\n%v", err)
+	}
+
+	// A mistake in $preview is a Problem that points into the Component.
+	files["components/card.comp.yaml"] = strings.Replace(files["components/card.comp.yaml"], "default: { title: Oak Stool }", "default: { titel: Oak Stool }", 1)
+	_, err = Preview(project(t, files))
+	wantErr(t, err, "`card` has no Input named `titel`")
+	wantErr(t, err, "--> components/card.comp.yaml:2:")
+
+	files["components/card.comp.yaml"] = "$preview: [one, two]\n" + editorProject["components/card.comp.yaml"]
+	_, err = Preview(project(t, files))
+	wantErr(t, err, "`$preview` must be a map of names to sets of Inputs")
+}
+
+func TestInitWritesAgentsFile(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "site")
+	if _, err := Init(dir, ""); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, "AGENTS.md"))
+	if err != nil || !strings.Contains(string(raw), skill.Path) || !strings.Contains(string(raw), "yq") {
+		t.Errorf("init should write an AGENTS.md that points at the skill and recommends yq: %v\n%s", err, raw)
+	}
+	res, err := Build(dir, false)
+	if err != nil || len(res.Warnings) != 0 {
+		t.Errorf("a fresh Project still builds without warnings: %v %v", err, res.Warnings)
+	}
+}

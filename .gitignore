@@ -1,4 +1,6 @@
 dist/
+previews/
+snapshots/
 node_modules/
 *.vsix
 editors/vscode/LICENSE

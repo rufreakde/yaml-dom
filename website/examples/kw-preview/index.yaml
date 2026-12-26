@@ -1,0 +1,6 @@
+$import:
+  productCard: components/productCard.comp.yaml
+$body:
+  - productCard:
+      name: Oak serving tray
+      image: /assets/oak-tray.svg

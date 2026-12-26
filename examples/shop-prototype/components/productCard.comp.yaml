@@ -4,6 +4,9 @@ $inputs:
   href: string
   image: string
   badge: { type: string, optional: true }
+$preview:
+  default: { name: Oak serving tray, href: /products/oak-tray/, image: /assets/oak-tray.svg, $width: 300 }
+  withBadge: { name: Wool blanket, href: /products/wool-blanket/, image: /assets/wool-blanket.svg, badge: Sale, $width: 300 }
 $root:
   article:
     class: productCard

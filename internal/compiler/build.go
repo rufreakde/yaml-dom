@@ -39,6 +39,12 @@ type document struct {
 	name string // first part of generated ids
 	out  string // folder below dist, "" for the Index
 	sc   *Scope
+	// A preview page: of one Component with its sets of Inputs, or, with no
+	// Component, the list of them all.
+	preview bool
+	comp    *File
+	sets    []previewSet
+	listing []string
 }
 
 // Build compiles the Project in root into root/dist. The output is built in a
@@ -57,6 +63,8 @@ type Options struct {
 	// OutDir, if set, receives the output in place of <project>/dist, and
 	// nothing is written into the Project (apart from a missing Pin).
 	OutDir string
+	// Preview builds the preview pages of the Components in place of the site.
+	Preview bool
 }
 
 // BuildWith is Build with Options.
@@ -84,6 +92,10 @@ func BuildWith(root string, opt Options) (*Result, error) {
 	}
 	b := newBuilder(p, release, staging)
 	b.hookCache = opt.HookCache
+	b.preview = opt.Preview
+	if opt.Preview {
+		b.label = PreviewDir
+	}
 	if err = res.finish(p, b.build(res)); err != nil {
 		os.RemoveAll(staging)
 		res.Written = nil
@@ -128,16 +140,21 @@ func swapDir(from, to string) error {
 }
 
 func newBuilder(p *Project, release bool, distDir string) *builder {
-	return &builder{p: p, release: release, usedSeen: map[*File]bool{}, scripts: map[*File]string{}, distDir: distDir}
+	return &builder{p: p, release: release, usedSeen: map[*File]bool{}, scripts: map[*File]string{}, distDir: distDir, label: "dist"}
 }
 
 func (b *builder) build(res *Result) error {
 	docs, err := b.documents()
+	if b.preview {
+		docs, err = b.previewDocuments()
+	}
 	if err != nil {
 		return err
 	}
-	if err := b.p.walk(); err != nil {
-		b.p.catch(err)
+	if !b.preview { // the folder check is about the site, not about previews
+		if err := b.p.walk(); err != nil {
+			b.p.catch(err)
+		}
 	}
 	if err := os.RemoveAll(b.distDir); err != nil {
 		return err
@@ -150,7 +167,7 @@ func (b *builder) build(res *Result) error {
 		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
 			return err
 		}
-		res.Written = append(res.Written, "dist/"+rel)
+		res.Written = append(res.Written, b.label+"/"+rel)
 		return os.WriteFile(full, []byte(content), 0o644)
 	}
 	for _, d := range docs {
@@ -177,7 +194,7 @@ func (b *builder) build(res *Result) error {
 		}
 		if !written[href] {
 			written[href] = true
-			res.Written = append(res.Written, "dist/"+href)
+			res.Written = append(res.Written, b.label+"/"+href)
 		}
 		// A script may import its neighbours (import "./helper.js"). Files in
 		// the same top folder that need no preprocessing are copied alongside,
@@ -207,7 +224,7 @@ func (b *builder) build(res *Result) error {
 			if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
 				return err
 			}
-			res.Written = append(res.Written, "dist/"+rel)
+			res.Written = append(res.Written, b.label+"/"+rel)
 			return os.WriteFile(out, raw, 0o644)
 		})
 		if err != nil {
@@ -218,7 +235,7 @@ func (b *builder) build(res *Result) error {
 		if err := os.CopyFS(filepath.Join(b.distDir, "assets"), os.DirFS(src)); err != nil {
 			return err
 		}
-		res.Written = append(res.Written, "dist/assets/")
+		res.Written = append(res.Written, b.label+"/assets/")
 	}
 	sort.Strings(res.Written)
 	return nil
@@ -328,6 +345,9 @@ func (b *builder) documents() ([]*document, error) {
 }
 
 func (b *builder) renderDoc(d *document) (string, error) {
+	if d.preview {
+		return b.renderPreview(d)
+	}
 	dc := &docCtx{ids: map[string]bool{}, usedSet: map[*File]bool{}}
 	ex := &ectx{doc: dc, path: []string{d.name}, counters: map[string]int{}}
 	bodyN := d.file.Top["$body"]

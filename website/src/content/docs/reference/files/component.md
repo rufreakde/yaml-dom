@@ -102,6 +102,10 @@ The path of a script, from the top of the Project: `$script: scripts/card.js`. E
 
 yamldom does not read scripts or stylesheets. A file in another language (SCSS, TypeScript) is named as it is, and the [config file](../config/) says which command turns it into CSS or JavaScript.
 
+## `$preview`
+
+Optional. Names the sets of Inputs the Component is shown with when `yamldom preview` builds a page for it. It has no effect on the site. See [`$preview`](../../keywords/preview/).
+
 ## The id
 
 Every use of a Component gets an `id` on its root Element, made from where the use stands: the page, the Features around it, the Component's name, and the loop key or a running number. The user may set it with [`$id`](../../keywords/id/). An `id` written on the root Element in the Component itself is kept when the use sets none. [Generated HTML](../../output/generated-html/) has the exact rules.

@@ -70,7 +70,7 @@ func (p *Project) walk() error {
 			if rel == "." {
 				return nil
 			}
-			if rel == "dist" || strings.HasPrefix(d.Name(), ".") || d.Name() == "node_modules" {
+			if rel == "dist" || rel == "previews" || rel == "snapshots" || strings.HasPrefix(d.Name(), ".") || d.Name() == "node_modules" {
 				return filepath.SkipDir
 			}
 			if _, err := os.Stat(filepath.Join(full, "exports.yaml")); err == nil {

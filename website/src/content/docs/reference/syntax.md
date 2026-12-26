@@ -33,6 +33,7 @@ A key that starts with `$` and is not in the table below is an error, and so is 
 | Keyword | Where it is written | What it is |
 |---|---|---|
 | [`$import`](../keywords/import/) | Index, Page, Feature, Component | Names the files and Packages this file uses |
+| [`$preview`](../keywords/preview/) | Component | The sets of Inputs the Component is shown with in previews |
 | [`$export`](../keywords/export/) | `exports.yaml` | Lists what a Package offers to others |
 | [`$state`](../keywords/state/) | Index | Values every file of the Project can read |
 | [`$head`](../keywords/head/) | Index, Page | What goes into `<head>` |

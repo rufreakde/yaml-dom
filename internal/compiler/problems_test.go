@@ -130,6 +130,8 @@ var outsideCatalogue = map[string]bool{
 	// reported by describe and create, which have their own tests
 	"describe-what": true, "describe-unknown": true, "create-kind": true, "create-name": true,
 	"create-input": true, "create-exists": true,
+	// reported only when previews are built; TestPreview covers it
+	"preview-shape": true,
 }
 
 var probIDRe = regexp.MustCompile(`\bprob\([^"\n]*?"([a-z0-9-]+)"`)

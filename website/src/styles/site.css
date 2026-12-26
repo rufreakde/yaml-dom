@@ -133,7 +133,7 @@ a:hover { text-decoration: underline; }
 .go.alt:hover { background: #04395e55; }
 
 /* ---- the front page headline: written as the editor would show it ---- */
-.doc h1.big { display: block; font: 700 clamp(38px, 5vw, 66px)/1.12 var(--mono); letter-spacing: -.04em; margin: 16px 0 18px; color: var(--bright); max-width: none; }
+.doc h1.big { display: block; white-space: nowrap; font: 700 clamp(30px, 3.9vw, 62px)/1.12 var(--mono); letter-spacing: -.04em; margin: 16px 0 18px; color: var(--bright); max-width: none; }
 .big .ln { display: grid; grid-template-columns: 1.6ch 1fr; gap: .7ch; align-items: baseline; }
 .big .n { font-size: .3em; font-weight: 400; color: var(--faint); text-align: right; letter-spacing: 0; user-select: none; }
 .big .key { color: var(--key); }

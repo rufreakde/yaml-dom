@@ -15,17 +15,29 @@ An assistant fails on an unfamiliar format in two ways: it guesses the syntax, a
 
 ## Give the assistant the skill
 
-A new Project already has it: `yamldom init` writes a short skill to `.claude/skills/yamldom/SKILL.md`, which Claude Code loads on its own when you work in the Project. For a Project that existed before:
+A new Project already has it. `yamldom init` writes two files:
+
+- `.claude/skills/yamldom/SKILL.md`, a short skill that Claude Code loads on its own when you work in the Project;
+- `AGENTS.md`, which most assistants read. It names the commands and points at the skill.
+
+For a Project that existed before:
 
 ```sh
 yamldom skill --install
 ```
 
-The skill is deliberately short. It teaches the layers, the loop below, and a handful of things that cannot be looked up; everything else the assistant gets by asking the program. For another assistant, print it and put it where that assistant reads its instructions:
+The skill is deliberately short. It teaches the layers, the loop below, and a handful of things that cannot be looked up; everything else the assistant gets by asking the program. Nothing runs on its own: there are no hooks, and the assistant runs `yamldom check` itself.
+
+## Have `yq` installed
+
+The files are plain YAML, so [`yq`](https://github.com/mikefarah/yq) works on them, and an assistant with a terminal makes good use of it: it reads or changes one value without rewriting the rest of a file.
 
 ```sh
-yamldom skill > AGENTS.md
+yq '.["$inputs"]' components/card.comp.yaml
+yq -i '.["$state"].siteName = "Fjord Goods"' index.yaml
 ```
+
+A key that starts with `$` is written in brackets and quotes, because `$` means a variable to `yq`.
 
 ## The loop
 
@@ -33,6 +45,9 @@ yamldom skill > AGENTS.md
 2. **Create.** `yamldom create component card title:string price:number` writes a valid file in the right folder and prints the lines that use it.
 3. **Edit** the YAML.
 4. **Check.** `yamldom check --json` until it says `"ok": true`.
+5. **Look.** `yamldom snapshot` writes a picture of every page and Component; `--compare` names the ones that changed. An assistant that can read pictures sees its own work without a browser. See [See what a change did](../previews-and-snapshots/).
+
+Before changing a Component, `yamldom describe <name> --impact` shows which pages the change reaches.
 
 ## `--json`
 

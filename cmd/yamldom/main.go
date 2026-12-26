@@ -15,6 +15,7 @@ import (
 	"github.com/rufreakde/yaml-dom/internal/compiler"
 	"github.com/rufreakde/yaml-dom/internal/lsp"
 	"github.com/rufreakde/yaml-dom/internal/skill"
+	"github.com/rufreakde/yaml-dom/internal/snapshot"
 	"github.com/rufreakde/yaml-dom/internal/watch"
 )
 
@@ -41,7 +42,7 @@ func main() {
 	}
 	cmd, rest := args[0], args[1:]
 	release, direct := false, false
-	asJSON, withStyle, install := false, false, false
+	asJSON, withStyle, install, impact, compare := false, false, false, false, false
 	dir := "."
 	port := 8000
 	var pos []string
@@ -56,6 +57,10 @@ func main() {
 			asJSON = true
 		case a == "--style":
 			withStyle = true
+		case a == "--impact" || a == "--blast-radius":
+			impact = true
+		case a == "--compare":
+			compare = true
 		case a == "--install":
 			install = true
 		case a == "--dir" && i+1 < len(rest):
@@ -94,7 +99,7 @@ func main() {
 		}
 		return
 	case "describe":
-		text, data, err := compiler.Describe(dir, pos)
+		text, data, err := compiler.DescribeWith(dir, pos, impact)
 		if err != nil {
 			failData(err, asJSON)
 		}
@@ -133,12 +138,51 @@ func main() {
 			err = os.WriteFile(full, []byte(skill.Text), 0o644)
 			if err == nil {
 				fmt.Println("wrote", skill.Path)
+				// AGENTS.md is the Project's own file once it exists: it is
+				// written only when there is none.
+				agents := filepath.Join(dir, skill.AgentsPath)
+				if _, statErr := os.Stat(agents); statErr != nil {
+					if os.WriteFile(agents, []byte(skill.Agents), 0o644) == nil {
+						fmt.Println("wrote", skill.AgentsPath)
+					}
+				} else {
+					fmt.Println("kept ", skill.AgentsPath, "(it exists already)")
+				}
 				return
 			}
 		}
 		failData(compiler.NewProblem("skill-write", "the skill could not be written to `"+skill.Path+"`",
 			"check that the folder can be written to, or print the skill and save it yourself.",
 			"yamldom skill > SKILL.md"), asJSON)
+	case "preview":
+		res, err = compiler.Preview(arg(0, "."))
+	case "snapshot":
+		report, err := snapshot.Run(snapshot.Options{Root: arg(0, "."), Compare: compare})
+		if err != nil {
+			failData(err, asJSON)
+		}
+		if asJSON {
+			fmt.Println(compiler.JSON(report))
+			return
+		}
+		ok := mark(pretty(os.Stdout), "✅ ")
+		if !compare {
+			fmt.Printf("%swrote %d pictures to %s/\n", ok, len(report.Written), snapshot.Dir)
+			return
+		}
+		for _, list := range []struct {
+			word  string
+			files []string
+		}{{"changed", report.Changed}, {"new", report.Added}, {"gone", report.Removed}} {
+			for _, f := range list.files {
+				fmt.Printf("%-8s %s\n", list.word, f)
+			}
+		}
+		fmt.Printf("%s%d changed, %d new, %d gone, %d the same\n", ok, len(report.Changed), len(report.Added), len(report.Removed), report.Unchanged)
+		if len(report.Changed) > 0 {
+			fmt.Printf("before and after, side by side: %s/changes/\n", snapshot.Dir)
+		}
+		return
 	case "build":
 		res, err = compiler.Build(arg(0, "."), release)
 	case "check":
@@ -188,7 +232,7 @@ func main() {
 		fail(2, usage)
 	}
 	// As data: one object on standard output, and the exit code says whether it worked.
-	if asJSON && (cmd == "build" || cmd == "check") {
+	if asJSON && (cmd == "build" || cmd == "check" || cmd == "preview") {
 		var problems compiler.Problems
 		var written []string
 		if res != nil {
@@ -229,13 +273,13 @@ func main() {
 		fmt.Println("wrote", f)
 	}
 	done := "ok"
-	if cmd == "build" {
+	if cmd == "build" || cmd == "preview" {
 		done = fmt.Sprintf("built %d files", len(res.Written))
 	}
 	if tally := compiler.Tally(problems); tally != "" {
 		done += ", " + tally
 	}
-	if cmd == "build" || cmd == "check" {
+	if cmd == "build" || cmd == "check" || cmd == "preview" {
 		fmt.Println(mark(pretty(os.Stdout), "✅ ") + done)
 	}
 }

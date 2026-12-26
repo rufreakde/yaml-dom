@@ -3,6 +3,9 @@ $inputs:
   amount: string
   currency: string
   was: { type: string, optional: true }
+$preview:
+  plain: { amount: "42.00", currency: EUR }
+  reduced: { amount: "89.00", currency: EUR, was: "119.00" }
 $root:
   p:
     class: price

@@ -22,10 +22,11 @@ Every path is written from the Project folder.
 
 ## Loop
 
-1. **Ask.** `yamldom describe` lists pages, Components, Features and data. `yamldom describe <name>` gives a Component's Inputs and Slots or a Data file's fields with sample values. `yamldom describe element <name>` gives an Element's attributes.
+1. **Ask.** `yamldom describe` lists pages, Components, Features and data. `yamldom describe <name>` gives a Component's Inputs and Slots or a Data file's fields with sample values; add `--impact` for the pages a change to it reaches. `yamldom describe element <name>` gives an Element's attributes.
 2. **Create.** `yamldom create component|feature|page|data <name> [input:type …]` writes a valid file in the right folder and prints the lines that use it.
 3. **Edit** the YAML.
 4. **Check.** Run `yamldom check --json` until `"ok": true`. Each problem carries `file`, `line`, `column` and `help`. When it carries `replace`, put that text in place of the `length` characters at that position.
+5. **Look.** `yamldom snapshot` writes a picture of every page and Component to `snapshots/`; `--compare` names the ones that changed. Read the pictures.
 
 Done means `check` reports `"ok": true` with the warnings read.
 

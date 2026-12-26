@@ -86,6 +86,8 @@ Open `http://localhost:8000`. Edit `index.yaml` or `components/hello.comp.yaml` 
 | `yamldom describe [name]` | Says what the Project holds, or what a Component, Feature or Data file takes |
 | `yamldom create <kind> <name>` | Writes a new component, feature, page or data file in its folder |
 | `yamldom skill [--install]` | Prints or installs the skill that teaches an AI assistant yamldom |
+| `yamldom preview [dir]` | Builds a page per Component into `previews/` |
+| `yamldom snapshot [--compare] [dir]` | Pictures every page and Component; `--compare` says what changed |
 
 ## Error messages
 
@@ -109,33 +111,50 @@ Names from your data are listed with a sample value, and anything that sounds li
 
 ## AI friendliness
 
-yamldom is meant to be easy for an AI assistant to work in. The layout is fixed, so there is nothing to discover, and the program answers questions and corrects mistakes itself.
+**AI writes it. A person can still review it.** HTML lets you do anything, so nobody can tell when an assistant did the wrong thing. yamldom has one fixed layout and one way to write each thing, and its compiler says exactly what is wrong.
+
+- **Small diffs.** A change to a page is a few lines of YAML that name Components, not a wall of markup: cheaper for the assistant to write and far easier for a person to review.
+- **The program answers questions**, so an assistant does not read every file.
+- **Every mistake comes back with its fix**, as data.
+- **Pictures of the result**, without the assistant needing a browser of its own.
 
 | What | Command |
 |---|---|
-| **Ask what the Project holds** instead of reading every file | `yamldom describe` |
-| **Ask about one thing**: a Component's Inputs and Slots, a Data file's fields with sample values | `yamldom describe card` |
-| **Look up an Element**'s attributes | `yamldom describe element img` |
-| **Create a correct file** in the right folder | `yamldom create component card title:string price:number` |
-| **Get every mistake as data**, with the text that fixes it | `yamldom check --json` |
-| **Teach the assistant** yamldom in a few hundred words | `yamldom skill --install` |
+| Ask what the Project holds | `yamldom describe` |
+| Ask what a Component takes, or what a Data file holds | `yamldom describe card` |
+| Ask which pages a change reaches, as a tree | `yamldom describe card --impact` (or `--blast-radius`) |
+| Look up an Element's attributes | `yamldom describe element img` |
+| Create a correct file in the right folder | `yamldom create component card title:string price:number` |
+| Get every mistake as data, with the text that fixes it | `yamldom check --json` |
+| See every Component on its own | `yamldom preview` |
+| Take a picture of every page and Component | `yamldom snapshot` |
+| See which pictures a change altered, before and after side by side | `yamldom snapshot --compare` |
 
-The loop an assistant runs is: describe, create or edit, `check --json`, apply the fix, repeat until `"ok": true`.
+```
+$ yamldom describe price --impact
+components/price.comp.yaml
+├─ features/cartSummary.feature.yaml
+│  └─ pages/cart.page.yaml  ->  /cart/
+├─ features/productDetail.feature.yaml
+│  └─ pages/product.page.yaml  ->  /products/wool-blanket/ (+3 more)
+└─ features/productGrid.feature.yaml
+   └─ index.yaml  ->  /
 
-```json
-{
-  "kind": "unknown-name",
-  "message": "there is no value named `prodcut` here",
-  "file": "index.yaml", "line": 11, "column": 20, "length": 7,
-  "help": "these values can be read here. Did you mean `product`?",
-  "replace": "product"
-}
+a change reaches 6 of 6 pages
 ```
 
-- **The skill** is written into every new Project by `yamldom init`, at `.claude/skills/yamldom/SKILL.md`, where Claude Code picks it up on its own. It is kept short on purpose; the commands above are its reference.
-- **The documentation as plain text**: [llms.txt](https://rufreakde.github.io/yaml-dom/llms.txt) lists every page, [llms-full.txt](https://rufreakde.github.io/yaml-dom/llms-full.txt) is all of it in one file.
+**What `yamldom init` sets up for an assistant**
 
-More in the guide [Work with an AI assistant](https://rufreakde.github.io/yaml-dom/guides/ai/).
+- `.claude/skills/yamldom/SKILL.md`: a skill of a few hundred words that teaches the layers and the commands. Claude Code loads it on its own. It is kept short on purpose; the commands are its reference.
+- `AGENTS.md`: read by most assistants. It names the commands and points at the skill.
+
+`yamldom skill --install` adds both to a Project that already exists. Nothing runs on its own: there are no hooks.
+
+**Have `yq` installed.** The files are plain YAML, so [`yq`](https://github.com/mikefarah/yq) reads or changes one value without rewriting the rest of a file, which suits an assistant with a terminal.
+
+**The documentation as plain text**: [llms.txt](https://rufreakde.github.io/yaml-dom/llms.txt) lists every page, [llms-full.txt](https://rufreakde.github.io/yaml-dom/llms-full.txt) is all of it in one file.
+
+More in the guides [Work with an AI assistant](https://rufreakde.github.io/yaml-dom/guides/ai/) and [See what a change did](https://rufreakde.github.io/yaml-dom/guides/previews-and-snapshots/).
 
 ## Editor support
 

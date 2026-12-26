@@ -62,7 +62,7 @@ var fileTypes = []struct {
 var allowedKeys = map[Kind]map[string]bool{
 	KindIndex:   {"$import": true, "$state": true, "$head": true, "$body": true},
 	KindPage:    {"$import": true, "$head": true, "$body": true, "$each": true, "$path": true},
-	KindComp:    {"$import": true, "$style": true, "$script": true, "$inputs": true, "$root": true},
+	KindComp:    {"$import": true, "$style": true, "$script": true, "$inputs": true, "$root": true, "$preview": true},
 	KindFeature: {"$import": true, "$script": true, "$inputs": true, "$content": true},
 	KindQuery:   {"$db": true, "$query": true},
 	KindSpec:    {"$name": true, "$void": true, "$categories": true, "$attributes": true, "$content": true},
@@ -97,7 +97,9 @@ type File struct {
 	Slots    map[string]bool
 	// Broken holds the import names that failed to load. Their Problem is
 	// reported once, where it is; uses of the name stay quiet.
-	Broken  map[string]bool
+	Broken map[string]bool
+	// deps are the files this one imports, for telling what a change reaches.
+	deps    []*File
 	lines   []string
 	loading bool
 	broken  bool
@@ -568,6 +570,9 @@ func (p *Project) loadImport(f *File, nameN, src *yaml.Node) error {
 			return err
 		}
 		f.addPackage(name, pkg)
+		for _, member := range keys(pkg.Members) {
+			f.deps = append(f.deps, pkg.Members[member])
+		}
 		return nil
 	}
 	target := path.Clean(src.Value)
@@ -580,6 +585,7 @@ func (p *Project) loadImport(f *File, nameN, src *yaml.Node) error {
 	if err != nil {
 		return err
 	}
+	f.deps = append(f.deps, t)
 	return f.addImport(name, t)
 }
 

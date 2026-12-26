@@ -210,7 +210,7 @@ func (s *session) scan() map[string]stamp {
 				return nil
 			}
 			if d.IsDir() {
-				if full != dir && (d.Name() == "dist" || d.Name() == "node_modules" || strings.HasPrefix(d.Name(), ".")) {
+				if full != dir && (d.Name() == "dist" || d.Name() == "previews" || d.Name() == "snapshots" || d.Name() == "node_modules" || strings.HasPrefix(d.Name(), ".")) {
 					return filepath.SkipDir
 				}
 				return nil

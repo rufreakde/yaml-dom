@@ -80,13 +80,35 @@ Builds the Project, serves it at `http://localhost:8000`, rebuilds on every chan
 
 [Watch](../watch/) has the details.
 
+## preview
+
+```sh
+yamldom preview [dir]
+```
+
+Builds a small site into `previews/` that shows every Component on a page of its own, once per entry of its [`$preview`](../../keywords/preview/) block. A Component without one is shown with made-up values.
+
+## snapshot
+
+```sh
+yamldom snapshot [dir]
+yamldom snapshot --compare [dir]
+```
+
+Writes a picture of every page and every Component preview to `snapshots/`, at a desktop and a phone width, using Chrome, Edge or Chromium from your computer. With `--compare` it holds the new pictures against the ones from before, names those that changed, and writes each changed pair side by side to `snapshots/changes/`. See [See what a change did](../../../guides/previews-and-snapshots/).
+
+`YAMLDOM_BROWSER` names the browser to use when it is not found on its own.
+
 ## describe
 
 ```sh
 yamldom describe                  # the Project at a glance
 yamldom describe card             # a Component, Feature or Data file by name
+yamldom describe card --impact    # what a change to it reaches, as a tree
 yamldom describe element img      # an Element of the Standard library
 ```
+
+With `--impact` (also written `--blast-radius`) the answer is a tree from the named file down to the pages: what imports it, what imports that, and the addresses written in the end.
 
 Answers questions about a Project without anyone having to read its files. On its own it lists the pages with their addresses, the Components and Features with their Inputs and Slots, the Data files with their fields, and the State. With a name it gives one Component or Feature (Inputs with types and defaults, Slots, stylesheet, where it is used) or one Data file (its fields, each with a sample value). Credentials are masked as everywhere else.
 
@@ -113,7 +135,7 @@ yamldom skill                # print it
 yamldom skill --install      # write it to .claude/skills/yamldom/SKILL.md
 ```
 
-The skill is a short text that teaches an AI assistant how a yamldom Project is built and how to use these commands. `yamldom init` installs it into a new Project. See [Work with an AI assistant](../../../guides/ai/).
+The skill is a short text that teaches an AI assistant how a yamldom Project is built and how to use these commands. `--install` also writes an `AGENTS.md` that points at it, unless the Project has one. `yamldom init` writes both into a new Project. See [Work with an AI assistant](../../../guides/ai/).
 
 ## import
 
@@ -143,7 +165,7 @@ Prints the version of the program. The Standard library is part of the program a
 
 | Option | Commands | What it does |
 |---|---|---|
-| `--json` | `build`, `check`, `describe`, `create` | Prints data in place of text: one JSON object on standard output. For `build` and `check` it holds `ok`, the counts and every Problem with its `file`, `line`, `column`, `length`, `help`, and `replace` where the fix is mechanical. |
+| `--json` | `build`, `check`, `preview`, `snapshot`, `describe`, `create` | Prints data in place of text: one JSON object on standard output. For `build` and `check` it holds `ok`, the counts and every Problem with its `file`, `line`, `column`, `length`, `help`, and `replace` where the fix is mechanical. |
 | `--dir <dir>` | `describe`, `create`, `skill` | The Project to work in. Without it, the folder you are in. |
 
 ## How a command ends

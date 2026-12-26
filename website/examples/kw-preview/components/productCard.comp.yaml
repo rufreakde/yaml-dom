@@ -1,0 +1,16 @@
+$inputs:
+  name: string
+  image: string
+  badge: { type: string, optional: true }
+$preview:
+  default: { name: Oak serving tray, image: /assets/oak-tray.svg, $width: 300 }
+  withBadge: { name: Wool blanket, image: /assets/wool-blanket.svg, badge: Sale, $width: 300 }
+$root:
+  article:
+    class: productCard
+    $content:
+      - img: { src: "${image}", alt: "${name}" }
+      - h3: ${name}
+      - $if: ${badge}
+        $content:
+          - span: ${badge}

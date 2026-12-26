@@ -45,6 +45,10 @@ type builder struct {
 	distDir  string
 	// hookCache, if set, keeps preprocessor output between builds.
 	hookCache string
+	// preview builds the Component previews in place of the site; label is
+	// the name of the folder written to, as shown in what was written.
+	preview bool
+	label   string
 }
 
 func get(n *yaml.Node, key string) *yaml.Node {

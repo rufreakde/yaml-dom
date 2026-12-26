@@ -75,7 +75,7 @@ func projectsBelow(dir string) ([]string, error) {
 		if !d.IsDir() {
 			return nil
 		}
-		if p != dir && (d.Name() == "dist" || d.Name() == "node_modules" || strings.HasPrefix(d.Name(), ".")) {
+		if p != dir && (d.Name() == "dist" || d.Name() == "previews" || d.Name() == "snapshots" || d.Name() == "node_modules" || strings.HasPrefix(d.Name(), ".")) {
 			return filepath.SkipDir
 		}
 		if _, err := os.Stat(filepath.Join(p, "index.yaml")); err == nil {

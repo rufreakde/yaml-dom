@@ -53,7 +53,7 @@ $root:
 `,
 	"styles/hello.css": `:scope { color: var(--color-text); padding: var(--space); font-family: system-ui, sans-serif; }
 `,
-	".gitignore": "dist/\n",
+	".gitignore": "dist/\npreviews/\nsnapshots/\n",
 }
 
 var starterFolders = []string{"specs", "components", "features", "pages", "data", "scripts", "styles", "assets"}
@@ -108,6 +108,12 @@ func Init(dir, from string) (*Result, error) {
 			return res, err
 		}
 		res.Written = append(res.Written, skill.Path)
+	}
+	if full := filepath.Join(dir, skill.AgentsPath); !exists(full) {
+		if err := os.WriteFile(full, []byte(skill.Agents), 0o644); err != nil {
+			return res, err
+		}
+		res.Written = append(res.Written, skill.AgentsPath)
 	}
 	sort.Strings(res.Written)
 	return res, nil

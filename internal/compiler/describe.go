@@ -402,11 +402,108 @@ func elementText(pkg string, e ElementDoc, globals []AttrDoc) string {
 	return sb.String()
 }
 
+// ImpactNode is one file in the tree of what a change reaches: the files that
+// import it, and for a page the addresses it is written to.
+type ImpactNode struct {
+	File   string       `json:"file"`
+	Kind   string       `json:"kind"`
+	Pages  []string     `json:"pages,omitempty"`
+	UsedBy []ImpactNode `json:"usedBy,omitempty"`
+}
+
+// Impact is what changing one file reaches.
+type Impact struct {
+	Name       string     `json:"name"`
+	Tree       ImpactNode `json:"tree"`
+	Pages      []string   `json:"pages"`
+	TotalPages int        `json:"totalPages"`
+}
+
+func (a *Analysis) impact(f *File) Impact {
+	users := map[*File][]*File{}
+	for _, g := range a.p.files {
+		for _, d := range g.deps {
+			users[d] = append(users[d], g)
+		}
+	}
+	reached := map[string]bool{}
+	var node func(f *File, path map[*File]bool) ImpactNode
+	node = func(f *File, path map[*File]bool) ImpactNode {
+		n := ImpactNode{File: f.Rel, Kind: strings.ToLower(f.Kind.String())}
+		if strings.HasSuffix(f.Rel, ".query.yaml") {
+			n.Kind = "query file"
+		}
+		for _, o := range a.p.outputs {
+			if o.file == f.Rel {
+				n.Pages = append(n.Pages, o.address)
+				reached[o.address] = true
+			}
+		}
+		list := users[f]
+		sort.Slice(list, func(i, j int) bool { return list[i].Rel < list[j].Rel })
+		path[f] = true
+		for i, u := range list {
+			if path[u] || (i > 0 && list[i-1] == u) {
+				continue
+			}
+			n.UsedBy = append(n.UsedBy, node(u, path))
+		}
+		delete(path, f)
+		return n
+	}
+	out := Impact{Name: f.Name, Tree: node(f, map[*File]bool{}), TotalPages: len(a.p.outputs)}
+	out.Pages = keys(reached)
+	return out
+}
+
+func (im Impact) text() string {
+	var sb strings.Builder
+	pages := func(n ImpactNode) string {
+		switch len(n.Pages) {
+		case 0:
+			return ""
+		case 1:
+			return "  ->  " + n.Pages[0]
+		}
+		return fmt.Sprintf("  ->  %s (+%d more)", n.Pages[0], len(n.Pages)-1)
+	}
+	var walk func(n ImpactNode, prefix string)
+	walk = func(n ImpactNode, prefix string) {
+		for i, u := range n.UsedBy {
+			branch, next := "├─ ", "│  "
+			if i == len(n.UsedBy)-1 {
+				branch, next = "└─ ", "   "
+			}
+			sb.WriteString(prefix + branch + u.File + pages(u) + "\n")
+			walk(u, prefix+next)
+		}
+	}
+	sb.WriteString(im.Tree.File + pages(im.Tree) + "\n")
+	walk(im.Tree, "")
+	switch {
+	case len(im.Pages) == 0:
+		sb.WriteString("\nno page uses it: a change reaches nothing that is built\n")
+	default:
+		fmt.Fprintf(&sb, "\na change reaches %d of %s\n", len(im.Pages), plural(im.TotalPages, "page"))
+	}
+	return sb.String()
+}
+
 // Describe answers one question about the Project in root. With no words it
 // gives the Project at a glance; with a name, the Component, Feature or Data
 // file of that name; with "element" and a name, an Element of the Standard
 // library. It returns the answer as text and as data.
 func Describe(root string, words []string) (string, any, error) {
+	return DescribeWith(root, words, false)
+}
+
+// DescribeWith is Describe; with impact set, the answer about a named file is
+// the tree of everything a change to it reaches, down to the pages.
+func DescribeWith(root string, words []string, impact bool) (string, any, error) {
+	if impact && (len(words) == 0 || words[0] == "element") {
+		return "", nil, prob("describe-what", "`--impact` needs the name of a Component, Feature or Data file").
+			help("it shows what a change to that file reaches.").example("yamldom describe card --impact")
+	}
 	if len(words) >= 1 && words[0] == "element" {
 		if len(words) < 2 {
 			return "", nil, prob("describe-what", "`describe element` needs the name of an Element").
@@ -451,6 +548,11 @@ func Describe(root string, words []string) (string, any, error) {
 		}
 		known = append(known, f.Name)
 		if f.Name != name && f.Rel != name {
+			continue
+		}
+		if impact {
+			im := a.impact(f)
+			texts, found = append(texts, im.text()), append(found, im)
 			continue
 		}
 		if f.Kind == KindData {

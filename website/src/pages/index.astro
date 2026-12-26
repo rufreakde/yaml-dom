@@ -23,7 +23,8 @@ const broken = examples['front-broken'];
       <span class="ln"><span class="n">1</span><span><span class="key">write</span><span class="colon">:</span> <em>YAML</em></span></span>
       <span class="ln"><span class="n">2</span><span><span class="key">get</span><span class="colon">:</span> <em>HTML</em><span class="caret"></span></span></span>
     </h1>
-    <p class="pitch">Components, data and pages in plain files. One binary turns them into HTML5. Nothing hidden.</p>
+    <p class="pitch"><strong>AI writes it. A person can still review it.</strong></p>
+    <p class="pitch">A website as plain YAML: Components, data and pages in small files with one fixed layout. One program turns them into HTML5, and tells you exactly what is wrong when something is.</p>
     <p class="next">
       <a class="go" href={url('start/first-project')}>Get started</a>
       <a class="go alt" href={url('start/install')}>Install</a>
@@ -47,10 +48,12 @@ const broken = examples['front-broken'];
 
     <h2>Why it is built this way</h2>
     <ul class="reasons">
+      <li><b>Small changes to review</b>A change to a page is a few lines of YAML that name Components, not a wall of markup. In the comics example one Component appears 21 times across the site; changing it is one line to read.</li>
+      <li><b>Pictures of what changed</b><code>yamldom snapshot --compare</code> photographs every page and Component and shows before and after, side by side.</li>
       <li><b>Components, not templates</b>One file is one Element tree with one stylesheet, and that stylesheet cannot reach anything else.</li>
       <li><b>Every mistake comes with its fix</b>A build reports all Problems at once, each with the exact place and the corrected text.</li>
       <li><b>Build time only</b>What comes out is plain HTML and CSS. There is no runtime and no framework in the page.</li>
-      <li><b>Your editor understands it</b>The same compiler serves VS Code: Problems as you type, completion with real values, go to definition.</li>
+      <li><b>Your editor and your AI assistant understand it</b>The same compiler serves VS Code, and answers an assistant's questions: what a Component takes, what a change reaches, how to fix a mistake.</li>
     </ul>
   </div>
 </Shell>

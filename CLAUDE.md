@@ -32,7 +32,7 @@ Every error and warning the compiler reports must be written for the person fixi
 
 ## For AI assistants
 
-`yamldom describe`, `yamldom create` and `--json` exist so an assistant can work in a Project without reading every file; `internal/skill/SKILL.md` teaches them and is written into new Projects by `init`. Keep the skill short (a test caps it at 520 words and builds its two examples): put a fact there only if it cannot be had from `yamldom describe`. The site publishes itself as `llms.txt` and `llms-full.txt` through `website/scripts/llms.mjs`.
+`yamldom describe` (with `--impact`), `yamldom create`, `--json`, `yamldom preview` and `yamldom snapshot` exist so an assistant can work in a Project without reading every file and can see its result without a browser; `internal/skill/SKILL.md` teaches them and is written into new Projects by `init`. Keep the skill short (a test caps it at 520 words and builds its two examples): put a fact there only if it cannot be had from `yamldom describe`. `init` also writes an `AGENTS.md` (`internal/skill/skill.go`). The user does not want hooks: nothing may be installed that runs on its own. The site publishes itself as `llms.txt` and `llms-full.txt` through `website/scripts/llms.mjs`.
 
 ## Checks
 
