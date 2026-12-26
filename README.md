@@ -2,7 +2,9 @@
 
 **Write web pages as YAML. Get plain HTML5.**
 
-yamldom is an authoring format and a compiler. You describe a site as small YAML files with one job each; `yamldom build` turns them into static HTML, one scoped stylesheet and your scripts. Nothing of yamldom runs in the browser.
+yamldom is a YAML format that compiles to static HTML5, and the compiler for it. You write a website as small YAML files with one job each (Components, Features, Pages, data); `yamldom build` turns them into plain HTML, one scoped stylesheet and your scripts. Nothing of yamldom runs in the browser.
+
+It is one program, written in Go, with a language server for editors. The compiler checks every Element and attribute against the HTML standard and reports each mistake with the exact place and the fix, which also makes it easy for AI coding assistants to work in.
 
 ```yaml
 # index.yaml

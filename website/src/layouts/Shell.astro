@@ -19,7 +19,10 @@ interface Props {
 const { title, description, current = '', tab = title, pane = 'Result', source } = Astro.props;
 const parts = await sidebar();
 const part = PARTS.find((p) => current.startsWith(p.id + '/'));
-const pageTitle = current ? `${title} · yamldom` : 'yamldom: HTML, written as YAML';
+const pageTitle = current ? `${title} · yamldom` : 'yamldom: a YAML format that compiles to HTML5';
+// The one address of this page, for search engines and link previews.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const about = description ?? 'yamldom is a YAML format that compiles to static HTML5: Components, data and pages in plain files, checked by a compiler that shows how to fix every mistake.';
 ---
 
 <!doctype html>
@@ -28,7 +31,15 @@ const pageTitle = current ? `${title} · yamldom` : 'yamldom: HTML, written as Y
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={about} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sitemap.xml`} />
+    <link rel="alternate" type="text/plain" title="The documentation as plain text" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/llms.txt`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="yamldom" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={about} />
+    <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#181818" />
     <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
   </head>
